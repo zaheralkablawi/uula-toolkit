@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 $D = Join-Path $env:LOCALAPPDATA 'UULA PDF'
 New-Item -ItemType Directory -Force -Path $D | Out-Null
-foreach ($f in 'uula-pdf.ps1', 'launch.vbs', 'core.js') { Copy-Item -Force (Join-Path $src $f) (Join-Path $D $f) }
+foreach ($f in 'uula-pdf.ps1', 'launch.vbs', 'core.js', 'icon.ico') { Copy-Item -Force (Join-Path $src $f) (Join-Path $D $f) }
 Get-ChildItem $D | Unblock-File
 # the uulapdf:// link opens the helper
 $k = 'HKCU:\Software\Classes\uulapdf'
@@ -19,7 +19,7 @@ $lnk.TargetPath = 'wscript.exe'; $lnk.Arguments = '"' + (Join-Path $D 'launch.vb
 # the UULA PDF window: a shortcut on the Desktop and in the Start menu (drop a .pptx on it, or open it)
 foreach ($dir in [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')) {
   $k2 = $ws.CreateShortcut((Join-Path $dir 'UULA PDF.lnk'))
-  $k2.TargetPath = 'wscript.exe'; $k2.Arguments = '"' + (Join-Path $D 'launch.vbs') + '"'; $k2.IconLocation = 'imageres.dll,-102'; $k2.Save()
+  $k2.TargetPath = 'wscript.exe'; $k2.Arguments = '"' + (Join-Path $D 'launch.vbs') + '"'; $k2.IconLocation = (Join-Path $D 'icon.ico') + ',0'; $k2.Save()
 }
 Write-Host ''
 Write-Host 'UULA PDF is installed.' -ForegroundColor Green

@@ -58,6 +58,7 @@ if (-not $Arg) {
   $f.Text = 'UULA PDF'; $f.Size = New-Object Drawing.Size(460, 400); $f.StartPosition = 'CenterScreen'
   $f.FormBorderStyle = 'FixedSingle'; $f.MaximizeBox = $false; $f.RightToLeft = 'Yes'; $f.RightToLeftLayout = $true
   $f.Font = New-Object Drawing.Font('Segoe UI', 10); $f.BackColor = [Drawing.Color]::White; $f.AllowDrop = $true
+  try { $f.Icon = New-Object Drawing.Icon (Join-Path $Base 'icon.ico') } catch {}
   $blue = [Drawing.Color]::FromArgb(31, 113, 222)
   $zone = New-Object Windows.Forms.Panel; $zone.Location = New-Object Drawing.Point(20, 16); $zone.Size = New-Object Drawing.Size(404, 170)
   $zone.BackColor = [Drawing.Color]::FromArgb(231, 239, 252); $zone.AllowDrop = $true

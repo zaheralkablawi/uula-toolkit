@@ -9,6 +9,13 @@ if ! /usr/bin/osacompile -o "$APP" "UULA PDF.applescript"; then
   echo "X  Microsoft PowerPoint must be installed."; exit 1
 fi
 cp -f core.js "$APP/Contents/Resources/"
+# the app's icon
+if [ -f icon.png ]; then
+  /usr/bin/sips -s format icns icon.png --out "$APP/Contents/Resources/applet.icns" >/dev/null 2>&1
+  rm -f "$APP/Contents/Resources/Assets.car"
+  /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$APP/Contents/Info.plist" 2>/dev/null
+  /usr/libexec/PlistBuddy -c "Set :CFBundleIconFile applet" "$APP/Contents/Info.plist" 2>/dev/null
+fi
 P="$APP/Contents/Info.plist"
 PB=/usr/libexec/PlistBuddy
 $PB -c "Set :CFBundleIdentifier com.uula.pdf" "$P" 2>/dev/null || $PB -c "Add :CFBundleIdentifier string com.uula.pdf" "$P"
@@ -19,6 +26,7 @@ $PB -c "Set :NSAppleEventsUsageDescription UULA PDF uses PowerPoint to make the 
   $PB -c "Add :NSAppleEventsUsageDescription string UULA PDF uses PowerPoint to make the PDF." "$P"
 /usr/bin/codesign --force --deep -s - "$APP" 2>/dev/null
 /usr/bin/xattr -dr com.apple.quarantine "$APP" 2>/dev/null
+touch "$APP"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
 # an older test version installed an always-on agent: remove it
 launchctl bootout "gui/$(id -u)/com.uula.pdf.agent" 2>/dev/null

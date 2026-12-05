@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3fb"/></linearGradient>
+    <linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bf0"/><stop offset="1" stop-color="#1f62c4"/></linearGradient>
+    <linearGradient id="pd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f46a62"/><stop offset="1" stop-color="#d9363e"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1b2a44" flood-opacity=".22"/></filter>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <rect x="64.5" y="64.5" width="895" height="895" rx="200" fill="none" stroke="#d6dfec" stroke-width="3"/>
+  <!-- the slide -->
+  <g filter="url(#sh)">
+    <rect x="150" y="190" width="470" height="350" rx="44" fill="url(#sl)"/>
+    <circle cx="300" cy="365" r="92" fill="#ffffff" opacity=".95"/>
+    <path d="M300 365 L300 273 A92 92 0 0 1 384 403 Z" fill="#ffd166"/>
+    <rect x="430" y="300" width="130" height="26" rx="13" fill="#ffffff" opacity=".9"/>
+    <rect x="430" y="352" width="100" height="26" rx="13" fill="#ffffff" opacity=".7"/>
+    <rect x="430" y="404" width="120" height="26" rx="13" fill="#ffffff" opacity=".7"/>
+  </g>
+  <!-- the arrow -->
+  <path d="M640 330 C760 340 800 400 800 515" fill="none" stroke="#1f71de" stroke-width="40" stroke-linecap="round"/>
+  <path d="M742 452 L800 532 L858 452" fill="none" stroke="#1f71de" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- the PDF -->
+  <g filter="url(#sh)">
+    <path d="M470 560 h230 l120 120 v190 a44 44 0 0 1 -44 44 h-306 a44 44 0 0 1 -44 -44 v-266 a44 44 0 0 1 44 -44 z" fill="url(#pd)"/>
+    <path d="M700 560 v76 a44 44 0 0 0 44 44 h76 z" fill="#ffffff" opacity=".45"/>
+    <text x="613" y="840" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="132" fill="#ffffff" letter-spacing="2">PDF</text>
+  </g>
+</svg>

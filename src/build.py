@@ -129,10 +129,10 @@ core = ascii_js(read(SRC / 'pdf' / 'helper' / 'core.js'))
 (PDF / 'helper' / 'core.js').write_text(core, encoding='ascii')
 import zipfile
 H = SRC / 'pdf' / 'helper'
-for zname, files in (('UULA-PDF-Mac.zip', [('install-mac.command', H), ('uninstall-mac.command', H), ('UULA PDF.applescript', H),
+for zname, files in (('UULA-PDF-Mac.zip', [('install-mac.command', H), ('uninstall-mac.command', H), ('UULA PDF.applescript', H), ('icon.png', H),
                                           ('core.js', None), ('README.txt', H)]),
                      ('UULA-PDF-Windows.zip', [('Install-UULA-PDF.cmd', H / 'win'), ('Uninstall-UULA-PDF.cmd', H / 'win'), ('install.ps1', H / 'win'),
-                                              ('uula-pdf.ps1', H / 'win'), ('launch.vbs', H / 'win'), ('core.js', None), ('README.txt', H / 'win')])):
+                                              ('uula-pdf.ps1', H / 'win'), ('launch.vbs', H / 'win'), ('icon.ico', H / 'win'), ('core.js', None), ('README.txt', H / 'win')])):
     with zipfile.ZipFile(PDF / zname, 'w', zipfile.ZIP_DEFLATED) as z:
         for f, d in files:
             info = zipfile.ZipInfo('UULA PDF/' + f, (2026, 1, 1, 0, 0, 0))
