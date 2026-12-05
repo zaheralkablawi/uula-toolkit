@@ -126,13 +126,11 @@ git add -A && git commit -m "…" && git pull --rebase && git push
   - `app.html` — صفحة الأداة (لا مستودع خاص بها؛ لا صلاحية لإنشاء مستودعات). **الواجهة = مربع واحد**: «دقة الصور» + زر «تصدير PDF» + شريط التقدم.
     كل ما عداه في ☰ ← «الإعدادات» (طلب زاهر): تنزيل التطبيق المساعد (ماك/ويندوز) + مربع «تم التثبيت» (`up-helper`)، وزرا
     «إبقاء المحدد إنجليزيًا/إرجاعه هنديًا» (الوسم `UULA_PDF_EN`). التصدير دون «تم التثبيت» ← رسالة خطأ «يرجى تنصيب…».
-    الزر يطلب أولًا `http://127.0.0.1:47615/export?file=…&ppi=…&t=<id>` من **الوكيل** `agent.sh` (LaunchAgent `com.uula.pdf.agent`، دائم التشغيل،
-    nc + fifo؛ يقبل `/export` فقط من Origin `https://zaheralkablawi.github.io`، ويشغّل `open uulapdf://…`؛ وأي طلب آخر = progress.json).
-    إن لم يرد الوكيل (ويندوز، أو بلا تنصيب جديد) ← `go.html#uulapdf://…` في المتصفح. (جُرِّب على الماك: باوربوينت لا يفتح `uulapdf://` بنفسه
-    لا بـ openBrowserWindow ولا بنقرة رابط؛ المتصفح يحتاج نقرة و«Always allow»؛ السحب على التطبيق يعمل وصنع PDF سليمًا 6.4 م.ب بدل 21.)
-    **شريط التقدم**: الصفحة تسأل `http://127.0.0.1:47615` كل 0.7 ث؛ التطبيق المساعد يشغّل خادمًا صغيرًا أثناء التصدير فقط
-    (ماك: `srv.sh` بـ nc؛ ويندوز: TcpListener في uula-pdf.ps1) يعيد `progress.json`: `{id, step}` (1 حفظ، 2 أرقام، 3 صور، 4 PDF، 5 روابط وحفظ، 6 تم + size/name، -1 error).
-    بلا رد خلال 15 ث ← «لم يبدأ التصدير — تأكد من التنصيب». (لم يُجرَّب: هل يسمح WKWebView في الماك بطلب http://127.0.0.1 من صفحة https.)
+    الزر يفتح `go.html#uulapdf://export?file=<Office.context.document.url>&ppi=<n>&t=<id>` في المتصفح (`openBrowserWindow`)، و`go.html` يفتح
+    الرابط فيشغّل UULA PDF (المتصفح يسأل مرة واحدة: «Always allow»). **جُرِّب على ماك زاهر (ديسمبر 2026)**: باوربوينت للماك لا يسمح للإضافة
+    بفتح `uulapdf://` (لا openBrowserWindow ولا نقرة رابط) ولا بالاتصال بأي شيء على الجهاز (`fetch` إلى `http://127.0.0.1` و`localhost` ← «Load failed»)،
+    لذلك لا شريط تقدم في اللوحة: **التقدم في نافذة صغيرة لـ UULA PDF** (`ProgWin` في core.js) ورسالة «تم» في النهاية.
+    (وكيل دائم LaunchAgent `com.uula.pdf.agent` جُرِّب وأُلغي؛ core.js والمثبّت يحذفانه إن وُجد.) السحب على التطبيق يعمل أيضًا.
   - `helper/UULA PDF.applescript` — التطبيق المساعد، **غلاف رفيع** (ASCII): ينزّل أحدث core.js ثم `run script core.js in "JavaScript"`
     بـ `{"export", <الرابط أو المسار>}` أو `{"ready"}`. كل العمل في `macExport` داخل core.js (يتحدّث وحده): يحفظ العرض المفتوح،
     يفك الملف في `~/Library/Application Support/UULA PDF/work/<stamp>` (جُرِّب: حاوية باوربوينت مغلقة أمام التطبيق المساعد؛ باوربوينت يطلب «Grant Access» لمجلد work مرة واحدة)، يحوّل ويصغّر،

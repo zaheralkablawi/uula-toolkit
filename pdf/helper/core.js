@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML \u2192 Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.5';
+var CORE_VERSION = '1.6';
 
 // ======================= pure part =======================
 var HD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
@@ -261,6 +261,7 @@ var MSG = {
   notPptx: '\u0647\u0630\u0627 \u0644\u064a\u0633 \u0645\u0644\u0641 \u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a (pptx).',
   start: '\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u0635\u062f\u064a\u0631\u2026',
   done: '\u062a\u0645 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u2713',
+  p1: '\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641\u2026', p2: '\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u2026', p3: '\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u2026', p4: '\u0625\u0646\u0634\u0627\u0621 PDF \u0641\u064a \u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a\u2026', p5: '\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0648\u0627\u0644\u062d\u0641\u0638\u2026',
   failed: '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u0635\u062f\u064a\u0631:',
   warnMath: '\u062a\u0646\u0628\u064a\u0647: \u0635\u0648\u0631 UULA Math \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0634\u0631\u0627\u0626\u062d \u0645\u0643\u062a\u0648\u0628\u0629 \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u0635\u0648\u0631 \u0644\u0627 \u062a\u062a\u063a\u064a\u0631):',
   covers: '\u0628\u0642\u064a\u062a \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u063a\u0644\u0627\u0641): \u0627\u0644\u0634\u0631\u064a\u062d\u0629',
@@ -434,6 +435,26 @@ function macDialog(text, buttons, warn) {
   if (warn) o.withIcon = 'caution';
   try { return app.displayDialog(text, o).buttonReturned; } catch (e) { return ''; }
 }
+// a small progress window of UULA PDF (the PowerPoint pane can't read the progress on the Mac)
+function ProgWin() {
+  var w = null, bar = null, lab = null;
+  try {
+    ObjC.import('Cocoa');
+    $.NSApplication.sharedApplication.activateIgnoringOtherApps(true);
+    w = $.NSPanel.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, 380, 96), 1, 2, false);   // titled, buffered
+    w.title = 'UULA PDF'; w.level = 3; w.center;
+    lab = $.NSTextField.alloc.initWithFrame($.NSMakeRect(20, 52, 340, 24));
+    lab.bezeled = false; lab.drawsBackground = false; lab.editable = false; lab.selectable = false;
+    lab.alignment = 2; lab.font = $.NSFont.systemFontOfSize(14);
+    bar = $.NSProgressIndicator.alloc.initWithFrame($.NSMakeRect(20, 22, 340, 20));
+    bar.indeterminate = false; bar.minValue = 0; bar.maxValue = 100;
+    w.contentView.addSubview(lab); w.contentView.addSubview(bar);
+    w.makeKeyAndOrderFront(null);
+  } catch (e) { w = null; }
+  var pump = function () { try { $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.05)); } catch (e) {} };
+  this.set = function (pct, text) { if (!w) return; try { bar.doubleValue = pct; lab.stringValue = text; w.display; pump(); } catch (e) {} };
+  this.close = function () { if (!w) return; try { w.orderOut(null); w.close; pump(); } catch (e) {} w = null; };
+}
 function macExport(arg) {
   var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
   var a = parseArg(arg), file = a.file;
@@ -445,22 +466,21 @@ function macExport(arg) {
   // the work folder: other apps' containers are closed to the helper, so it is ours; PowerPoint asks once for access to it (Grant Access)
   var w = sup + 'work/';   // always the same folder: PowerPoint keeps its one-time access to it
   var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
-  var setProg = function (st, x, y) { try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {} };
+  var pw = new ProgWin(), PCT = { 1: 5, 2: 18, 3: 35, 4: 55, 5: 92 };
+  var setProg = function (st, x, y) {
+    try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {}
+    if (st >= 1 && st <= 5) pw.set(PCT[st], st + '/5 \u00b7 ' + MSG['p' + st]); else pw.close();
+  };
   var ownServer = false;   // the agent (always running) answers the tool; without it, a server only for this export
   var stopServer = function () { if (!ownServer) return; try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "UULA PDF/srv.sh"; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
   var log = function (m) { try { app.doShellScript('echo "$(date +%T) ' + m.replace(/"/g, "'") + '" >> ' + q(sup + 'log.txt')); } catch (e) {} };
   try {
     app.doShellScript('mkdir -p ' + q(w) + ' && : > ' + q(sup + 'log.txt') + ' && cd ' + q(w) + ' && rm -rf x UULA-PDF-* && mkdir x');
-    // TEMP diagnostics for the agent (Dec 2026)
-    try { var dd = home + '/Desktop/ppt to pdf/Claude outputs'; app.doShellScript('if [ -d ' + q(dd) + ' ]; then { echo core ' + CORE_VERSION + '; date; echo arg: ' + q(arg) + '; pgrep -fl agent.sh; launchctl list | grep uula; ls -la ~/Library/LaunchAgents | grep uula; /usr/bin/curl -s -m 2 http://127.0.0.1:47615/; } > ' + q(dd + '/uula-diag.txt') + ' 2>&1; fi; true'); } catch (ed) {}
+    // the old always-on agent (Dec 2026 test) is not needed: PowerPoint can't reach it \u2014 remove it once
+    try { app.doShellScript('P=~/Library/LaunchAgents/com.uula.pdf.agent.plist; if [ -f $P ]; then launchctl bootout gui/$(id -u)/com.uula.pdf.agent 2>/dev/null; rm -f $P; pkill -f "nc -l 127.0.0.1 47615"; fi; true'); } catch (ea) {}
     log('export ' + file);
     // the progress server for the PDF tool
     setProg(1);
-    var agent = app.doShellScript('pgrep -f "UULA PDF/agent.sh" >/dev/null && echo yes || echo no') === 'yes';
-    if (!agent) {
-      ownServer = true; writeFile(sup + 'srv.sh', SRV_SH);
-      app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') + ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & true');
-    }
     // 1) the open presentation is saved first (the export reads the file on disk)
     stage = 'save';
     var base = file.replace(/^.*\//, ''), folder = file.replace(/\/[^\/]*$/, '').replace(/^.*\//, '');
