@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML \u2192 Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.7';
+var CORE_VERSION = '1.8';
 
 // ======================= pure part =======================
 var HD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
@@ -564,7 +564,7 @@ function macWindow() {
   var NSApp = $.NSApplication.sharedApplication;
   NSApp.setActivationPolicy(0);
   var st = { pending: null, open: true, dest: '' };
-  var ppiList = [150, 200, 300], pref = +macPrefs().ppi || 200;
+  var ppiList = [300, 200, 150], pref = +macPrefs().ppi || 200;
   // the classes (registered once per run)
   try {
     ObjC.registerSubclass({ name: 'UPDropView', superclass: 'NSView', methods: {
@@ -598,7 +598,7 @@ function macWindow() {
   var cv = win.contentView;
   var label = function (x, y, w, h, text, size, bold, color) {
     var t = $.NSTextField.alloc.initWithFrame($.NSMakeRect(x, y, w, h));
-    t.bezeled = false; t.drawsBackground = false; t.editable = false; t.selectable = false; t.alignment = 2;
+    t.bezeled = false; t.drawsBackground = false; t.editable = false; t.selectable = false; t.alignment = 1;   // centre
     t.font = bold ? $.NSFont.boldSystemFontOfSize(size) : $.NSFont.systemFontOfSize(size);
     if (color) t.textColor = color;
     t.stringValue = text; cv.addSubview(t); return t;
@@ -617,7 +617,7 @@ function macWindow() {
   drop.registerForDraggedTypes($(['NSFilenamesPboardType', 'public.file-url'])); cv.addSubview(drop);
   // the quality
   label(20, 112, W - 40, 20, MSG.wQuality, 12, true);
-  var seg = $.NSSegmentedControl.segmentedControlWithLabelsTrackingModeTargetAction($([MSG.qS + ' 150', MSG.qM + ' 200', MSG.qH + ' 300']), 0, $(), $());
+  var seg = $.NSSegmentedControl.segmentedControlWithLabelsTrackingModeTargetAction($([MSG.qH + ' 300', MSG.qM + ' 200', MSG.qS + ' 150']), 0, $(), $());
   seg.frame = $.NSMakeRect(20, 82, W - 40, 28);
   seg.selectedSegment = Math.max(0, ppiList.indexOf(pref)); cv.addSubview(seg);
   // the progress and the result
