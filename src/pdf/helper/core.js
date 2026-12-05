@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.4';
+var CORE_VERSION = '1.5';
 
 // ======================= pure part =======================
 var HD = '٠١٢٣٤٥٦٧٨٩';
@@ -443,14 +443,16 @@ function macExport(arg) {
   var sup = home + '/Library/Application Support/UULA PDF/', prog = sup + 'progress.json';
   var stamp = app.doShellScript('date +%Y%m%d%H%M%S'), nm = 'UULA-PDF-' + stamp;
   // the work folder: other apps' containers are closed to the helper, so it is ours; PowerPoint asks once for access to it (Grant Access)
-  var w = sup + 'work/' + stamp + '/';
+  var w = sup + 'work/';   // always the same folder: PowerPoint keeps its one-time access to it
   var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
   var setProg = function (st, x, y) { try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {} };
   var ownServer = false;   // the agent (always running) answers the tool; without it, a server only for this export
   var stopServer = function () { if (!ownServer) return; try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "UULA PDF/srv.sh"; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
   var log = function (m) { try { app.doShellScript('echo "$(date +%T) ' + m.replace(/"/g, "'") + '" >> ' + q(sup + 'log.txt')); } catch (e) {} };
   try {
-    app.doShellScript('mkdir -p ' + q(sup) + ' && : > ' + q(sup + 'log.txt') + ' && rm -rf ' + q(sup + 'work') + ' && mkdir -p ' + q(w + 'x'));
+    app.doShellScript('mkdir -p ' + q(w) + ' && : > ' + q(sup + 'log.txt') + ' && cd ' + q(w) + ' && rm -rf x UULA-PDF-* && mkdir x');
+    // TEMP diagnostics for the agent (Dec 2026)
+    try { var dd = home + '/Desktop/ppt to pdf/Claude outputs'; app.doShellScript('if [ -d ' + q(dd) + ' ]; then { echo core ' + CORE_VERSION + '; date; echo arg: ' + q(arg) + '; pgrep -fl agent.sh; launchctl list | grep uula; ls -la ~/Library/LaunchAgents | grep uula; /usr/bin/curl -s -m 2 http://127.0.0.1:47615/; } > ' + q(dd + '/uula-diag.txt') + ' 2>&1; fi; true'); } catch (ed) {}
     log('export ' + file);
     // the progress server for the PDF tool
     setProg(1);
@@ -504,7 +506,7 @@ function macExport(arg) {
     // 4) the links, then the PDF goes next to the .pptx
     stage = 'links'; setProg(5); log(stage);
     var r = macFinish(pdf, info, file).split('\n'), dest = r.shift();
-    app.doShellScript('rm -rf ' + q(w));
+    app.doShellScript('cd ' + q(w) + ' && rm -rf x UULA-PDF-*');
     setProg(6, String(fileSize(dest)), dest.replace(/^.*\//, '')); stopServer(); log('done ' + dest);
     var b = macDialog(r.join('\n'), [MSG.show, MSG.open, MSG.ok]);
     if (b === MSG.open) app.doShellScript('open ' + q(dest));
@@ -513,7 +515,7 @@ function macExport(arg) {
     var m = '[' + stage + '] ' + (e.message || e);
     log('error ' + m);
     try { app.runScript('tell application "Microsoft PowerPoint" to close presentation ' + asq(nm + '.pptx') + ' saving no', { in: 'AppleScript' }); } catch (e3) {}
-    try { app.doShellScript('rm -rf ' + q(w)); } catch (e4) {}
+    try { app.doShellScript('cd ' + q(w) + ' && rm -rf x UULA-PDF-*'); } catch (e4) {}
     setProg(-1, m); stopServer();
     macDialog(MSG.failed + '\n' + m, [MSG.ok], true);
   }
