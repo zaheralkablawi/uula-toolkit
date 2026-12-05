@@ -11,6 +11,7 @@
 | Graph | `graph` | `uula-graph` | باوربوينت + وورد |
 | Dark | `dark` | `uula-dark` | باوربوينت |
 | PPT Video Template | `cover` | `uula-dark` (صفحة Dark في وضع cover) | باوربوينت |
+| Shapes (في «أدوات أخرى»، `ribbon: false`) | `shapes` | `uula-shapes` | باوربوينت + وورد |
 
 ## كيف تعمل (التحميل الحي)
 - كل أداة تُفتح **من مستودعها هي** عند كل فتح: `tools/<id>/app.html` محمِّل صغير يجلب أحدث `app.html` من مستودع الأداة،
@@ -55,7 +56,7 @@
 
 ## البناء والنشر
 ```bash
-cd /home/claude && for r in uula-restyle uula-math uula-graph uula-dark; do
+cd /home/claude && for r in uula-restyle uula-math uula-graph uula-dark uula-shapes; do
   [ -d $r ] || git clone -q https://github.com/zaheralkablawi/$r.git; (cd $r && git pull -q --rebase); done   # النسخ المجاورة محدّثة قبل البناء
 cd uula-toolkit && git pull --rebase       # دائمًا قبل العمل وقبل الدفع (محادثات أخرى تدفع لنفس المستودعات)
 cd src && python3 build.py                 # يبني ../build/  (يحتاج python3 و node)

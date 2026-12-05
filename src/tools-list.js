@@ -19,5 +19,8 @@ var TK_TOOLS = [
     icon: TK_C + '<path d="M16 3.5a12.5 12.5 0 0 1 0 25z" fill="#1f71de"/>' },
   { id: 'cover', name: 'PPT Video Template', hosts: ['ppt'],
     desc: { ppt: 'شريحة الغلاف والشرائح الداخلية من قالب فيديو علا', ppt_en: 'Cover and inner slides from the UULA video template' },
-    icon: TK_C + '<rect x="8.6" y="11" width="14.8" height="10" rx="1.6" fill="#1f71de"/><path d="M12 15h8M13.5 18h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>' }
+    icon: TK_C + '<rect x="8.6" y="11" width="14.8" height="10" rx="1.6" fill="#1f71de"/><path d="M12 15h8M13.5 18h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>' },
+  { id: 'shapes', name: 'Shapes', hosts: ['ppt', 'word'], ribbon: false,
+    desc: { ppt: 'رسم شكل هندسي من صورة بالذكاء الاصطناعي', ppt_en: 'Redraw a geometry figure from an image with AI' },
+    icon: TK_C + '<path d="M9.6 21.6L14.6 11.2L22.4 21.6z" fill="none" stroke="#1f71de" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 7.6l.75 1.95 1.95.75-1.95.75L21 13l-.75-1.95-1.95-.75 1.95-.75z" fill="#1f71de"/>' }
 ];

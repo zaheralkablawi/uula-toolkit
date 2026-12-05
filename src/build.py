@@ -26,6 +26,7 @@ TOOLS = {
     'graph': PAGES + 'uula-graph/app.html',
     'dark': PAGES + 'uula-dark/app.html',
     'cover': PAGES + 'uula-dark/app.html',      # PPT Video Template = UULA Dark's page in "cover" mode
+    'shapes': PAGES + 'uula-shapes/app.html',
 }
 
 # ---------- Toolkit parts added to every tool ----------
@@ -84,9 +85,10 @@ BUNDLES = {
     'graph': sibling('uula-graph') or read(SRC / 'graph' / 'app.html'),
     'dark': dark,
     'cover': dark,
+    'shapes': sibling('uula-shapes') or read(SRC / 'shapes' / 'app.html'),
 }
 # keep src/math and src/graph in step with the bundles
-for k, f in [('math', SRC / 'math' / 'app.html'), ('graph', SRC / 'graph' / 'app.html')]:
+for k, f in [('math', SRC / 'math' / 'app.html'), ('graph', SRC / 'graph' / 'app.html'), ('shapes', SRC / 'shapes' / 'app.html')]:
     f.parent.mkdir(exist_ok=True)
     if not f.exists() or BUNDLES[k] != read(f): f.write_text(BUNDLES[k], encoding='utf8')
 
