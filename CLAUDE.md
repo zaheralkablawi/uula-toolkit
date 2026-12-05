@@ -125,7 +125,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
 - الأجزاء (كلها في `src/pdf/`، والبناء ينسخها إلى `pdf/`):
   - `app.html` — صفحة الأداة (لا مستودع خاص بها؛ لا صلاحية لإنشاء مستودعات). زر «تصدير PDF» يفتح الرابط
     `uulapdf://export?file=<Office.context.document.url>&ppi=<n>` بـ `openBrowserWindow`؛ و«لم يبدأ؟» يفتحه عبر `go.html`.
-    زرا «إبقاء المحدد إنجليزيًا/إرجاعه هنديًا» يضعان/يحذفان الوسم `UULA_PDF_EN` على الأشكال المحددة (أو الشرائح).
+    في ☰ ← «الإعدادات»: زرا «إبقاء المحدد إنجليزيًا/إرجاعه هنديًا» (طلب زاهر إخفاءهما من الواجهة الرئيسية) يضعان/يحذفان الوسم `UULA_PDF_EN` على الأشكال المحددة (أو الشرائح).
   - `helper/UULA PDF.applescript` — التطبيق المساعد (ASCII فقط): يحفظ العرض المفتوح، يفك الملف في
     `~/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/<stamp>` (داخل حاوية باوربوينت فلا يطلب منح وصول)،
     يشغّل `core.js prepare`، يضغط النسخة، يفتحها باوربوينت ويحفظها PDF (`save as PDF`)، ثم `core.js finish` (روابط بـ PDFKit)،

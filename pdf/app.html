@@ -55,6 +55,7 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 .mbox h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .mbox p{margin:6px 0}.mbox ul{margin:6px 0;padding-inline-start:1.2em}
 .mbox .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sset{display:grid;gap:8px}
 .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
 </style></head><body>
 <div class="wrap">
@@ -64,6 +65,7 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
     <div class="appmenu">
       <button type="button" class="ib" id="menuBtn" aria-expanded="false" data-i18n-title="menu"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
       <div class="menu" id="appMenu" hidden data-i18n-dir>
+        <button type="button" id="setItem" data-i18n="settings"></button>
         <button type="button" id="chkUpd" data-i18n="chkUpd"></button>
         <button type="button" id="helperItem" data-i18n="helperGet"></button>
         <button type="button" id="langItem" data-i18n="langName"></button>
@@ -84,16 +86,6 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
     <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
   </section>
 
-  <section class="panel">
-    <span class="label" data-i18n="enHead"></span>
-    <div class="chips"><span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip" data-i18n="c3"></span></div>
-    <div class="tools2">
-      <button type="button" class="tool" id="markEn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial">123</text></svg><span data-i18n="markEn"></span></button>
-      <button type="button" class="tool" id="markAr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13.4" font-size="8" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">١٢٣</text></svg><span data-i18n="markAr"></span></button>
-    </div>
-    <span class="note" data-i18n="markNote"></span>
-    <div class="status" id="status2" role="status"></div>
-  </section>
 
   <section class="panel" id="helperPanel">
     <span class="label" data-i18n="helperHead"></span>
@@ -103,6 +95,19 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 
   <div class="credit" dir="ltr">By Zaher Alkablawi <span id="ver"></span></div>
 </div>
+
+<div class="modal" id="setModal" hidden><div class="mbox" data-i18n-dir><h3><span data-i18n="settings"></span><button type="button" class="x" id="setX">×</button></h3>
+  <section class="sset">
+    <span class="label" data-i18n="enHead"></span>
+    <div class="chips"><span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip" data-i18n="c3"></span></div>
+    <div class="tools2">
+      <button type="button" class="tool" id="markEn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial">123</text></svg><span data-i18n="markEn"></span></button>
+      <button type="button" class="tool" id="markAr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13.4" font-size="8" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">١٢٣</text></svg><span data-i18n="markAr"></span></button>
+    </div>
+    <span class="note" data-i18n="markNote"></span>
+    <div class="status" id="status2" role="status"></div>
+  </section>
+</div></div>
 
 <div class="modal" id="modal" hidden><div class="mbox" data-i18n-dir><h3><span id="modalT"></span><button type="button" class="x" id="modalX">×</button></h3><div id="modalB"></div></div></div>
 
@@ -117,7 +122,7 @@ const load = (k, d) => { try { const v = localStorage.getItem(k); return v == nu
 
 // ---------- words ----------
 const D = {
-  ar: { dir: 'rtl', langName: 'English', menu: 'القائمة', update: 'تحديث متاح — اضغط', chkUpd: 'التحقق من التحديثات', about: 'حول الأداة',
+  ar: { dir: 'rtl', langName: 'English', menu: 'القائمة', settings: 'الإعدادات', update: 'تحديث متاح — اضغط', chkUpd: 'التحقق من التحديثات', about: 'حول الأداة',
     latest: 'لديك أحدث نسخة ✓', hasUpd: 'تحديث متاح ↻', noConn: 'لا اتصال',
     quality: 'دقة الصور', qS: 'صغير', qM: 'متوسط', qH: 'عالية',
     export: 'تصدير PDF', exportSub: 'أرقام هندية • روابط • حجم صغير',
@@ -133,7 +138,7 @@ const D = {
     helperHead: 'التطبيق المساعد (مرة واحدة)', helperNote: 'يصنع PDF ويحفظه بجانب الملف. ثبّته مرة واحدة على كل ماك.',
     helperGet: 'تنزيل UULA PDF للماك',
     aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
-  en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
+  en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', settings: 'Settings', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
     latest: 'You have the latest version ✓', hasUpd: 'Update available ↻', noConn: 'No connection',
     quality: 'Image quality', qS: 'Small', qM: 'Medium', qH: 'High',
     export: 'Export PDF', exportSub: 'Hindi digits • links • small size',
@@ -219,6 +224,11 @@ $('markAr').addEventListener('click', () => mark(false));
 const getHelper = () => openUrl(SITE + 'UULA-PDF-Mac.zip');
 $('helperBtn').addEventListener('click', getHelper);
 $('helperItem').addEventListener('click', () => { menu(false); getHelper(); });
+
+// ---------- settings (keep English digits) ----------
+$('setItem').addEventListener('click', () => { menu(false); say2(''); $('setModal').hidden = false; });
+$('setX').addEventListener('click', () => { $('setModal').hidden = true; });
+$('setModal').addEventListener('click', e => { if (e.target === $('setModal')) $('setModal').hidden = true; });
 
 // ---------- menu, about, language ----------
 function menu(o) { $('appMenu').hidden = !o; $('menuBtn').setAttribute('aria-expanded', String(o)); }
