@@ -227,7 +227,7 @@ $('exportBtn').addEventListener('click', () => {
     }
     try { localStorage.setItem('up-agent', ok ? 'ok' : (window._agentErr || 'no')); } catch (e) {}
     if (!ok) openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink));
-    watch(id);
+    watch(id, ok);
   })();
 });
 
@@ -241,7 +241,7 @@ function showProg(step) {
   $('progPct').textContent = step ? (W[step] || 0) + '%' : '';
 }
 const sizeTxt = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' ' + T('mb') : Math.round(b / 1024) + ' ' + T('kb');
-function watch(id) {
+function watch(id, agentOk) {
   clearInterval(poll); say(''); showProg(0);
   $('exportBtn').disabled = true;
   const t0 = Date.now(); let seen = false, busy = false;
@@ -261,7 +261,8 @@ function watch(id) {
     } catch (e) {}
     busy = false;
     const dt = Date.now() - t0;
-    if (!seen && dt > 15000 && poll) {
+    // UULA PDF needs a few seconds to start (it fetches its newest version first): wait longer when the agent took the job
+    if (!seen && dt > (agentOk ? 90000 : 20000) && poll) {
       // no answer: the helper did not start, or the pane can't reach it — the helper still shows its own message at the end
       end(); $('pwrap').hidden = true; say(T('noStart'), 'warn'); $('retry').hidden = false; $('toSettings').hidden = false;
     }
