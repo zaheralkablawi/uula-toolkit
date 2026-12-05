@@ -56,6 +56,13 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 .mbox p{margin:6px 0}.mbox ul{margin:6px 0;padding-inline-start:1.2em}
 .mbox .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .sset{display:grid;gap:8px}
+.step{display:flex;gap:9px;align-items:flex-start;padding:4px 0}
+.step+.step{border-top:1px solid var(--line);padding-top:10px}
+.circ{display:inline-grid;place-items:center;flex:none;width:1.65em;height:1.65em;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);font-size:12px;line-height:1;margin-top:2px}
+.step.done .circ{background:var(--accent);color:#fff}
+.sbody{display:grid;gap:7px;min-width:0;flex:1}.sbody>b{font-weight:600;font-size:14px}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}
+.lock{font-size:11.8px;color:var(--muted);text-align:center}
 .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
 </style></head><body>
 <div class="wrap">
@@ -75,22 +82,31 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
   </header>
 
   <section class="panel">
-    <span class="label" data-i18n="quality"></span>
-    <div class="seg" id="ppi">
-      <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
-      <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
-      <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
+    <div class="step" id="step1">
+      <span class="circ">١</span>
+      <div class="sbody">
+        <b data-i18n="helperHead"></b>
+        <span class="note" id="helperNote" data-i18n="helperNote"></span>
+        <button type="button" class="btn2" id="helperBtn"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="helperGet"></span></button>
+        <label class="chk"><input type="checkbox" id="s1Done"> <span data-i18n="s1Done"></span></label>
+      </div>
     </div>
-    <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
-    <div class="status" id="status" role="status"></div>
-    <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
-  </section>
-
-
-  <section class="panel" id="helperPanel">
-    <span class="label" data-i18n="helperHead"></span>
-    <span class="note" id="helperNote" data-i18n="helperNote"></span>
-    <button type="button" class="btn2" id="helperBtn"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="helperGet"></span></button>
+    <div class="step" id="step2">
+      <span class="circ">٢</span>
+      <div class="sbody">
+        <b data-i18n="s2Title"></b>
+        <span class="label" data-i18n="quality"></span>
+        <div class="seg" id="ppi">
+          <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
+          <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
+          <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
+        </div>
+        <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
+        <span class="lock" id="lockNote" data-i18n="lock"></span>
+        <div class="status" id="status" role="status"></div>
+        <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
+      </div>
+    </div>
   </section>
 
   <div class="credit" dir="ltr">By Zaher Alkablawi <span id="ver"></span></div>
@@ -135,7 +151,7 @@ const D = {
     markNote: 'للأشكال المحددة، أو للشرائح المحددة إن لم تحدد شكلًا.',
     selNone: '⚠ حدد شكلًا أو شريحة.', markedEn: n => `✓ ${n} — إنجليزي`, markedAr: n => `✓ ${n} — هندي`,
     shapes: 'شكل', slides: 'شريحة', apiOld: '⚠ نسخة باوربوينت قديمة لهذه الميزة.',
-    helperHead: 'التطبيق المساعد (مرة واحدة)', helperNote: 'يصنع PDF ويحفظه بجانب الملف. ثبّته مرة واحدة على كل ماك.',
+    helperHead: 'ثبّت التطبيق المساعد (مرة واحدة)', s1Done: 'تم التثبيت ✓', s2Title: 'صدّر PDF', lock: '🔒 أكمل الخطوة ١ أولًا', helperNote: 'يصنع PDF ويحفظه بجانب الملف. ثبّته مرة واحدة على كل ماك.',
     helperGet: 'تنزيل UULA PDF للماك',
     aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
   en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', settings: 'Settings', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
@@ -151,7 +167,7 @@ const D = {
     markNote: 'Selected shapes, or selected slides if no shape is selected.',
     selNone: '⚠ Select a shape or a slide.', markedEn: n => `✓ ${n} — English`, markedAr: n => `✓ ${n} — Hindi`,
     shapes: 'shape(s)', slides: 'slide(s)', apiOld: '⚠ PowerPoint is too old for this.',
-    helperHead: 'Helper app (once)', helperNote: 'Makes the PDF and saves it next to the file. Install once on each Mac.',
+    helperHead: 'Install the helper app (once)', s1Done: 'Installed ✓', s2Title: 'Export PDF', lock: '🔒 Finish step 1 first', helperNote: 'Makes the PDF and saves it next to the file. Install once on each Mac.',
     helperGet: 'Download UULA PDF for Mac',
     aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
 };
@@ -168,6 +184,15 @@ $('ver').textContent = VER;
 
 const say = (m, c) => { $('status').textContent = m || ''; $('status').className = 'status' + (c ? ' ' + c : ''); };
 const say2 = (m, c) => { $('status2').textContent = m || ''; $('status2').className = 'status' + (c ? ' ' + c : ''); };
+
+// ---------- step 1 (helper installed, ticked by hand) unlocks step 2 ----------
+function paintSteps() {
+  const ok = load('up-helper', false);
+  $('s1Done').checked = ok; $('step1').classList.toggle('done', ok);
+  $('exportBtn').disabled = !ok; $('lockNote').hidden = ok;
+  $('step2').style.opacity = ok ? '' : '.6';
+}
+$('s1Done').addEventListener('change', e => { save('up-helper', e.target.checked); paintSteps(); });
 
 // ---------- image quality ----------
 let ppi = load('up-ppi', 200);
@@ -188,7 +213,7 @@ $('exportBtn').addEventListener('click', () => {
   lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + Date.now();
   openUrl(lastLink);
   say(T('sent'));
-  $('exportBtn').disabled = true; setTimeout(() => { $('exportBtn').disabled = false; $('retry').hidden = false; }, 4000);
+  $('exportBtn').disabled = true; setTimeout(() => { paintSteps(); $('retry').hidden = false; }, 4000);
 });
 // if PowerPoint refuses to open the link itself: through a small web page that opens it
 $('retry').addEventListener('click', () => { if (lastLink) openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink)); });
@@ -263,7 +288,7 @@ $('aboutBtn').addEventListener('click', () => {
   $('chkUpd').addEventListener('click', () => { menu(false); check(true); });
 })();
 
-apply();
+apply(); paintSteps();
 if (window.Office) Office.onReady(() => { if (!isMac()) { $('helperNote').textContent = T('noMac'); } });
 </script>
 </body></html>
