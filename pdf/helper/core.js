@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML \u2192 Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.2';
+var CORE_VERSION = '1.3';
 
 // ======================= pure part =======================
 var HD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
@@ -443,6 +443,9 @@ function macProbe() {
     writeFile(sup + 'srv.sh', SRV_SH);
     app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') +
       ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & (sleep 90; rm -f ' + q(sup + 'serve.on') + '; sleep 2; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 & true');
+    // TEMP diagnostics (Dec 2026 test on Zaher's Mac): is the server answering?
+    var dd = ObjC.unwrap($.NSHomeDirectory()) + '/Desktop/ppt to pdf/Claude outputs';
+    app.doShellScript('sleep 2; if [ -d ' + q(dd) + ' ]; then { echo core ' + CORE_VERSION + '; date; ps ax | grep -E "srv.sh|nc -l" | grep -v grep; echo ---curl; /usr/bin/curl -s -m 3 -D - http://127.0.0.1:47615/ ; echo; echo ---curl2; /usr/bin/curl -s -m 3 http://127.0.0.1:47615/; echo; sw_vers; } > ' + q(dd + '/uula-diag.txt') + ' 2>&1; fi; true');
   } catch (e) {}
 }
 function macExport(arg) {
