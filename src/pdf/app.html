@@ -240,7 +240,8 @@ function watch(id) {
     try {
       const r = await fetch('http://127.0.0.1:47615/?' + Date.now(), { cache: 'no-store' });
       const j = await r.json();
-      if (String(j.id) === id) {
+      // this export, or an export already running (started another way, e.g. a file dropped on UULA PDF)
+      if (String(j.id) === id || (seen && j.step) || (j.step > 0 && j.step < 6)) {
         seen = true;
         if (j.error) { end(); $('pwrap').hidden = true; say(T('errMsg', j.error), 'err'); }
         else if (j.done) { end(); showProg(6); say(T('doneMsg', j.name || '', sizeTxt(j.size || 0)), 'ok'); setTimeout(() => { if (!poll) $('pwrap').hidden = true; }, 6000); }
