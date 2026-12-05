@@ -9,7 +9,6 @@
 | Design (= UULA Restyle) | `restyle` | `uula-restyle` | باوربوينت + وورد |
 | Arabic Math | `math` | `uula-math` | باوربوينت + وورد |
 | Graph | `graph` | `uula-graph` | باوربوينت + وورد |
-| Geometry | `geometry` | `uula-geometry` | باوربوينت + وورد |
 | Dark | `dark` | `uula-dark` | باوربوينت |
 | PPT Video Template | `cover` | `uula-dark` (صفحة Dark في وضع cover) | باوربوينت |
 
@@ -49,14 +48,14 @@
   - `cover-templates/` — قوالب PPT Video Template (تُنسخ إلى `tools/cover/templates`).
   - `mac/` — `install-mac.command` و`README.txt` (داخل ملف الماك).
   - `windows/` — مثبّت الويندوز (Go: `main.go`، `go.mod`، `build.sh`، `pkg/`).
-  - `math/` `graph/` `geometry/` `restyle/` `dark/` — نسخ احتياطية لصفحات الأدوات (تُستخدم إذا لم توجد المستودعات المجاورة). ليست مكان تعديل الأدوات.
+  - `math/` `graph/` `restyle/` `dark/` — نسخ احتياطية لصفحات الأدوات (تُستخدم إذا لم توجد المستودعات المجاورة). ليست مكان تعديل الأدوات.
   - `build_inner_templates.py` — أداة مساعدة لصنع قوالب الشرائح الداخلية.
 - `build/` — ناتج البناء، غير محفوظ في git.
 - أيقونات الشريط: SVG الأيقونة من `tools-list.js` تُرسم بـ Playwright (viewBox `2 2 28 28`، خلفية شفافة) إلى `src/assets/icons/`.
 
 ## البناء والنشر
 ```bash
-cd /home/claude && for r in uula-restyle uula-math uula-graph uula-dark uula-geometry; do
+cd /home/claude && for r in uula-restyle uula-math uula-graph uula-dark; do
   [ -d $r ] || git clone -q https://github.com/zaheralkablawi/$r.git; (cd $r && git pull -q --rebase); done   # النسخ المجاورة محدّثة قبل البناء
 cd uula-toolkit && git pull --rebase       # دائمًا قبل العمل وقبل الدفع (محادثات أخرى تدفع لنفس المستودعات)
 cd src && python3 build.py                 # يبني ../build/  (يحتاج python3 و node)
@@ -75,7 +74,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
 - أرسل للمستخدم صورًا للواجهة، وقل بوضوح ما جُرِّب في المحاكاة فقط وما يحتاج تجربة في باوربوينت.
 
 ## نسخ أخرى تُحدَّث مع Toolkit
-- المستودعات المستقلة لكل أداة (`uula-restyle`، `uula-math`، `uula-graph`، `uula-geometry`، `uula-dark`) — فيها التعديلات على الأدوات نفسها.
+- المستودعات المستقلة لكل أداة (`uula-restyle`، `uula-math`، `uula-graph`، `uula-dark`) — فيها التعديلات على الأدوات نفسها.
   تغييرات الشكل والاتساق تُطبَّق في Toolkit (الكل يستخدم Toolkit)؛ وأُضيف بعضها سابقًا للمستودعات المستقلة (restyle، dark).
 - `uula-math` له CLAUDE.md خاص، ونسخة claude.ai منه (انظر هناك).
 - نسخة احتياطية في مستودع `zaher-projects` (UULA-Arabic-Math، UULA-Graph، UULA-Restyle).
@@ -84,7 +83,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
 - الردود دائمًا **بالعربية، قصيرة ومباشرة** (حتى خيارات الأسئلة).
 - **نبّه قبل أي تعديل قد يضر الأداة** أو باقي الأدوات أو يجبر الفريق على تنصيب جديد.
 - **Claude يرفع إلى GitHub وينشر بنفسه**، مع `git pull --rebase` قبل كل دفع.
-- **عمل كل أداة في محادثتها**: إذا كان الطلب يخص أداة بعينها (Arabic Math، Graph، Geometry…) نبّه ولا تنفّذه هنا.
+- **عمل كل أداة في محادثتها**: إذا كان الطلب يخص أداة بعينها (Arabic Math، Graph…) نبّه ولا تنفّذه هنا.
 - يحب **الاتساق في الواجهة**: نفس الحجم والشكل والخط للأيقونات والأزرار في كل الأدوات.
 - التلميحات سطر واحد (سطران كحد أقصى) مع رموز.
 - اختبر قبل الدفع وأرسل صورًا للواجهة.
@@ -104,6 +103,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
 
 ## ما حُذف عمدًا (لا تُرجعه دون طلب)
 - أداة **PDF** (ومستودع uula-pdf) — حُذفت نهائيًا.
+- أداة **Geometry** — حُذفت من Toolkit (ديسمبر 2026) لتُبنى من جديد في محادثتها؛ عند إعادتها تُضاف من جديد (سطر في `tools-list.js` و`TOOLS`).
 - **الشريط الجانبي** وسهم التنقل بين الأدوات داخل كل أداة.
 - زر **EN** في الأعلى (اللغة من القائمة فقط).
 - أزرار «نافذة 2/3» القديمة (استُبدلت بزر لكل أداة).
