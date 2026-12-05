@@ -16,5 +16,10 @@ $sendTo = [Environment]::GetFolderPath('SendTo')
 $ws = New-Object -ComObject WScript.Shell
 $lnk = $ws.CreateShortcut((Join-Path $sendTo 'UULA PDF.lnk'))
 $lnk.TargetPath = 'wscript.exe'; $lnk.Arguments = '"' + (Join-Path $D 'launch.vbs') + '"'; $lnk.Save()
+# the UULA PDF window: a shortcut on the Desktop and in the Start menu (drop a .pptx on it, or open it)
+foreach ($dir in [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')) {
+  $k2 = $ws.CreateShortcut((Join-Path $dir 'UULA PDF.lnk'))
+  $k2.TargetPath = 'wscript.exe'; $k2.Arguments = '"' + (Join-Path $D 'launch.vbs') + '"'; $k2.IconLocation = 'imageres.dll,-102'; $k2.Save()
+}
 Write-Host ''
 Write-Host 'UULA PDF is installed.' -ForegroundColor Green

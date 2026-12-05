@@ -78,7 +78,8 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
     <div class="appmenu">
       <button type="button" class="ib" id="menuBtn" aria-expanded="false" data-i18n-title="menu"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
       <div class="menu" id="appMenu" hidden data-i18n-dir>
-        <button type="button" id="setItem" data-i18n="settings"></button>
+        <button type="button" id="dlMac" data-i18n="dlMac"></button>
+        <button type="button" id="dlWin" data-i18n="dlWin"></button>
         <button type="button" id="chkUpd" data-i18n="chkUpd"></button>
         <button type="button" id="langItem" data-i18n="langName"></button>
         <button type="button" id="aboutBtn" data-i18n="about"></button>
@@ -87,43 +88,13 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
   </header>
 
   <section class="panel">
-    <span class="label" data-i18n="quality"></span>
-    <div class="seg" id="ppi">
-      <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
-      <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
-      <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
-    </div>
     <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
     <div class="status" id="status" role="status"></div>
-    <button type="button" class="linkbtn" id="toSettings" hidden data-i18n="toSettings"></button>
     <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
   </section>
 
   <div class="credit" dir="ltr">By Zaher Alkablawi <span id="ver"></span></div>
 </div>
-
-<div class="modal" id="setModal" hidden><div class="mbox" data-i18n-dir><h3><span data-i18n="settings"></span><button type="button" class="x" id="setX">×</button></h3>
-  <section class="sset">
-    <span class="label" data-i18n="helperHead"></span>
-    <span class="note" data-i18n="helperNote"></span>
-    <div class="tools2">
-      <button type="button" class="btn2" id="getMac"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="getMac"></span></button>
-      <button type="button" class="btn2" id="getWin"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="getWin"></span></button>
-    </div>
-    <label class="chk"><input type="checkbox" id="s1Done"> <span data-i18n="s1Done"></span></label>
-  </section>
-  <hr class="sep">
-    <section class="sset">
-    <span class="label" data-i18n="enHead"></span>
-    <div class="chips"><span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip" data-i18n="c3"></span></div>
-    <div class="tools2">
-      <button type="button" class="tool" id="markEn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial">123</text></svg><span data-i18n="markEn"></span></button>
-      <button type="button" class="tool" id="markAr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13.4" font-size="8" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">١٢٣</text></svg><span data-i18n="markAr"></span></button>
-    </div>
-    <span class="note" data-i18n="markNote"></span>
-    <div class="status" id="status2" role="status"></div>
-  </section>
-</div></div>
 
 <div class="modal" id="modal" hidden><div class="mbox" data-i18n-dir><h3><span id="modalT"></span><button type="button" class="x" id="modalX">×</button></h3><div id="modalB"></div></div></div>
 
@@ -138,10 +109,10 @@ const load = (k, d) => { try { const v = localStorage.getItem(k); return v == nu
 
 // ---------- words ----------
 const D = {
-  ar: { dir: 'rtl', langName: 'English', menu: 'القائمة', settings: 'الإعدادات', update: 'تحديث متاح — اضغط', chkUpd: 'التحقق من التحديثات', about: 'حول الأداة',
+  ar: { dir: 'rtl', langName: 'English', menu: 'القائمة', dlMac: 'تنزيل UULA PDF للماك', dlWin: 'تنزيل UULA PDF للويندوز', update: 'تحديث متاح — اضغط', chkUpd: 'التحقق من التحديثات', about: 'حول الأداة',
     latest: 'لديك أحدث نسخة ✓', hasUpd: 'تحديث متاح ↻', noConn: 'لا اتصال',
     quality: 'دقة الصور', qS: 'صغير', qM: 'متوسط', qH: 'عالية',
-    export: 'تصدير PDF', exportSub: 'أرقام هندية • روابط • حجم صغير',
+    export: 'تصدير PDF', exportSub: 'أرقام هندية • روابط • حجم صغير — الخيارات في نافذة UULA PDF',
     sent: '⏳ يعمل UULA PDF — تقدّمه في نافذته، ورسالة عند الانتهاء.',
     retry: 'لم يبدأ؟ أعد المحاولة',
     noFile: '⚠ احفظ الملف على جهازك أولاً.', cloudFile: '⚠ الملف على السحابة — احفظ نسخة على جهازك.',
@@ -155,8 +126,8 @@ const D = {
     p0: 'بانتظار UULA PDF…', p1: 'حفظ الملف', p2: 'تحويل الأرقام', p3: 'تصغير الصور', p4: 'إنشاء PDF', p5: 'الروابط والحفظ', p6: 'تم ✓',
     doneMsg: (n, z) => `✓ تم: ${n} — ${z}`, errMsg: e => `⚠ تعذّر التصدير: ${e}`, mb: 'م.ب', kb: 'ك.ب', noProg: '⏳ يعمل في UULA PDF… تظهر رسالة عند الانتهاء.', getMac: 'للماك', getWin: 'للويندوز', helperNote: 'يصنع PDF ويحفظه بجانب الملف.',
     
-    aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>يحتاج التطبيق المساعد UULA PDF (☰ ← الإعدادات)، مرة واحدة على كل جهاز ماك أو ويندوز.</p><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
-  en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', settings: 'Settings', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
+    aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>يحتاج تطبيق UULA PDF (☰ ← تنزيل)، مرة واحدة على كل جهاز. افتح التطبيق نفسه لتسحب إليه الملفات وتختار دقة الصور.</p><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
+  en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', dlMac: 'Download UULA PDF for Mac', dlWin: 'Download UULA PDF for Windows', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
     latest: 'You have the latest version ✓', hasUpd: 'Update available ↻', noConn: 'No connection',
     quality: 'Image quality', qS: 'Small', qM: 'Medium', qH: 'High',
     export: 'Export PDF', exportSub: 'Hindi digits • links • small size',
@@ -173,7 +144,7 @@ const D = {
     p0: 'Waiting for UULA PDF…', p1: 'Saving the file', p2: 'Converting digits', p3: 'Shrinking images', p4: 'Making the PDF', p5: 'Links and saving', p6: 'Done ✓',
     doneMsg: (n, z) => `✓ Done: ${n} — ${z}`, errMsg: e => `⚠ Export failed: ${e}`, mb: 'MB', kb: 'KB', noProg: '⏳ Working in UULA PDF… a message shows when done.', getMac: 'Mac', getWin: 'Windows', helperNote: 'Makes the PDF and saves it next to the file.',
     
-    aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>Needs the UULA PDF helper (☰ ← Settings), once on each Mac or Windows computer.</p><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
+    aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>Needs the UULA PDF app (☰ ← Download), once on each computer. Open the app itself to drop files and choose the image quality.</p><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
 };
 let lang = load('up-lang', null) || (function () { try { return localStorage.getItem('tk-lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })();
 const T = (k, ...a) => { const v = D[lang][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -189,31 +160,19 @@ $('ver').textContent = VER;
 const say = (m, c) => { $('status').textContent = m || ''; $('status').className = 'status' + (c ? ' ' + c : ''); };
 const say2 = (m, c) => { $('status2').textContent = m || ''; $('status2').className = 'status' + (c ? ' ' + c : ''); };
 
-// ---------- the helper is installed (ticked by hand in Settings) ----------
-function paintSteps() { $('s1Done').checked = load('up-helper', false); }
-$('s1Done').addEventListener('change', e => { save('up-helper', e.target.checked); paintSteps(); if (e.target.checked) { say(''); $('toSettings').hidden = true; } });
-$('toSettings').addEventListener('click', () => openSettings());
-
-// ---------- image quality ----------
-let ppi = load('up-ppi', 200);
-function paintPpi() { $('ppi').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === ppi))); }
-$('ppi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ppi = +b.dataset.v; save('up-ppi', ppi); paintPpi(); });
-paintPpi();
-
 // ---------- export: the helper app does the work (Office on Mac can't save files from an add-in) ----------
 const openUrl = u => { try { Office.context.ui.openBrowserWindow(u); } catch (e) { window.open(u, '_blank'); } };
 const isMac = () => { try { return Office.context.platform === Office.PlatformType.Mac; } catch (e) { return /Mac/.test(navigator.platform); } };
 const isWin = () => { try { return Office.context.platform === Office.PlatformType.PC; } catch (e) { return /Win/.test(navigator.platform); } };
 let lastLink = '';
 $('exportBtn').addEventListener('click', () => {
-  $('retry').hidden = true; $('toSettings').hidden = true;
+  $('retry').hidden = true;
   if (!isMac() && !isWin()) { say(T('noMac'), 'warn'); return; }
-  if (!load('up-helper', false)) { say(T('needHelper'), 'err'); $('toSettings').hidden = false; return; }
   let url = ''; try { url = Office.context.document.url || ''; } catch (e) {}
   if (!url) { say(T('noFile'), 'warn'); return; }
   if (/^https?:/i.test(url)) { say(T('cloudFile'), 'warn'); return; }
   const id = String(Date.now());
-  lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + id;
+  lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&t=' + id;
   // PowerPoint for Mac lets an add-in neither open uulapdf:// links nor reach anything on the computer (tried: openBrowserWindow,
   // link click, fetch to http://127.0.0.1 / localhost → "Load failed"). The browser opens the link (once: "Always allow").
   // The progress shows in UULA PDF's own window.
@@ -225,44 +184,9 @@ $('exportBtn').addEventListener('click', () => {
 // if PowerPoint refuses to open the link itself: through a small web page that opens it
 $('retry').addEventListener('click', () => { if (lastLink) openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink)); });
 
-// ---------- keep English: a tag on the selected shapes (or slides); the helper reads it ----------
-async function mark(on) {
-  say2('');
-  try {
-    if (!Office.context.requirements.isSetSupported('PowerPointApi', '1.3')) { say2(T('apiOld'), 'warn'); return; }
-    await PowerPoint.run(async ctx => {
-      const shapes = ctx.presentation.getSelectedShapes(); shapes.load('items'); await ctx.sync();
-      let list = shapes.items, what = 'shapes';
-      if (!list.length) {
-        const sl = ctx.presentation.getSelectedSlides(); sl.load('items'); await ctx.sync();
-        list = sl.items; what = 'slides';
-      }
-      if (!list.length) { say2(T('selNone'), 'warn'); return; }
-      if (on) list.forEach(o => o.tags.add(KEY, '1'));
-      else {
-        const tags = list.map(o => { const t = o.tags.getItemOrNullObject(KEY); t.load('key'); return t; });
-        await ctx.sync();
-        tags.forEach((t, i) => { if (!t.isNullObject) list[i].tags.delete(KEY); });
-      }
-      await ctx.sync();
-      say2((on ? T('markedEn', list.length) : T('markedAr', list.length)) + ' ' + T(what), 'ok');
-    });
-  } catch (e) { say2('⚠ ' + (e.message || e), 'err'); }
-}
-$('markEn').addEventListener('click', () => mark(true));
-$('markAr').addEventListener('click', () => mark(false));
-
-// ---------- helper download (Settings) ----------
-$('getMac').addEventListener('click', () => openUrl(SITE + 'UULA-PDF-Mac.zip'));
-$('getWin').addEventListener('click', () => openUrl(SITE + 'UULA-PDF-Windows.zip'));
-function openSettings() {
-  menu(false); say2('');
-  $('getMac').classList.toggle('cur', isMac()); $('getWin').classList.toggle('cur', isWin());
-  $('setModal').hidden = false;
-}
-$('setItem').addEventListener('click', openSettings);
-$('setX').addEventListener('click', () => { $('setModal').hidden = true; });
-$('setModal').addEventListener('click', e => { if (e.target === $('setModal')) $('setModal').hidden = true; });
+// ---------- the UULA PDF app (its window holds the options: image quality…) ----------
+$('dlMac').addEventListener('click', () => { menu(false); openUrl(SITE + 'UULA-PDF-Mac.zip'); });
+$('dlWin').addEventListener('click', () => { menu(false); openUrl(SITE + 'UULA-PDF-Windows.zip'); });
 
 // ---------- menu, about, language ----------
 function menu(o) { $('appMenu').hidden = !o; $('menuBtn').setAttribute('aria-expanded', String(o)); }
@@ -297,7 +221,7 @@ $('aboutBtn').addEventListener('click', () => {
   $('chkUpd').addEventListener('click', () => { menu(false); check(true); });
 })();
 
-apply(); paintSteps();
+apply();
 
 </script>
 </body></html>

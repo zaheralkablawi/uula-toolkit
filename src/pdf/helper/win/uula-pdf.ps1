@@ -50,6 +50,69 @@ function Box([string]$text, [string[]]$buttons, [bool]$warn = $false) {
 }
 function SizeText([long]$b) { if ($b -gt 1048576) { '{0:N1} {1}' -f ($b / 1048576), $M.mb } else { '{0} {1}' -f [math]::Round($b / 1024), $M.kb } }
 
+# ---------- no file given: the UULA PDF window (drop a .pptx, choose the quality, see the progress) ----------
+if (-not $Arg) {
+  $Prefs = Join-Path $Base 'prefs.json'
+  $ppi = 200; try { $ppi = [int]((Get-Content $Prefs -Raw | ConvertFrom-Json).ppi) } catch {}; if (-not $ppi) { $ppi = 200 }
+  $f = New-Object Windows.Forms.Form
+  $f.Text = 'UULA PDF'; $f.Size = New-Object Drawing.Size(460, 400); $f.StartPosition = 'CenterScreen'
+  $f.FormBorderStyle = 'FixedSingle'; $f.MaximizeBox = $false; $f.RightToLeft = 'Yes'; $f.RightToLeftLayout = $true
+  $f.Font = New-Object Drawing.Font('Segoe UI', 10); $f.BackColor = [Drawing.Color]::White; $f.AllowDrop = $true
+  $blue = [Drawing.Color]::FromArgb(31, 113, 222)
+  $zone = New-Object Windows.Forms.Panel; $zone.Location = New-Object Drawing.Point(20, 16); $zone.Size = New-Object Drawing.Size(404, 170)
+  $zone.BackColor = [Drawing.Color]::FromArgb(231, 239, 252); $zone.AllowDrop = $true
+  $zone.Add_Paint({ param($s, $e) $pen = New-Object Drawing.Pen($blue, 2); $pen.DashStyle = 'Dash'; $e.Graphics.DrawRectangle($pen, 1, 1, $s.Width - 3, $s.Height - 3); $pen.Dispose() })
+  $l1 = New-Object Windows.Forms.Label; $l1.Text = [string][char]0x2B07; $l1.Font = New-Object Drawing.Font('Segoe UI Symbol', 26); $l1.ForeColor = $blue
+  $l1.TextAlign = 'MiddleCenter'; $l1.Location = New-Object Drawing.Point(0, 12); $l1.Size = New-Object Drawing.Size(404, 50)
+  $l2 = New-Object Windows.Forms.Label; $l2.Text = $M.wDrop; $l2.Font = New-Object Drawing.Font('Segoe UI', 13, [Drawing.FontStyle]::Bold)
+  $l2.TextAlign = 'MiddleCenter'; $l2.Location = New-Object Drawing.Point(0, 64); $l2.Size = New-Object Drawing.Size(404, 30)
+  $l3 = New-Object Windows.Forms.Label; $l3.Text = $M.wOr; $l3.ForeColor = [Drawing.Color]::Gray
+  $l3.TextAlign = 'MiddleCenter'; $l3.Location = New-Object Drawing.Point(0, 94); $l3.Size = New-Object Drawing.Size(404, 22)
+  $bc = New-Object Windows.Forms.Button; $bc.Text = $M.wChoose; $bc.Location = New-Object Drawing.Point(132, 120); $bc.Size = New-Object Drawing.Size(140, 32)
+  $zone.Controls.AddRange(@($l1, $l2, $l3, $bc))
+  $lq = New-Object Windows.Forms.Label; $lq.Text = $M.wQuality; $lq.Font = New-Object Drawing.Font('Segoe UI', 9, [Drawing.FontStyle]::Bold)
+  $lq.Location = New-Object Drawing.Point(20, 196); $lq.Size = New-Object Drawing.Size(404, 20)
+  $q = @(); $i = 0
+  foreach ($v in 150, 200, 300) {
+    $r = New-Object Windows.Forms.RadioButton; $r.Appearance = 'Button'; $r.TextAlign = 'MiddleCenter'; $r.Tag = $v
+    $r.Text = @($M.qS, $M.qM, $M.qH)[$i] + ' ' + $v; $r.Size = New-Object Drawing.Size(134, 32); $r.Location = New-Object Drawing.Point((20 + $i * 135), 218)
+    $r.Checked = ($v -eq $ppi); $q += $r; $i++
+  }
+  $bar = New-Object Windows.Forms.ProgressBar; $bar.Location = New-Object Drawing.Point(20, 262); $bar.Size = New-Object Drawing.Size(404, 14); $bar.Visible = $false
+  $st = New-Object Windows.Forms.Label; $st.Text = $M.wHint; $st.ForeColor = [Drawing.Color]::Gray; $st.TextAlign = 'MiddleCenter'
+  $st.Location = New-Object Drawing.Point(20, 282); $st.Size = New-Object Drawing.Size(404, 44)
+  $f.Controls.AddRange(@($zone, $lq) + $q + @($bar, $st))
+  $state = @{ id = ''; t0 = $null }
+  $go = {
+    param($path)
+    if (-not $path) { return }
+    $sel = ($q | Where-Object { $_.Checked } | Select-Object -First 1); $pp = 200; if ($sel) { $pp = [int]$sel.Tag }
+    try { [IO.File]::WriteAllText($Prefs, (@{ ppi = $pp } | ConvertTo-Json -Compress)) } catch {}
+    $state.id = [string][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); $state.t0 = Get-Date
+    $link = 'uulapdf://export?file=' + [Uri]::EscapeDataString($path) + '&ppi=' + $pp + '&t=' + $state.id
+    Start-Process -FilePath 'wscript.exe' -ArgumentList @('"' + (Join-Path $Base 'launch.vbs') + '"', '"' + $link + '"')
+    $bar.Value = 2; $bar.Visible = $true; $st.ForeColor = [Drawing.Color]::Black; $st.Text = $M.p1
+  }
+  $drop = { param($s, $e) $p = @($e.Data.GetData([Windows.Forms.DataFormats]::FileDrop)) | Where-Object { $_ -match '\.pptx$' } | Select-Object -First 1; & $go $p }
+  $enter = { param($s, $e) if ($e.Data.GetDataPresent([Windows.Forms.DataFormats]::FileDrop)) { $e.Effect = 'Copy' } }
+  foreach ($c in @($f, $zone, $l1, $l2, $l3)) { $c.AllowDrop = $true; $c.Add_DragEnter($enter); $c.Add_DragDrop($drop) }
+  $bc.Add_Click({ $d = New-Object Windows.Forms.OpenFileDialog; $d.Filter = 'PowerPoint (*.pptx)|*.pptx'; if ($d.ShowDialog() -eq 'OK') { & $go $d.FileName } })
+  # the progress, read from progress.json (written by the export process)
+  $pct = @{ 1 = 5; 2 = 18; 3 = 35; 4 = 55; 5 = 92 }
+  $tm = New-Object Windows.Forms.Timer; $tm.Interval = 500
+  $tm.Add_Tick({
+    if (-not $state.id) { return }
+    try { $j = Get-Content (Join-Path $Base 'progress.json') -Raw | ConvertFrom-Json } catch { return }
+    if ([string]$j.id -ne $state.id) { return }
+    if ($j.error) { $state.id = ''; $bar.Visible = $false; $st.ForeColor = [Drawing.Color]::Firebrick; $st.Text = $M.failed + ' ' + $j.error }
+    elseif ($j.done) { $state.id = ''; $bar.Visible = $false; $st.ForeColor = [Drawing.Color]::SeaGreen; $st.Text = $M.done + '  ' + $j.name + '  ' + (SizeText ([long]$j.size)) }
+    elseif ($pct.ContainsKey([int]$j.step)) { $bar.Value = $pct[[int]$j.step]; $st.Text = ([string]$j.step) + '/5 ' + [char]0xB7 + ' ' + $M.('p' + $j.step) }
+  })
+  $tm.Start()
+  [void]$f.ShowDialog()
+  exit
+}
+
 # ---------- the file ----------
 $parts = (Core @('parse', $Arg)) -split "`n"
 $File = $parts[0].Trim(); $Ppi = [int]$parts[1]; $Id = ''; if ($parts.Count -gt 2) { $Id = $parts[2].Trim() }

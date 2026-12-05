@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.6';
+var CORE_VERSION = '1.7';
 
 // ======================= pure part =======================
 var HD = '٠١٢٣٤٥٦٧٨٩';
@@ -240,16 +240,16 @@ function progressJson(id, step, a, b) {
 
 // "uulapdf://export?file=…&ppi=200&t=<id>" or a path → {file, ppi, id}
 function parseArg(u) {
-  var file = u, ppi = 200, id = '';
+  var file = u, ppi = 200, id = '', given = false;
   if (/^uulapdf:/i.test(u)) {
     var q = u.slice(u.indexOf('?') + 1).split('&'); file = '';
     q.forEach(function (kv) {
       var i = kv.indexOf('='), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
-      if (k === 'file') file = v; if (k === 'ppi') ppi = +v || 200; if (k === 't') id = v;
+      if (k === 'file') file = v; if (k === 'ppi') { ppi = +v || 200; given = true; } if (k === 't') id = v;
     });
   }
   if (/^file:\/\//i.test(file)) file = decodeURIComponent(file.replace(/^file:\/\/(localhost)?/i, ''));
-  return { file: file, ppi: Math.max(96, Math.min(600, ppi)), id: id };
+  return { file: file, ppi: Math.max(96, Math.min(600, ppi)), id: id, ppiGiven: given };
 }
 
 // ======================= messages (Arabic, the helper's dialogs) =======================
@@ -261,6 +261,8 @@ var MSG = {
   notPptx: 'هذا ليس ملف باوربوينت (pptx).',
   start: 'جارٍ التصدير…',
   done: 'تم التصدير ✓',
+  wDrop: 'اسحب ملف الباوربوينت هنا', wOr: 'أو', wChoose: 'اختر ملفًا…', wQuality: 'دقة الصور', wHint: 'يُحفظ PDF بجانب الملف • أرقام هندية • روابط • حجم صغير',
+  qS: 'صغير', qM: 'متوسط', qH: 'عالية',
   p1: 'حفظ الملف…', p2: 'تحويل الأرقام وتصغير الصور…', p3: 'تحويل الأرقام وتصغير الصور…', p4: 'إنشاء PDF في باوربوينت…', p5: 'الروابط والحفظ…',
   failed: 'تعذّر التصدير:',
   warnMath: 'تنبيه: صور UULA Math في هذه الشرائح مكتوبة بأرقام إنجليزية (صور لا تتغير):',
@@ -455,21 +457,32 @@ function ProgWin() {
   this.set = function (pct, text) { if (!w) return; try { bar.doubleValue = pct; lab.stringValue = text; w.display; pump(); } catch (e) {} };
   this.close = function () { if (!w) return; try { w.orderOut(null); w.close; pump(); } catch (e) {} w = null; };
 }
-function macExport(arg) {
+// the options of the UULA PDF window (image quality), kept in prefs.json
+function macPrefs(set) {
+  var f = ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/UULA PDF/prefs.json', o = {};
+  try { o = JSON.parse(readFile(f) || '{}'); } catch (e) {}
+  if (set) { for (var k in set) o[k] = set[k]; try { macApp().doShellScript('mkdir -p ' + q(f.replace(/\/[^\/]*$/, ''))); writeFile(f, JSON.stringify(o)); } catch (e) {} }
+  return o;
+}
+// ui (optional): the UULA PDF window — {set(pct, text), done(text, dest), error(text)}; without it, a progress window and dialogs
+function macExport(arg, ui) {
   var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
   var a = parseArg(arg), file = a.file;
-  if (!file) { macDialog(MSG.notSaved, [MSG.ok], true); return ''; }
-  if (/^https?:/i.test(file)) { macDialog(MSG.cloud, [MSG.ok], true); return ''; }
-  if (!/\.pptx$/i.test(file)) { macDialog(MSG.notPptx + '\n' + file, [MSG.ok], true); return ''; }
+  if (!a.ppiGiven) a.ppi = +macPrefs().ppi || 200;
+  var fail = function (t) { if (ui) ui.error(t); else macDialog(t, [MSG.ok], true); };
+  if (!file) { fail(MSG.notSaved); return ''; }
+  if (/^https?:/i.test(file)) { fail(MSG.cloud); return ''; }
+  if (!/\.pptx$/i.test(file)) { fail(MSG.notPptx + '\n' + file); return ''; }
   var sup = home + '/Library/Application Support/UULA PDF/', prog = sup + 'progress.json';
   var stamp = app.doShellScript('date +%Y%m%d%H%M%S'), nm = 'UULA-PDF-' + stamp;
   // the work folder: other apps' containers are closed to the helper, so it is ours; PowerPoint asks once for access to it (Grant Access)
   var w = sup + 'work/';   // always the same folder: PowerPoint keeps its one-time access to it
   var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
-  var pw = new ProgWin(), PCT = { 1: 5, 2: 18, 3: 35, 4: 55, 5: 92 };
+  var pw = ui ? null : new ProgWin(), PCT = { 1: 5, 2: 18, 3: 35, 4: 55, 5: 92 };
   var setProg = function (st, x, y) {
     try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {}
-    if (st >= 1 && st <= 5) pw.set(PCT[st], st + '/5 · ' + MSG['p' + st]); else pw.close();
+    var on = st >= 1 && st <= 5, text = on ? st + '/5 · ' + MSG['p' + st] : '';
+    if (ui) { if (on) ui.set(PCT[st], text); } else if (on) pw.set(PCT[st], text); else pw.close();
   };
   var ownServer = false;   // the agent (always running) answers the tool; without it, a server only for this export
   var stopServer = function () { if (!ownServer) return; try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "UULA PDF/srv.sh"; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
@@ -528,16 +541,127 @@ function macExport(arg) {
     var r = macFinish(pdf, info, file).split('\n'), dest = r.shift();
     app.doShellScript('cd ' + q(w) + ' && rm -rf x UULA-PDF-*');
     setProg(6, String(fileSize(dest)), dest.replace(/^.*\//, '')); stopServer(); log('done ' + dest);
-    var b = macDialog(r.join('\n'), [MSG.show, MSG.open, MSG.ok]);
-    if (b === MSG.open) app.doShellScript('open ' + q(dest));
-    if (b === MSG.show) app.doShellScript('open -R ' + q(dest));
+    if (ui) ui.done(r.join('\n'), dest);
+    else {
+      var b = macDialog(r.join('\n'), [MSG.show, MSG.open, MSG.ok]);
+      if (b === MSG.open) app.doShellScript('open ' + q(dest));
+      if (b === MSG.show) app.doShellScript('open -R ' + q(dest));
+    }
   } catch (e) {
     var m = '[' + stage + '] ' + (e.message || e);
     log('error ' + m);
     try { app.runScript('tell application "Microsoft PowerPoint" to close presentation ' + asq(nm + '.pptx') + ' saving no', { in: 'AppleScript' }); } catch (e3) {}
     try { app.doShellScript('cd ' + q(w) + ' && rm -rf x UULA-PDF-*'); } catch (e4) {}
     setProg(-1, m); stopServer();
-    macDialog(MSG.failed + '\n' + m, [MSG.ok], true);
+    fail(MSG.failed + '\n' + m);
+  }
+  return '';
+}
+
+// ---------- the UULA PDF window (opened when the app is opened by itself): drop a .pptx, choose the quality, see the progress ----------
+function macWindow() {
+  ObjC.import('Cocoa');
+  var NSApp = $.NSApplication.sharedApplication;
+  NSApp.setActivationPolicy(0);
+  var st = { pending: null, open: true, dest: '' };
+  var ppiList = [150, 200, 300], pref = +macPrefs().ppi || 200;
+  // the classes (registered once per run)
+  try {
+    ObjC.registerSubclass({ name: 'UPDropView', superclass: 'NSView', methods: {
+      'draggingEntered:': { types: ['unsigned long', ['id']], implementation: function (s) { return 1; } },
+      'draggingUpdated:': { types: ['unsigned long', ['id']], implementation: function (s) { return 1; } },
+      'prepareForDragOperation:': { types: ['bool', ['id']], implementation: function (s) { return true; } },
+      'performDragOperation:': { types: ['bool', ['id']], implementation: function (s) {
+        try {
+          var names = ObjC.deepUnwrap(s.draggingPasteboard.propertyListForType('NSFilenamesPboardType')) || [];
+          for (var i = 0; i < names.length; i++) if (/\.pptx$/i.test(names[i])) { st.pending = names[i]; return true; }
+          st.pending = names[0] || null;
+        } catch (e) {}
+        return true;
+      } } } });
+  } catch (e) {}
+  try {
+    ObjC.registerSubclass({ name: 'UPCtl', superclass: 'NSObject', methods: {
+      'choose:': { types: ['void', ['id']], implementation: function (x) {
+        var p = $.NSOpenPanel.openPanel; p.allowedFileTypes = $(['pptx']); p.allowsMultipleSelection = false;
+        if (p.runModal == 1) st.pending = ObjC.unwrap(p.URL.path);
+      } },
+      'openPdf:': { types: ['void', ['id']], implementation: function (x) { if (st.dest) macApp().doShellScript('open ' + q(st.dest)); } },
+      'showPdf:': { types: ['void', ['id']], implementation: function (x) { if (st.dest) macApp().doShellScript('open -R ' + q(st.dest)); } },
+      'windowWillClose:': { types: ['void', ['id']], implementation: function (n) { st.open = false; } } } });
+  } catch (e) {}
+  var ctl = $.UPCtl.alloc.init;
+  var blue = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0x1f / 255, 0x71 / 255, 0xde / 255, 1);
+  var W = 420, H = 340;
+  var win = $.NSWindow.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, W, H), 1 | 2 | 4, 2, false);
+  win.title = 'UULA PDF'; win.releasedWhenClosed = false; win.delegate = ctl; win.center;
+  var cv = win.contentView;
+  var label = function (x, y, w, h, text, size, bold, color) {
+    var t = $.NSTextField.alloc.initWithFrame($.NSMakeRect(x, y, w, h));
+    t.bezeled = false; t.drawsBackground = false; t.editable = false; t.selectable = false; t.alignment = 2;
+    t.font = bold ? $.NSFont.boldSystemFontOfSize(size) : $.NSFont.systemFontOfSize(size);
+    if (color) t.textColor = color;
+    t.stringValue = text; cv.addSubview(t); return t;
+  };
+  // the drop area
+  var box = $.NSBox.alloc.initWithFrame($.NSMakeRect(20, 150, W - 40, 170));
+  box.boxType = 4; box.borderColor = blue; box.borderWidth = 2; box.cornerRadius = 14;
+  box.fillColor = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0.906, 0.937, 0.988, 1); box.titlePosition = 0;
+  cv.addSubview(box);
+  label(30, 250, W - 60, 40, '⬇', 30, false, blue);
+  label(30, 215, W - 60, 26, MSG.wDrop, 17, true);
+  label(30, 192, W - 60, 20, MSG.wOr, 12, false, $.NSColor.secondaryLabelColor);
+  var choose = $.NSButton.buttonWithTitleTargetAction(MSG.wChoose, ctl, 'choose:');
+  choose.frame = $.NSMakeRect(W / 2 - 70, 158, 140, 30); cv.addSubview(choose);
+  var drop = $.UPDropView.alloc.initWithFrame($.NSMakeRect(20, 190, W - 40, 130));
+  drop.registerForDraggedTypes($(['NSFilenamesPboardType', 'public.file-url'])); cv.addSubview(drop);
+  // the quality
+  label(20, 112, W - 40, 20, MSG.wQuality, 12, true);
+  var seg = $.NSSegmentedControl.segmentedControlWithLabelsTrackingModeTargetAction($([MSG.qS + ' 150', MSG.qM + ' 200', MSG.qH + ' 300']), 0, $(), $());
+  seg.frame = $.NSMakeRect(20, 82, W - 40, 28);
+  seg.selectedSegment = Math.max(0, ppiList.indexOf(pref)); cv.addSubview(seg);
+  // the progress and the result
+  var bar = $.NSProgressIndicator.alloc.initWithFrame($.NSMakeRect(20, 56, W - 40, 16));
+  bar.indeterminate = false; bar.minValue = 0; bar.maxValue = 100; bar.hidden = true; cv.addSubview(bar);
+  var stat = label(20, 18, W - 40, 36, MSG.wHint, 12, false, $.NSColor.secondaryLabelColor);
+  stat.lineBreakMode = 0; stat.maximumNumberOfLines = 2;
+  var bOpen = $.NSButton.buttonWithTitleTargetAction(MSG.open, ctl, 'openPdf:'), bShow = $.NSButton.buttonWithTitleTargetAction(MSG.show, ctl, 'showPdf:');
+  bOpen.frame = $.NSMakeRect(W / 2 + 5, 16, 120, 30); bShow.frame = $.NSMakeRect(W / 2 - 125, 16, 120, 30);
+  bOpen.hidden = true; bShow.hidden = true; cv.addSubview(bOpen); cv.addSubview(bShow);
+  win.makeKeyAndOrderFront(null); NSApp.activateIgnoringOtherApps(true);
+
+  var pump = function () {
+    var until = $.NSDate.dateWithTimeIntervalSinceNow(0.03);
+    for (;;) {
+      var ev = NSApp.nextEventMatchingMaskUntilDateInModeDequeue(4294967295, until, $.NSDefaultRunLoopMode, true);
+      if (!ev || ev.isNil()) break;
+      NSApp.sendEvent(ev);
+    }
+    win.display;
+  };
+  var busy = function (on) { choose.enabled = !on; seg.enabled = !on; bar.hidden = !on; if (on) { bOpen.hidden = true; bShow.hidden = true; } };
+  var ui = {
+    set: function (pct, text) { bar.doubleValue = pct; stat.textColor = $.NSColor.labelColor; stat.stringValue = text; pump(); },
+    done: function (text, dest) {
+      st.dest = dest; busy(false); bar.hidden = true;
+      stat.textColor = $.NSColor.systemGreenColor; stat.stringValue = text.replace(/\n\n/g, '\n').split('\n').slice(0, 2).join('   ');
+      var extra = text.split('\n\n').slice(2).join('\n');
+      if (extra) stat.toolTip = extra;
+      stat.frame = $.NSMakeRect(20, 50, W - 40, 26); bOpen.hidden = false; bShow.hidden = false; pump();
+      if (extra) macDialog(extra, [MSG.ok], true);
+    },
+    error: function (text) { busy(false); stat.frame = $.NSMakeRect(20, 18, W - 40, 36); stat.textColor = $.NSColor.systemRedColor; stat.stringValue = text; pump(); }
+  };
+  while (st.open && win.isVisible) {
+    pump();
+    if (st.pending) {
+      var f = st.pending; st.pending = null;
+      var ppi = ppiList[seg.selectedSegment] || 200; macPrefs({ ppi: ppi });
+      stat.frame = $.NSMakeRect(20, 18, W - 40, 36);
+      busy(true); ui.set(2, MSG.p1);
+      try { macExport(f + '', ui); } catch (e) { ui.error(MSG.failed + ' ' + e.message); }
+      busy(false);
+    }
   }
   return '';
 }
@@ -547,7 +671,7 @@ function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
-  if (c === 'ready') { macDialog(MSG.ready, [MSG.ok]); return ''; }
+  if (c === 'ready') return macWindow();
   if (c === 'export') return macExport(argv[1]);
   if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
