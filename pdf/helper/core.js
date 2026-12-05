@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML \u2192 Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.3';
+var CORE_VERSION = '1.4';
 
 // ======================= pure part =======================
 var HD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
@@ -434,20 +434,6 @@ function macDialog(text, buttons, warn) {
   if (warn) o.withIcon = 'caution';
   try { return app.displayDialog(text, o).buttonReturned; } catch (e) { return ''; }
 }
-// opening the app by itself also answers the PDF tool for 90 s (step 2): a test that the tool can reach the helper
-function macProbe() {
-  try {
-    var app = macApp(), sup = ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/UULA PDF/';
-    app.doShellScript('mkdir -p ' + q(sup));
-    writeFile(sup + 'progress.json', progressJson('probe', 2));
-    writeFile(sup + 'srv.sh', SRV_SH);
-    app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') +
-      ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & (sleep 90; rm -f ' + q(sup + 'serve.on') + '; sleep 2; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 & true');
-    // TEMP diagnostics (Dec 2026 test on Zaher's Mac): is the server answering?
-    var dd = ObjC.unwrap($.NSHomeDirectory()) + '/Desktop/ppt to pdf/Claude outputs';
-    app.doShellScript('sleep 2; if [ -d ' + q(dd) + ' ]; then { echo core ' + CORE_VERSION + '; date; ps ax | grep -E "srv.sh|nc -l" | grep -v grep; echo ---curl; /usr/bin/curl -s -m 3 -D - http://127.0.0.1:47615/ ; echo; echo ---curl2; /usr/bin/curl -s -m 3 http://127.0.0.1:47615/; echo; sw_vers; } > ' + q(dd + '/uula-diag.txt') + ' 2>&1; fi; true');
-  } catch (e) {}
-}
 function macExport(arg) {
   var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
   var a = parseArg(arg), file = a.file;
@@ -460,15 +446,19 @@ function macExport(arg) {
   var w = sup + 'work/' + stamp + '/';
   var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
   var setProg = function (st, x, y) { try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {} };
-  var stopServer = function () { try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
+  var ownServer = false;   // the agent (always running) answers the tool; without it, a server only for this export
+  var stopServer = function () { if (!ownServer) return; try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "UULA PDF/srv.sh"; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
   var log = function (m) { try { app.doShellScript('echo "$(date +%T) ' + m.replace(/"/g, "'") + '" >> ' + q(sup + 'log.txt')); } catch (e) {} };
   try {
     app.doShellScript('mkdir -p ' + q(sup) + ' && : > ' + q(sup + 'log.txt') + ' && rm -rf ' + q(sup + 'work') + ' && mkdir -p ' + q(w + 'x'));
     log('export ' + file);
     // the progress server for the PDF tool
     setProg(1);
-    writeFile(sup + 'srv.sh', SRV_SH);
-    app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') + ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & true');
+    var agent = app.doShellScript('pgrep -f "UULA PDF/agent.sh" >/dev/null && echo yes || echo no') === 'yes';
+    if (!agent) {
+      ownServer = true; writeFile(sup + 'srv.sh', SRV_SH);
+      app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') + ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & true');
+    }
     // 1) the open presentation is saved first (the export reads the file on disk)
     stage = 'save';
     var base = file.replace(/^.*\//, ''), folder = file.replace(/\/[^\/]*$/, '').replace(/^.*\//, '');
@@ -535,7 +525,7 @@ function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
-  if (c === 'ready') { macProbe(); macDialog(MSG.ready, [MSG.ok]); return ''; }
+  if (c === 'ready') { macDialog(MSG.ready, [MSG.ok]); return ''; }
   if (c === 'export') return macExport(argv[1]);
   if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }

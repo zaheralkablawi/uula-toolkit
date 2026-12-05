@@ -20,6 +20,23 @@ $PB -c "Set :NSAppleEventsUsageDescription UULA PDF uses PowerPoint to make the 
 /usr/bin/codesign --force --deep -s - "$APP" 2>/dev/null
 /usr/bin/xattr -dr com.apple.quarantine "$APP" 2>/dev/null
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
-mkdir -p "$HOME/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF" 2>/dev/null
+# the agent: always running, so the PDF tool's button reaches UULA PDF directly (no browser)
+SUP="$HOME/Library/Application Support/UULA PDF"
+mkdir -p "$SUP" "$HOME/Library/LaunchAgents"
+cp -f agent.sh "$SUP/agent.sh"; chmod +x "$SUP/agent.sh"
+PL="$HOME/Library/LaunchAgents/com.uula.pdf.agent.plist"
+cat > "$PL" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.uula.pdf.agent</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>$SUP/agent.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>
+PLIST
+launchctl bootout "gui/$(id -u)/com.uula.pdf.agent" 2>/dev/null
+pkill -f "nc -l 127.0.0.1 47615" 2>/dev/null
+launchctl bootstrap "gui/$(id -u)" "$PL" 2>/dev/null || launchctl load -w "$PL"
 echo "✓ UULA PDF installed: $APP"
 open "$APP"
