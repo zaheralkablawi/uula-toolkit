@@ -14,7 +14,7 @@ on open theItems
 	repeat with f in theItems
 		set p to POSIX path of f
 		if p ends with ".pptx" then
-			my exportFile(c, p, 200)
+			my exportFile(c, p, 200, "")
 		else
 			display dialog (my msg(c, "notPptx")) buttons {my msg(c, "ok")} default button 1 with title "UULA PDF" with icon caution
 		end if
@@ -26,34 +26,44 @@ on open location theURL
 	set r to paragraphs of (my core(c, {"parse", theURL}))
 	set p to item 1 of r
 	set ppi to (item 2 of r) as integer
+	set pid to ""
+	if (count of r) > 2 then set pid to item 3 of r
 	if p is "" then
 		display dialog (my msg(c, "notSaved")) buttons {my msg(c, "ok")} default button 1 with title "UULA PDF" with icon caution
 	else if p starts with "http" then
 		display dialog (my msg(c, "cloud")) buttons {my msg(c, "ok")} default button 1 with title "UULA PDF" with icon caution
 	else
-		my exportFile(c, p, ppi)
+		my exportFile(c, p, ppi, pid)
 	end if
 end open location
 
 -- ---------- the export ----------
-on exportFile(c, p, ppi)
+on exportFile(c, p, ppi, pid)
 	set stamp to do shell script "date +%Y%m%d%H%M%S"
 	set w to (POSIX path of (path to home folder)) & "Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/" & stamp & "/"
 	set nm to "UULA-PDF-" & stamp
 	set conv to w & nm & ".pptx"
 	set pdf to w & nm & ".pdf"
+	set sup to (POSIX path of (path to application support folder from user domain)) & "UULA PDF/"
+	set prog to sup & "progress.json"
+	-- the progress the PDF tool shows (a tiny local server, only during the export)
 	try
-		try
-			display notification (my msg(c, "start")) with title "UULA PDF"
-		end try
+		my setProg(c, prog, pid, 1, "", "")
+		set srv to POSIX path of (path to resource "srv.sh")
+		do shell script "pkill -f 'Resources/srv.sh' ; pkill -f 'nc -l 127.0.0.1 47615' ; touch " & quoted form of (sup & "serve.on") & " ; /bin/sh " & quoted form of srv & " >/dev/null 2>&1 &"
+	end try
+	try
 		-- 1) the open presentation is saved first (the export reads the file on disk)
 		my saveIfOpen(p)
+		my setProg(c, prog, pid, 2, "", "")
 		-- 2) a copy: Hindi digits, smaller pictures
 		do shell script "mkdir -p " & quoted form of (w & "x") & " && /usr/bin/unzip -q -o " & quoted form of p & " -d " & quoted form of (w & "x")
-		set info to my core(c, {"prepare", w & "x", ppi as text})
+		set info to my core(c, {"prepare", w & "x", ppi as text, prog, pid})
 		do shell script "cd " & quoted form of (w & "x") & " && /usr/bin/zip -q -X " & quoted form of conv & " '[Content_Types].xml' && /usr/bin/zip -q -X -r " & quoted form of conv & " . -x '[Content_Types].xml'"
 		-- 3) PowerPoint makes the PDF from the copy
+		my setProg(c, prog, pid, 4, "", "")
 		my pptToPdf(conv, nm & ".pptx", pdf)
+		my setProg(c, prog, pid, 5, "", "")
 		-- 4) the links, then the PDF goes next to the .pptx
 		set r to paragraphs of (my core(c, {"finish", pdf, info, p}))
 		set dest to item 1 of r
@@ -61,6 +71,9 @@ on exportFile(c, p, ppi)
 		set m to (items 2 thru -1 of r) as text
 		set AppleScript's text item delimiters to ""
 		do shell script "rm -rf " & quoted form of w
+		set sz to do shell script "stat -f%z " & quoted form of dest
+		my setProg(c, prog, pid, 6, sz, (do shell script "basename " & quoted form of dest))
+		my stopServer(sup)
 		set bOpen to my msg(c, "open")
 		set bShow to my msg(c, "show")
 		set b to button returned of (display dialog m buttons {bShow, bOpen, my msg(c, "ok")} default button 3 with title "UULA PDF")
@@ -74,9 +87,24 @@ on exportFile(c, p, ppi)
 		try
 			do shell script "rm -rf " & quoted form of w
 		end try
+		try
+			my setProg(c, prog, pid, -1, e, "")
+			my stopServer(sup)
+		end try
 		if n is not -128 then display dialog (my msg(c, "failed")) & return & e buttons {my msg(c, "ok")} default button 1 with title "UULA PDF" with icon caution
 	end try
 end exportFile
+
+on setProg(c, prog, pid, stepN, a, b)
+	try
+		my core(c, {"progress", prog, pid, stepN as text, a as text, b as text})
+	end try
+end setProg
+
+-- the server answers a few more seconds (so the tool sees the end), then stops
+on stopServer(sup)
+	do shell script "rm -f " & quoted form of (sup & "serve.on") & " ; (sleep 6; pkill -f 'nc -l 127.0.0.1 47615') >/dev/null 2>&1 &"
+end stopServer
 
 on saveIfOpen(p)
 	if application "Microsoft PowerPoint" is not running then return

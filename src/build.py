@@ -130,13 +130,18 @@ for f in ('app.html', 'go.html'):
 core = ascii_js(read(SRC / 'pdf' / 'helper' / 'core.js'))
 (PDF / 'helper' / 'core.js').write_text(core, encoding='ascii')
 import zipfile
-with zipfile.ZipFile(PDF / 'UULA-PDF-Mac.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    for f in ('install-mac.command', 'uninstall-mac.command', 'UULA PDF.applescript', 'core.js', 'README.txt'):
-        info = zipfile.ZipInfo('UULA PDF/' + f, (2026, 1, 1, 0, 0, 0))
-        info.external_attr = (0o755 if f.endswith('.command') else 0o644) << 16
-        info.compress_type = zipfile.ZIP_DEFLATED
-        z.writestr(info, core if f == 'core.js' else (SRC / 'pdf' / 'helper' / f).read_bytes())
-print('pdf: page, go.html, helper/core.js, UULA-PDF-Mac.zip')
+H = SRC / 'pdf' / 'helper'
+for zname, files in (('UULA-PDF-Mac.zip', [('install-mac.command', H), ('uninstall-mac.command', H), ('UULA PDF.applescript', H),
+                                          ('srv.sh', H), ('core.js', None), ('README.txt', H)]),
+                     ('UULA-PDF-Windows.zip', [('Install-UULA-PDF.cmd', H / 'win'), ('Uninstall-UULA-PDF.cmd', H / 'win'), ('install.ps1', H / 'win'),
+                                              ('uula-pdf.ps1', H / 'win'), ('launch.vbs', H / 'win'), ('core.js', None), ('README.txt', H / 'win')])):
+    with zipfile.ZipFile(PDF / zname, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f, d in files:
+            info = zipfile.ZipInfo('UULA PDF/' + f, (2026, 1, 1, 0, 0, 0))
+            info.external_attr = (0o755 if f.endswith(('.command', '.sh')) else 0o644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, core if d is None else (d / f).read_bytes())
+print('pdf: page, go.html, helper/core.js, UULA-PDF-Mac.zip, UULA-PDF-Windows.zip')
 
 # ---------- home page: shared menu icons and tooltips (between the markers) ----------
 h = read(SRC / 'index.html')

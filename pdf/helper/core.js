@@ -229,18 +229,27 @@ function newMaxSide(px, need) {
   return side >= 16 ? side : 16;
 }
 
-// "uulapdf://export?file=\u2026&ppi=200" or a path \u2192 {file, ppi}
+// the export's progress, read by the PDF tool (http://127.0.0.1:47615): step 1 save \u00b7 2 digits \u00b7 3 pictures \u00b7 4 PDF \u00b7 5 links+save \u00b7 6 done \u00b7 -1 error
+// ASCII JSON (non-ASCII as \uXXXX), so its byte length is its length
+function progressJson(id, step, a, b) {
+  var o = { id: id || '', step: step };
+  if (step === 6) { o.done = true; o.size = +a || 0; o.name = b || ''; }
+  if (step === -1) o.error = a || '';
+  return JSON.stringify(o).replace(/[\u0080-\uffff]/g, function (ch) { return '\\u' + ('000' + ch.charCodeAt(0).toString(16)).slice(-4); });
+}
+
+// "uulapdf://export?file=\u2026&ppi=200&t=<id>" or a path \u2192 {file, ppi, id}
 function parseArg(u) {
-  var file = u, ppi = 200;
+  var file = u, ppi = 200, id = '';
   if (/^uulapdf:/i.test(u)) {
     var q = u.slice(u.indexOf('?') + 1).split('&'); file = '';
     q.forEach(function (kv) {
       var i = kv.indexOf('='), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
-      if (k === 'file') file = v; if (k === 'ppi') ppi = +v || 200;
+      if (k === 'file') file = v; if (k === 'ppi') ppi = +v || 200; if (k === 't') id = v;
     });
   }
   if (/^file:\/\//i.test(file)) file = decodeURIComponent(file.replace(/^file:\/\/(localhost)?/i, ''));
-  return { file: file, ppi: Math.max(96, Math.min(600, ppi)) };
+  return { file: file, ppi: Math.max(96, Math.min(600, ppi)), id: id };
 }
 
 // ======================= messages (Arabic, the helper's dialogs) =======================
@@ -255,7 +264,7 @@ var MSG = {
   failed: '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u0635\u062f\u064a\u0631:',
   warnMath: '\u062a\u0646\u0628\u064a\u0647: \u0635\u0648\u0631 UULA Math \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0634\u0631\u0627\u0626\u062d \u0645\u0643\u062a\u0648\u0628\u0629 \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u0635\u0648\u0631 \u0644\u0627 \u062a\u062a\u063a\u064a\u0631):',
   covers: '\u0628\u0642\u064a\u062a \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u063a\u0644\u0627\u0641): \u0627\u0644\u0634\u0631\u064a\u062d\u0629',
-  open: '\u0641\u062a\u062d', show: '\u0625\u0638\u0647\u0627\u0631 \u0641\u064a Finder', ok: '\u062a\u0645', mb: '\u0645.\u0628', kb: '\u0643.\u0628'
+  open: '\u0641\u062a\u062d', show: '\u0625\u0638\u0647\u0627\u0631 \u0641\u064a Finder', showWin: '\u0625\u0638\u0647\u0627\u0631 \u0641\u064a \u0627\u0644\u0645\u062c\u0644\u062f', ok: '\u062a\u0645', mb: '\u0645.\u0628', kb: '\u0643.\u0628'
 };
 
 // ======================= Mac part (JXA) =======================
@@ -272,7 +281,7 @@ function fileSize(p) {
 }
 function sizeText(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' ' + MSG.mb : Math.round(b / 1024) + ' ' + MSG.kb; }
 
-function macPrepare(dir, ppi) {
+function macPrepare(dir, ppi, prog, pid) {
   var sh = macApp();
   var io = {
     read: function (p) { return readFile(dir + '/' + p); },
@@ -283,6 +292,7 @@ function macPrepare(dir, ppi) {
     }
   };
   var res = prepare(io, ppi);
+  if (prog) writeFile(prog, progressJson(pid, 3));
   // pictures: read their sizes (sips), make the too-large ones smaller (keep the original if the new file is not smaller)
   var files = Object.keys(res.need);
   var before = 0, after = 0, done = 0;
@@ -370,16 +380,57 @@ function macFinish(pdfIn, infoJson, pptx) {
   return dest + '\n' + msg;
 }
 
+// ======================= Windows part (cscript with the Chakra engine, run by uula-pdf.ps1) =======================
+// cscript //nologo //E:{16d51579-a30b-4c8b-a276-0ff4dc41e755} core.js <command> <args\u2026> <out file>  \u2192 the result is written to <out file> (UTF-8)
+function winRead(p) {
+  var st = new ActiveXObject('ADODB.Stream'); st.Type = 2; st.Charset = 'utf-8'; st.Open();
+  try { st.LoadFromFile(p); } catch (e) { st.Close(); return null; }
+  var t = st.ReadText(); st.Close(); return t.charAt(0) === '\uFEFF' ? t.slice(1) : t;
+}
+function winWrite(p, t) {   // UTF-8 without BOM
+  var st = new ActiveXObject('ADODB.Stream'); st.Type = 2; st.Charset = 'utf-8'; st.Open(); st.WriteText(t);
+  st.Position = 0; st.Type = 1; st.Position = 3;
+  var b = new ActiveXObject('ADODB.Stream'); b.Type = 1; b.Open(); st.CopyTo(b); b.SaveToFile(p, 2); b.Close(); st.Close();
+}
+function winMain() {
+  var A = [], i; for (i = 0; i < WScript.Arguments.length; i++) A.push(WScript.Arguments(i));
+  var out = A.pop(), c = A[0], r = '';
+  if (c === 'msgs') r = JSON.stringify(MSG);
+  else if (c === 'parse') { var pa = parseArg(A[1]); r = pa.file + '\n' + pa.ppi + '\n' + pa.id; }
+  else if (c === 'prepare') {
+    var dir = A[1], fso = new ActiveXObject('Scripting.FileSystemObject');
+    var win = function (p) { return dir + '\\' + p.replace(/\//g, '\\'); };
+    var io = {
+      read: function (p) { return winRead(win(p)); },
+      write: function (p, t) { winWrite(win(p), t); },
+      list: function (d) {
+        var o = []; if (!fso.FolderExists(win(d))) return o;
+        for (var e = new Enumerator(fso.GetFolder(win(d)).Files); !e.atEnd(); e.moveNext()) o.push(d + '/' + e.item().Name);
+        return o;
+      }
+    };
+    // the PDF made from the copy carries this mark (so a later export may replace it)
+    var core = io.read('docProps/core.xml');
+    if (core) io.write('docProps/core.xml', /<cp:keywords\b/.test(core)
+      ? core.replace(/<cp:keywords\/>|<cp:keywords>[^<]*<\/cp:keywords>/, '<cp:keywords>UULA PDF</cp:keywords>')
+      : core.replace('</cp:coreProperties>', '<cp:keywords>UULA PDF</cp:keywords></cp:coreProperties>'));
+    r = JSON.stringify(prepare(io, +A[2] || 200));
+  }
+  winWrite(out, r);
+}
+
 // entry: run script \u2026 with parameters {command, \u2026}
 function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
-  if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi; }
-  if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200);
+  if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
+  if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
+  if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200, argv[3], argv[4]);
   if (c === 'finish') return macFinish(argv[1], argv[2], argv[3]);
   return '';
 }
 
+if (typeof WScript !== 'undefined' && typeof module === 'undefined') winMain();
 if (typeof module !== 'undefined') module.exports = { convertText: convertText, shapeRanges: shapeRanges, relsMap: relsMap, slideInfo: slideInfo,
-  convertSlide: convertSlide, slideLinks: slideLinks, imageNeeds: imageNeeds, prepare: prepare, newMaxSide: newMaxSide, parseArg: parseArg, run: run };
+  convertSlide: convertSlide, slideLinks: slideLinks, imageNeeds: imageNeeds, prepare: prepare, newMaxSide: newMaxSide, parseArg: parseArg, progressJson: progressJson, run: run };

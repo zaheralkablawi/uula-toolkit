@@ -62,7 +62,13 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 .step.done .circ{background:var(--accent);color:#fff}
 .sbody{display:grid;gap:7px;min-width:0;flex:1}.sbody>b{font-weight:600;font-size:14px}
 .chk{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}
-.lock{font-size:11.8px;color:var(--muted);text-align:center}
+.lock{font:inherit;font-size:11.8px;color:var(--accent);text-align:center;border:0;background:none;cursor:pointer;text-decoration:underline}
+.pwrap{display:grid;gap:4px}
+.prog{height:7px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+.prog.wait i{width:30%!important;animation:pw 1.2s ease-in-out infinite}@keyframes pw{0%{margin-inline-start:-30%}100%{margin-inline-start:100%}}
+.pline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.sep{border:0;border-top:1px solid var(--line);margin:12px 0}
+.btn2.cur{background:var(--accent);color:#fff}
 .x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
 </style></head><body>
 <div class="wrap">
@@ -74,7 +80,6 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
       <div class="menu" id="appMenu" hidden data-i18n-dir>
         <button type="button" id="setItem" data-i18n="settings"></button>
         <button type="button" id="chkUpd" data-i18n="chkUpd"></button>
-        <button type="button" id="helperItem" data-i18n="helperGet"></button>
         <button type="button" id="langItem" data-i18n="langName"></button>
         <button type="button" id="aboutBtn" data-i18n="about"></button>
       </div>
@@ -82,31 +87,17 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
   </header>
 
   <section class="panel">
-    <div class="step" id="step1">
-      <span class="circ">١</span>
-      <div class="sbody">
-        <b data-i18n="helperHead"></b>
-        <span class="note" id="helperNote" data-i18n="helperNote"></span>
-        <button type="button" class="btn2" id="helperBtn"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="helperGet"></span></button>
-        <label class="chk"><input type="checkbox" id="s1Done"> <span data-i18n="s1Done"></span></label>
-      </div>
+    <span class="label" data-i18n="quality"></span>
+    <div class="seg" id="ppi">
+      <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
+      <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
+      <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
     </div>
-    <div class="step" id="step2">
-      <span class="circ">٢</span>
-      <div class="sbody">
-        <b data-i18n="s2Title"></b>
-        <span class="label" data-i18n="quality"></span>
-        <div class="seg" id="ppi">
-          <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
-          <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
-          <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
-        </div>
-        <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
-        <span class="lock" id="lockNote" data-i18n="lock"></span>
-        <div class="status" id="status" role="status"></div>
-        <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
-      </div>
-    </div>
+    <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
+    <div class="pwrap" id="pwrap" hidden><div class="prog"><i id="progBar"></i></div><div class="pline"><span id="progStep"></span><span id="progPct" dir="ltr"></span></div></div>
+    <div class="status" id="status" role="status"></div>
+    <button type="button" class="linkbtn" id="toSettings" hidden data-i18n="toSettings"></button>
+    <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
   </section>
 
   <div class="credit" dir="ltr">By Zaher Alkablawi <span id="ver"></span></div>
@@ -114,6 +105,16 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 
 <div class="modal" id="setModal" hidden><div class="mbox" data-i18n-dir><h3><span data-i18n="settings"></span><button type="button" class="x" id="setX">×</button></h3>
   <section class="sset">
+    <span class="label" data-i18n="helperHead"></span>
+    <span class="note" data-i18n="helperNote"></span>
+    <div class="tools2">
+      <button type="button" class="btn2" id="getMac"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="getMac"></span></button>
+      <button type="button" class="btn2" id="getWin"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="getWin"></span></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="s1Done"> <span data-i18n="s1Done"></span></label>
+  </section>
+  <hr class="sep">
+    <section class="sset">
     <span class="label" data-i18n="enHead"></span>
     <div class="chips"><span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip" data-i18n="c3"></span></div>
     <div class="tools2">
@@ -145,15 +146,17 @@ const D = {
     sent: '⏳ بدأ التصدير في UULA PDF… تظهر رسالة عند الانتهاء.',
     retry: 'لم يبدأ؟ اضغط هنا',
     noFile: '⚠ احفظ الملف على جهازك أولاً.', cloudFile: '⚠ الملف على السحابة — احفظ نسخة على جهازك.',
-    noMac: '⚠ التصدير متاح على الماك فقط حاليًا.',
+    noMac: '⚠ غير متاح على هذا الجهاز (ماك وويندوز فقط).',
     enHead: 'تبقى بأرقام إنجليزية تلقائيًا', c1: 'الغلاف', c2: 'رقم الصفحة', c3: 'الخلفية والروابط',
     markEn: 'إبقاء المحدد إنجليزيًا', markAr: 'إرجاعه هنديًا',
     markNote: 'للأشكال المحددة، أو للشرائح المحددة إن لم تحدد شكلًا.',
     selNone: '⚠ حدد شكلًا أو شريحة.', markedEn: n => `✓ ${n} — إنجليزي`, markedAr: n => `✓ ${n} — هندي`,
     shapes: 'شكل', slides: 'شريحة', apiOld: '⚠ نسخة باوربوينت قديمة لهذه الميزة.',
-    helperHead: 'ثبّت التطبيق المساعد (مرة واحدة)', s1Done: 'تم التثبيت ✓', s2Title: 'صدّر PDF', lock: '🔒 أكمل الخطوة ١ أولًا', helperNote: 'يصنع PDF ويحفظه بجانب الملف. ثبّته مرة واحدة على كل ماك.',
-    helperGet: 'تنزيل UULA PDF للماك',
-    aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
+    helperHead: 'التطبيق المساعد (مرة واحدة على كل جهاز)', s1Done: 'تم التثبيت ✓', needHelper: '⚠ يرجى تنصيب التطبيق المساعد UULA PDF ليتم التصدير.', toSettings: 'التنصيب: ☰ ← الإعدادات', noStart: '⚠ لم يبدأ التصدير — تأكد من تنصيب UULA PDF.',
+    p0: 'بانتظار UULA PDF…', p1: 'حفظ الملف', p2: 'تحويل الأرقام', p3: 'تصغير الصور', p4: 'إنشاء PDF', p5: 'الروابط والحفظ', p6: 'تم ✓',
+    doneMsg: (n, z) => `✓ تم: ${n} — ${z}`, errMsg: e => `⚠ تعذّر التصدير: ${e}`, mb: 'م.ب', kb: 'ك.ب', noProg: '⏳ يعمل في UULA PDF… تظهر رسالة عند الانتهاء.', getMac: 'للماك', getWin: 'للويندوز', helperNote: 'يصنع PDF ويحفظه بجانب الملف.',
+    
+    aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>يحتاج التطبيق المساعد UULA PDF (☰ ← الإعدادات)، مرة واحدة على كل جهاز ماك أو ويندوز.</p><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
   en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', settings: 'Settings', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
     latest: 'You have the latest version ✓', hasUpd: 'Update available ↻', noConn: 'No connection',
     quality: 'Image quality', qS: 'Small', qM: 'Medium', qH: 'High',
@@ -161,15 +164,17 @@ const D = {
     sent: '⏳ Export started in UULA PDF… a message shows when done.',
     retry: 'Didn’t start? Click here',
     noFile: '⚠ Save the file on your computer first.', cloudFile: '⚠ The file is in the cloud — save a copy on your computer.',
-    noMac: '⚠ Export works on Mac only for now.',
+    noMac: '⚠ Not available here (Mac and Windows only).',
     enHead: 'Kept in English digits automatically', c1: 'Cover', c2: 'Page number', c3: 'Background & links',
     markEn: 'Keep selection English', markAr: 'Back to Hindi',
     markNote: 'Selected shapes, or selected slides if no shape is selected.',
     selNone: '⚠ Select a shape or a slide.', markedEn: n => `✓ ${n} — English`, markedAr: n => `✓ ${n} — Hindi`,
     shapes: 'shape(s)', slides: 'slide(s)', apiOld: '⚠ PowerPoint is too old for this.',
-    helperHead: 'Install the helper app (once)', s1Done: 'Installed ✓', s2Title: 'Export PDF', lock: '🔒 Finish step 1 first', helperNote: 'Makes the PDF and saves it next to the file. Install once on each Mac.',
-    helperGet: 'Download UULA PDF for Mac',
-    aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
+    helperHead: 'Helper app (once on each computer)', s1Done: 'Installed ✓', needHelper: '⚠ Please install the UULA PDF helper to export.', toSettings: 'Install: ☰ ← Settings', noStart: '⚠ Export didn’t start — make sure UULA PDF is installed.',
+    p0: 'Waiting for UULA PDF…', p1: 'Saving the file', p2: 'Converting digits', p3: 'Shrinking images', p4: 'Making the PDF', p5: 'Links and saving', p6: 'Done ✓',
+    doneMsg: (n, z) => `✓ Done: ${n} — ${z}`, errMsg: e => `⚠ Export failed: ${e}`, mb: 'MB', kb: 'KB', noProg: '⏳ Working in UULA PDF… a message shows when done.', getMac: 'Mac', getWin: 'Windows', helperNote: 'Makes the PDF and saves it next to the file.',
+    
+    aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>Needs the UULA PDF helper (☰ ← Settings), once on each Mac or Windows computer.</p><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
 };
 let lang = load('up-lang', null) || (function () { try { return localStorage.getItem('tk-lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })();
 const T = (k, ...a) => { const v = D[lang][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -185,14 +190,10 @@ $('ver').textContent = VER;
 const say = (m, c) => { $('status').textContent = m || ''; $('status').className = 'status' + (c ? ' ' + c : ''); };
 const say2 = (m, c) => { $('status2').textContent = m || ''; $('status2').className = 'status' + (c ? ' ' + c : ''); };
 
-// ---------- step 1 (helper installed, ticked by hand) unlocks step 2 ----------
-function paintSteps() {
-  const ok = load('up-helper', false);
-  $('s1Done').checked = ok; $('step1').classList.toggle('done', ok);
-  $('exportBtn').disabled = !ok; $('lockNote').hidden = ok;
-  $('step2').style.opacity = ok ? '' : '.6';
-}
-$('s1Done').addEventListener('change', e => { save('up-helper', e.target.checked); paintSteps(); });
+// ---------- the helper is installed (ticked by hand in Settings) ----------
+function paintSteps() { $('s1Done').checked = load('up-helper', false); }
+$('s1Done').addEventListener('change', e => { save('up-helper', e.target.checked); paintSteps(); if (e.target.checked) { say(''); $('toSettings').hidden = true; } });
+$('toSettings').addEventListener('click', () => openSettings());
 
 // ---------- image quality ----------
 let ppi = load('up-ppi', 200);
@@ -203,18 +204,57 @@ paintPpi();
 // ---------- export: the helper app does the work (Office on Mac can't save files from an add-in) ----------
 const openUrl = u => { try { Office.context.ui.openBrowserWindow(u); } catch (e) { window.open(u, '_blank'); } };
 const isMac = () => { try { return Office.context.platform === Office.PlatformType.Mac; } catch (e) { return /Mac/.test(navigator.platform); } };
-let lastLink = '';
+const isWin = () => { try { return Office.context.platform === Office.PlatformType.PC; } catch (e) { return /Win/.test(navigator.platform); } };
+let lastLink = '', poll = null;
 $('exportBtn').addEventListener('click', () => {
-  $('retry').hidden = true;
-  if (!isMac()) { say(T('noMac'), 'warn'); return; }
+  $('retry').hidden = true; $('toSettings').hidden = true;
+  if (!isMac() && !isWin()) { say(T('noMac'), 'warn'); return; }
+  if (!load('up-helper', false)) { say(T('needHelper'), 'err'); $('toSettings').hidden = false; return; }
   let url = ''; try { url = Office.context.document.url || ''; } catch (e) {}
   if (!url) { say(T('noFile'), 'warn'); return; }
   if (/^https?:/i.test(url)) { say(T('cloudFile'), 'warn'); return; }
-  lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + Date.now();
+  const id = String(Date.now());
+  lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + id;
   openUrl(lastLink);
-  say(T('sent'));
-  $('exportBtn').disabled = true; setTimeout(() => { paintSteps(); $('retry').hidden = false; }, 4000);
+  watch(id);
 });
+
+// ---------- the progress bar: the helper answers on http://127.0.0.1:47615 during the export ----------
+const W = { 1: 8, 2: 22, 3: 38, 4: 80, 5: 94, 6: 100 };
+function showProg(step) {
+  $('pwrap').hidden = false;
+  $('pwrap').querySelector('.prog').classList.toggle('wait', !step);
+  $('progBar').style.width = (W[step] || 0) + '%';
+  $('progStep').textContent = step ? (step < 6 ? step + '/5 · ' : '') + T('p' + step) : T('p0');
+  $('progPct').textContent = step ? (W[step] || 0) + '%' : '';
+}
+const sizeTxt = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' ' + T('mb') : Math.round(b / 1024) + ' ' + T('kb');
+function watch(id) {
+  clearInterval(poll); say(''); showProg(0);
+  $('exportBtn').disabled = true;
+  const t0 = Date.now(); let seen = false, busy = false;
+  const end = () => { clearInterval(poll); poll = null; $('exportBtn').disabled = false; };
+  poll = setInterval(async () => {
+    if (busy) return; busy = true;
+    try {
+      const r = await fetch('http://127.0.0.1:47615/?' + Date.now(), { cache: 'no-store' });
+      const j = await r.json();
+      if (String(j.id) === id) {
+        seen = true;
+        if (j.error) { end(); $('pwrap').hidden = true; say(T('errMsg', j.error), 'err'); }
+        else if (j.done) { end(); showProg(6); say(T('doneMsg', j.name || '', sizeTxt(j.size || 0)), 'ok'); setTimeout(() => { if (!poll) $('pwrap').hidden = true; }, 6000); }
+        else showProg(j.step);
+      }
+    } catch (e) {}
+    busy = false;
+    const dt = Date.now() - t0;
+    if (!seen && dt > 15000 && poll) {
+      // no answer: the helper did not start, or the pane can't reach it — the helper still shows its own message at the end
+      end(); $('pwrap').hidden = true; say(T('noStart'), 'warn'); $('retry').hidden = false; $('toSettings').hidden = false;
+    }
+    if (dt > 20 * 60000 && poll) { end(); $('pwrap').hidden = true; }
+  }, 700);
+}
 // if PowerPoint refuses to open the link itself: through a small web page that opens it
 $('retry').addEventListener('click', () => { if (lastLink) openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink)); });
 
@@ -245,13 +285,15 @@ async function mark(on) {
 $('markEn').addEventListener('click', () => mark(true));
 $('markAr').addEventListener('click', () => mark(false));
 
-// ---------- helper download ----------
-const getHelper = () => openUrl(SITE + 'UULA-PDF-Mac.zip');
-$('helperBtn').addEventListener('click', getHelper);
-$('helperItem').addEventListener('click', () => { menu(false); getHelper(); });
-
-// ---------- settings (keep English digits) ----------
-$('setItem').addEventListener('click', () => { menu(false); say2(''); $('setModal').hidden = false; });
+// ---------- helper download (Settings) ----------
+$('getMac').addEventListener('click', () => openUrl(SITE + 'UULA-PDF-Mac.zip'));
+$('getWin').addEventListener('click', () => openUrl(SITE + 'UULA-PDF-Windows.zip'));
+function openSettings() {
+  menu(false); say2('');
+  $('getMac').classList.toggle('cur', isMac()); $('getWin').classList.toggle('cur', isWin());
+  $('setModal').hidden = false;
+}
+$('setItem').addEventListener('click', openSettings);
 $('setX').addEventListener('click', () => { $('setModal').hidden = true; });
 $('setModal').addEventListener('click', e => { if (e.target === $('setModal')) $('setModal').hidden = true; });
 
@@ -289,6 +331,6 @@ $('aboutBtn').addEventListener('click', () => {
 })();
 
 apply(); paintSteps();
-if (window.Office) Office.onReady(() => { if (!isMac()) { $('helperNote').textContent = T('noMac'); } });
+
 </script>
 </body></html>

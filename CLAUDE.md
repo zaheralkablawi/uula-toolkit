@@ -12,7 +12,7 @@
 | Dark | `dark` | `uula-dark` | باوربوينت |
 | PPT Video Template | `cover` | `uula-dark` (صفحة Dark في وضع cover) | باوربوينت |
 | Shapes (في «أدوات أخرى»، `ribbon: false`) | `shapes` | `uula-shapes` | باوربوينت + وورد |
-| PDF (في «أدوات أخرى»، `ribbon: false`) | `pdf` | **هذا المستودع** `src/pdf` ← `pdf/` | باوربوينت (ماك) |
+| PDF (في «أدوات أخرى»، `ribbon: false`) | `pdf` | **هذا المستودع** `src/pdf` ← `pdf/` | باوربوينت (ماك + ويندوز) |
 
 ## كيف تعمل (التحميل الحي)
 - كل أداة تُفتح **من مستودعها هي** عند كل فتح: `tools/<id>/app.html` محمِّل صغير يجلب أحدث `app.html` من مستودع الأداة،
@@ -123,9 +123,13 @@ git add -A && git commit -m "…" && git pull --rebase && git push
   **حجم صغير** (تصغير الصور حسب حجم عرضها: ١٥٠/٢٠٠/٣٠٠ ppi) وتصفح سلس.
 - لماذا تطبيق مساعد: إضافة باوربوينت على الماك لا تستطيع حفظ ملف، وتصدير PDF في الماك يُسقط روابط الصور.
 - الأجزاء (كلها في `src/pdf/`، والبناء ينسخها إلى `pdf/`):
-  - `app.html` — صفحة الأداة (لا مستودع خاص بها؛ لا صلاحية لإنشاء مستودعات). زر «تصدير PDF» يفتح الرابط
-    `uulapdf://export?file=<Office.context.document.url>&ppi=<n>` بـ `openBrowserWindow`؛ و«لم يبدأ؟» يفتحه عبر `go.html`.
-    في ☰ ← «الإعدادات»: زرا «إبقاء المحدد إنجليزيًا/إرجاعه هنديًا» (طلب زاهر إخفاءهما من الواجهة الرئيسية) يضعان/يحذفان الوسم `UULA_PDF_EN` على الأشكال المحددة (أو الشرائح).
+  - `app.html` — صفحة الأداة (لا مستودع خاص بها؛ لا صلاحية لإنشاء مستودعات). **الواجهة = مربع واحد**: «دقة الصور» + زر «تصدير PDF» + شريط التقدم.
+    كل ما عداه في ☰ ← «الإعدادات» (طلب زاهر): تنزيل التطبيق المساعد (ماك/ويندوز) + مربع «تم التثبيت» (`up-helper`)، وزرا
+    «إبقاء المحدد إنجليزيًا/إرجاعه هنديًا» (الوسم `UULA_PDF_EN`). التصدير دون «تم التثبيت» ← رسالة خطأ «يرجى تنصيب…».
+    الزر يفتح `uulapdf://export?file=<Office.context.document.url>&ppi=<n>&t=<id>` بـ `openBrowserWindow`؛ و«لم يبدأ؟» عبر `go.html`.
+    **شريط التقدم**: الصفحة تسأل `http://127.0.0.1:47615` كل 0.7 ث؛ التطبيق المساعد يشغّل خادمًا صغيرًا أثناء التصدير فقط
+    (ماك: `srv.sh` بـ nc؛ ويندوز: TcpListener في uula-pdf.ps1) يعيد `progress.json`: `{id, step}` (1 حفظ، 2 أرقام، 3 صور، 4 PDF، 5 روابط وحفظ، 6 تم + size/name، -1 error).
+    بلا رد خلال 15 ث ← «لم يبدأ التصدير — تأكد من التنصيب». (لم يُجرَّب: هل يسمح WKWebView في الماك بطلب http://127.0.0.1 من صفحة https.)
   - `helper/UULA PDF.applescript` — التطبيق المساعد (ASCII فقط): يحفظ العرض المفتوح، يفك الملف في
     `~/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/<stamp>` (داخل حاوية باوربوينت فلا يطلب منح وصول)،
     يشغّل `core.js prepare`، يضغط النسخة، يفتحها باوربوينت ويحفظها PDF (`save as PDF`)، ثم `core.js finish` (روابط بـ PDFKit)،
@@ -137,8 +141,12 @@ git add -A && git commit -m "…" && git pull --rebase && git push
     صور UULA Math لا تتغير (صور): التصدير ينبّه إلى الشرائح التي فيها رقم إنجليزي في كود الصورة (وسم `UULA_AEQ`).
   - `helper/install-mac.command` — يصنع `~/Applications/UULA PDF.app` بـ osacompile، ويضيف المخطط `uulapdf`، ويوقّع توقيعًا محليًا.
     الحزمة: `pdf/UULA-PDF-Mac.zip`. الإزالة: `uninstall-mac.command`.
+  - `helper/win/` — نسخة الويندوز: `uula-pdf.ps1` (يشغّل core.js بـ `cscript //E:{16d51579-a30b-4c8b-a276-0ff4dc41e755}` = محرك Chakra،
+    يصغّر الصور بـ System.Drawing، يصدّر بـ PowerPoint COM نافذة مخفية `SaveAs 32` — ويندوز يحتفظ بالروابط فلا خطوة روابط)،
+    `launch.vbs` (بلا نافذة سوداء)، `install.ps1`/`Install-UULA-PDF.cmd` (ينسخ إلى `%LOCALAPPDATA%\UULA PDF`، يسجّل `uulapdf` في HKCU، واختصار Send to).
+    علامة PDF الويندوز: core.js يضع `cp:keywords = UULA PDF` في النسخة. الحزمة `pdf/UULA-PDF-Windows.zip`.
   - `helper/test-node.js` — اختبار node لخطوة prepare على ملف مفكوك.
-- اختُبر: التحويل والروابط وحساب الصور على MA9S2.pptx (node + PIL بدل sips). يحتاج تجربة على الماك: AppleScript/JXA/PDFKit.
+- اختُبر: التحويل والروابط وحساب الصور على MA9S2.pptx (node + PIL بدل sips). يحتاج تجربة على الماك (AppleScript/JXA/PDFKit/nc) وعلى الويندوز (PowerShell/Chakra/COM).
 
 ## ما حُذف عمدًا (لا تُرجعه دون طلب)
 - أداة PDF القديمة (ومستودع uula-pdf) حُذفت في نوفمبر 2026؛ ثم طلب زاهر أداة PDF جديدة (ديسمبر 2026) — انظر قسم «أداة PDF».
