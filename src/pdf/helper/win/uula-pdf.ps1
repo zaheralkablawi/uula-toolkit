@@ -53,9 +53,9 @@ function SizeText([long]$b) { if ($b -gt 1048576) { '{0:N1} {1}' -f ($b / 104857
 # ---------- no file given: the UULA PDF window (drop a .pptx, choose the quality, see the progress) ----------
 if (-not $Arg) {
   $Prefs = Join-Path $Base 'prefs.json'
-  $ppi = 200; try { $ppi = [int]((Get-Content $Prefs -Raw | ConvertFrom-Json).ppi) } catch {}; if (-not $ppi) { $ppi = 200 }
+  $ppi = 200; $enPref = ''; try { $pj = Get-Content $Prefs -Raw | ConvertFrom-Json; $ppi = [int]$pj.ppi; if ($pj.en) { $enPref = [string]$pj.en } } catch {}; if (-not $ppi) { $ppi = 200 }
   $f = New-Object Windows.Forms.Form
-  $f.Text = 'UULA PDF'; $f.Size = New-Object Drawing.Size(460, 400); $f.StartPosition = 'CenterScreen'
+  $f.Text = 'UULA PDF'; $f.Size = New-Object Drawing.Size(460, 440); $f.StartPosition = 'CenterScreen'
   $f.FormBorderStyle = 'FixedSingle'; $f.MaximizeBox = $false; $f.RightToLeft = 'Yes'; $f.RightToLeftLayout = $true
   $f.Font = New-Object Drawing.Font('Segoe UI', 10); $f.BackColor = [Drawing.Color]::White; $f.AllowDrop = $true
   try { $f.Icon = New-Object Drawing.Icon (Join-Path $Base 'icon.ico') } catch {}
@@ -79,18 +79,23 @@ if (-not $Arg) {
     $r.Text = @($M.qS, $M.qM, $M.qH)[$i] + ' ' + $v; $r.Size = New-Object Drawing.Size(134, 32); $r.Location = New-Object Drawing.Point((20 + $i * 135), 218)
     $r.Checked = ($v -eq $ppi); $q += $r; $i++
   }
-  $bar = New-Object Windows.Forms.ProgressBar; $bar.Location = New-Object Drawing.Point(20, 262); $bar.Size = New-Object Drawing.Size(404, 14); $bar.Visible = $false
+  $bar = New-Object Windows.Forms.ProgressBar; $bar.Location = New-Object Drawing.Point(20, 302); $bar.Size = New-Object Drawing.Size(404, 14); $bar.Visible = $false
   $st = New-Object Windows.Forms.Label; $st.Text = $M.wHint; $st.ForeColor = [Drawing.Color]::Gray; $st.TextAlign = 'MiddleCenter'
-  $st.Location = New-Object Drawing.Point(20, 282); $st.Size = New-Object Drawing.Size(404, 44)
-  $f.Controls.AddRange(@($zone, $lq) + $q + @($bar, $st))
+  $st.Location = New-Object Drawing.Point(20, 322); $st.Size = New-Object Drawing.Size(404, 44)
+  # slides kept in English digits (besides the cover, the page number and the footer)
+  $le = New-Object Windows.Forms.Label; $le.Text = $M.wEn; $le.Font = New-Object Drawing.Font('Segoe UI', 9, [Drawing.FontStyle]::Bold)
+  $le.TextAlign = 'MiddleRight'; $le.Location = New-Object Drawing.Point(244, 262); $le.Size = New-Object Drawing.Size(180, 24)
+  $te = New-Object Windows.Forms.TextBox; $te.Location = New-Object Drawing.Point(20, 262); $te.Size = New-Object Drawing.Size(218, 24); $te.Text = $enPref; $te.TextAlign = 'Center'
+  try { $te.PlaceholderText = $M.wEnPh } catch {}
+  $f.Controls.AddRange(@($zone, $lq) + $q + @($le, $te, $bar, $st))
   $state = @{ id = ''; t0 = $null }
   $go = {
     param($path)
     if (-not $path) { return }
     $sel = ($q | Where-Object { $_.Checked } | Select-Object -First 1); $pp = 200; if ($sel) { $pp = [int]$sel.Tag }
-    try { [IO.File]::WriteAllText($Prefs, (@{ ppi = $pp } | ConvertTo-Json -Compress)) } catch {}
+    try { [IO.File]::WriteAllText($Prefs, (@{ ppi = $pp; en = $te.Text } | ConvertTo-Json -Compress)) } catch {}
     $state.id = [string][DateTimeOffset]::Now.ToUnixTimeMilliseconds(); $state.t0 = Get-Date
-    $link = 'uulapdf://export?file=' + [Uri]::EscapeDataString($path) + '&ppi=' + $pp + '&t=' + $state.id
+    $link = 'uulapdf://export?file=' + [Uri]::EscapeDataString($path) + '&ppi=' + $pp + '&en=' + [Uri]::EscapeDataString($te.Text) + '&t=' + $state.id
     Start-Process -FilePath 'wscript.exe' -ArgumentList @('"' + (Join-Path $Base 'launch.vbs') + '"', '"' + $link + '"')
     $bar.Value = 2; $bar.Visible = $true; $st.ForeColor = [Drawing.Color]::Black; $st.Text = $M.p1
   }
@@ -117,6 +122,8 @@ if (-not $Arg) {
 # ---------- the file ----------
 $parts = (Core @('parse', $Arg)) -split "`n"
 $File = $parts[0].Trim(); $Ppi = [int]$parts[1]; $Id = ''; if ($parts.Count -gt 2) { $Id = $parts[2].Trim() }
+$En = $null; if ($parts.Count -gt 3 -and $parts[3].Trim()) { $En = $parts[3].Trim() }
+if ($null -eq $En) { try { $En = [string](Get-Content (Join-Path $Base 'prefs.json') -Raw | ConvertFrom-Json).en } catch { $En = '' } }
 
 # ---------- progress for the PDF tool: a tiny local server on 127.0.0.1:47615, only during the export ----------
 # steps: 1 save, 2 digits, 3 pictures, 4 PDF, 5 save, 6 done, -1 error (ASCII JSON)
@@ -172,7 +179,7 @@ try {
   $src = Join-Path $Work 'src.pptx'; Copy-Item -LiteralPath $File -Destination $src
   $X = Join-Path $Work 'x'
   [IO.Compression.ZipFile]::ExtractToDirectory($src, $X)
-  $info = Core @('prepare', $X, "$Ppi") | ConvertFrom-Json
+  $info = Core @('prepare', $X, "$Ppi", "$En") | ConvertFrom-Json
   Prog 3
   $jpg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
   foreach ($prop in $info.need.PSObject.Properties) {

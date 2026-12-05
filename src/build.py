@@ -127,6 +127,7 @@ for f in ('go.html',):
     shutil.copy(SRC / 'pdf' / f, PDF / f)
 core = ascii_js(read(SRC / 'pdf' / 'helper' / 'core.js'))
 (PDF / 'helper' / 'core.js').write_text(core, encoding='ascii')
+shutil.copy(SRC / 'pdf' / 'helper' / 'icon.png', PDF / 'helper' / 'icon.png')   # the Dock icon while the app runs
 import zipfile
 H = SRC / 'pdf' / 'helper'
 for zname, files in (('UULA-PDF-Mac.zip', [('install-mac.command', H), ('uninstall-mac.command', H), ('UULA PDF.applescript', H), ('icon.png', H),

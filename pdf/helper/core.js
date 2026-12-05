@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML \u2192 Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.8';
+var CORE_VERSION = '1.9';
 
 // ======================= pure part =======================
 var HD = '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
@@ -76,12 +76,14 @@ function slideInfo(xml, rels, tags, index, layoutName) {
 }
 
 // the slide XML with Hindi digits (cover slides: unchanged). Returns {xml, n}.
-function convertSlide(xml, rels, tags, info) {
+var FOOTER = 0.92;   // a shape whose top is in the bottom 8% of the slide is the footer (page number\u2026): it keeps English digits
+function convertSlide(xml, rels, tags, info, sld) {
   if (info.cover) return { xml: xml, n: 0 };
   var skip = [];
   info.ranges.forEach(function (r) {
     var nv = xml.slice(r.s, r.nvEnd), tl = tagNames(nv, rels, tags);
-    if (hasTag(tl, 'MYNUMBER') || hasTag(tl, EN_TAG) || /<p:ph\b[^>]*\btype="(sldNum|dt|ftr)"/.test(nv)) skip.push([r.s, r.e]);
+    if (hasTag(tl, 'MYNUMBER') || hasTag(tl, EN_TAG) || /<p:ph\b[^>]*\btype="(sldNum|dt|ftr)"/.test(nv)) { skip.push([r.s, r.e]); return; }
+    if (sld && sld.cy) { var b = slideBox(xml, info.ranges, r); if (b && b.y > sld.cy * FOOTER) skip.push([r.s, r.e]); }
   });
   var re = /<a:fld\b[\s\S]*?<\/a:fld>/g, m;
   while ((m = re.exec(xml))) skip.push([m.index, re.lastIndex]);
@@ -177,8 +179,20 @@ function imageNeeds(xml, rels, partDir, sld, ppi, need) {
   return need;
 }
 
+// "1\u060c 3-5" (Arabic or English digits) \u2192 {1:1, 3:1, 4:1, 5:1}
+function slideSet(text) {
+  var o = {}, t = String(text || '').replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x660; }).replace(/[\u060c\u061b;\s]+/g, ',');
+  t.split(',').forEach(function (part) {
+    var m = part.match(/^(\d+)(?:[-\u2013](\d+))?$/); if (!m) return;
+    var a = +m[1], b = m[2] ? +m[2] : a; if (b < a) { var x = a; a = b; b = x; }
+    for (var i = a; i <= b && i - a < 2000; i++) o[i] = 1;
+  });
+  return o;
+}
+
 // the whole prepare step on an unzipped .pptx (files read/written through io): Hindi digits + links + image needs
-function prepare(io, ppi) {
+function prepare(io, ppi, enSlides) {
+  var en = slideSet(enSlides);   // slides chosen in the settings to keep English digits
   var pres = io.read('ppt/presentation.xml'), prels = relsMap(io.read('ppt/_rels/presentation.xml.rels'));
   var sz = pres.match(/<p:sldSz\b[^>]*>/); var sld = { cx: num(sz[0], 'cx'), cy: num(sz[0], 'cy') };
   var ids = [], re = /<p:sldId\b[^>]*\br:id="([^"]+)"/g, m;
@@ -194,9 +208,10 @@ function prepare(io, ppi) {
     var lxml = layout ? io.read(layout) || '' : '';
     var lname = (lxml.match(/<p:cSld\s+name="([^"]*)"/) || [])[1] || '';
     var info = slideInfo(xml, rels, tags, i, lname);
+    if (en[i + 1]) info.cover = true;
     if (info.hidden) res.hidden.push(i);
     if (info.cover) res.covers.push(i + 1);
-    var c = convertSlide(xml, rels, tags, info);
+    var c = convertSlide(xml, rels, tags, info, sld);
     if (c.n) { io.write(part, c.xml); res.changed += c.n; }
     slideLinks(xml, rels, info.ranges, sld, partIndex).forEach(function (l) { l.slide = i; res.links.push(l); });
     imageNeeds(xml, rels, dir, sld, ppi, need);
@@ -240,16 +255,16 @@ function progressJson(id, step, a, b) {
 
 // "uulapdf://export?file=\u2026&ppi=200&t=<id>" or a path \u2192 {file, ppi, id}
 function parseArg(u) {
-  var file = u, ppi = 200, id = '', given = false;
+  var file = u, ppi = 200, id = '', given = false, en = null;
   if (/^uulapdf:/i.test(u)) {
     var q = u.slice(u.indexOf('?') + 1).split('&'); file = '';
     q.forEach(function (kv) {
       var i = kv.indexOf('='), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
-      if (k === 'file') file = v; if (k === 'ppi') { ppi = +v || 200; given = true; } if (k === 't') id = v;
+      if (k === 'file') file = v; if (k === 'ppi') { ppi = +v || 200; given = true; } if (k === 't') id = v; if (k === 'en') en = v;
     });
   }
   if (/^file:\/\//i.test(file)) file = decodeURIComponent(file.replace(/^file:\/\/(localhost)?/i, ''));
-  return { file: file, ppi: Math.max(96, Math.min(600, ppi)), id: id, ppiGiven: given };
+  return { file: file, ppi: Math.max(96, Math.min(600, ppi)), id: id, ppiGiven: given, en: en };
 }
 
 // ======================= messages (Arabic, the helper's dialogs) =======================
@@ -261,12 +276,12 @@ var MSG = {
   notPptx: '\u0647\u0630\u0627 \u0644\u064a\u0633 \u0645\u0644\u0641 \u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a (pptx).',
   start: '\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u0635\u062f\u064a\u0631\u2026',
   done: '\u062a\u0645 \u0627\u0644\u062a\u0635\u062f\u064a\u0631 \u2713',
-  wDrop: '\u0627\u0633\u062d\u0628 \u0645\u0644\u0641 \u0627\u0644\u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a \u0647\u0646\u0627', wOr: '\u0623\u0648', wChoose: '\u0627\u062e\u062a\u0631 \u0645\u0644\u0641\u064b\u0627\u2026', wQuality: '\u062f\u0642\u0629 \u0627\u0644\u0635\u0648\u0631', wHint: '\u064a\u064f\u062d\u0641\u0638 PDF \u0628\u062c\u0627\u0646\u0628 \u0627\u0644\u0645\u0644\u0641 \u2022 \u0623\u0631\u0642\u0627\u0645 \u0647\u0646\u062f\u064a\u0629 \u2022 \u0631\u0648\u0627\u0628\u0637 \u2022 \u062d\u062c\u0645 \u0635\u063a\u064a\u0631',
+  wDrop: '\u0627\u0633\u062d\u0628 \u0645\u0644\u0641 \u0627\u0644\u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a \u0647\u0646\u0627', wOr: '\u0623\u0648', wChoose: '\u0627\u062e\u062a\u0631 \u0645\u0644\u0641\u064b\u0627\u2026', wQuality: '\u062f\u0642\u0629 \u0627\u0644\u0635\u0648\u0631', wEn: '\u0634\u0631\u0627\u0626\u062d \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629:', wEnPh: '\u0645\u062b\u0644: 1\u060c 3-5', wHint: '\u064a\u064f\u062d\u0641\u0638 PDF \u0628\u062c\u0627\u0646\u0628 \u0627\u0644\u0645\u0644\u0641 \u2022 \u0623\u0631\u0642\u0627\u0645 \u0647\u0646\u062f\u064a\u0629 \u2022 \u0631\u0648\u0627\u0628\u0637 \u2022 \u062d\u062c\u0645 \u0635\u063a\u064a\u0631',
   qS: '\u0635\u063a\u064a\u0631', qM: '\u0645\u062a\u0648\u0633\u0637', qH: '\u0639\u0627\u0644\u064a\u0629',
   p1: '\u062d\u0641\u0638 \u0627\u0644\u0645\u0644\u0641\u2026', p2: '\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u2026', p3: '\u062a\u062d\u0648\u064a\u0644 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u062a\u0635\u063a\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u2026', p4: '\u0625\u0646\u0634\u0627\u0621 PDF \u0641\u064a \u0628\u0627\u0648\u0631\u0628\u0648\u064a\u0646\u062a\u2026', p5: '\u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0648\u0627\u0644\u062d\u0641\u0638\u2026',
   failed: '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u0635\u062f\u064a\u0631:',
   warnMath: '\u062a\u0646\u0628\u064a\u0647: \u0635\u0648\u0631 UULA Math \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0634\u0631\u0627\u0626\u062d \u0645\u0643\u062a\u0648\u0628\u0629 \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u0635\u0648\u0631 \u0644\u0627 \u062a\u062a\u063a\u064a\u0631):',
-  covers: '\u0628\u0642\u064a\u062a \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 (\u063a\u0644\u0627\u0641): \u0627\u0644\u0634\u0631\u064a\u062d\u0629',
+  covers: '\u0628\u0642\u064a\u062a \u0628\u0623\u0631\u0642\u0627\u0645 \u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629: \u0627\u0644\u0634\u0631\u064a\u062d\u0629',
   open: '\u0641\u062a\u062d', show: '\u0625\u0638\u0647\u0627\u0631 \u0641\u064a Finder', showWin: '\u0625\u0638\u0647\u0627\u0631 \u0641\u064a \u0627\u0644\u0645\u062c\u0644\u062f', ok: '\u062a\u0645', mb: '\u0645.\u0628', kb: '\u0643.\u0628'
 };
 
@@ -284,7 +299,7 @@ function fileSize(p) {
 }
 function sizeText(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' ' + MSG.mb : Math.round(b / 1024) + ' ' + MSG.kb; }
 
-function macPrepare(dir, ppi, prog, pid) {
+function macPrepare(dir, ppi, prog, pid, enSlides) {
   var sh = macApp();
   var io = {
     read: function (p) { return readFile(dir + '/' + p); },
@@ -294,7 +309,7 @@ function macPrepare(dir, ppi, prog, pid) {
       return a.isNil() ? [] : ObjC.deepUnwrap(a).map(function (n) { return d + '/' + n; });
     }
   };
-  var res = prepare(io, ppi);
+  var res = prepare(io, ppi, enSlides);
   if (prog) writeFile(prog, progressJson(pid, 3));
   // pictures: read their sizes (sips), make the too-large ones smaller (keep the original if the new file is not smaller)
   var files = Object.keys(res.need);
@@ -399,7 +414,7 @@ function winMain() {
   var A = [], i; for (i = 0; i < WScript.Arguments.length; i++) A.push(WScript.Arguments(i));
   var out = A.pop(), c = A[0], r = '';
   if (c === 'msgs') r = JSON.stringify(MSG);
-  else if (c === 'parse') { var pa = parseArg(A[1]); r = pa.file + '\n' + pa.ppi + '\n' + pa.id; }
+  else if (c === 'parse') { var pa = parseArg(A[1]); r = pa.file + '\n' + pa.ppi + '\n' + pa.id + '\n' + (pa.en || ''); }
   else if (c === 'prepare') {
     var dir = A[1], fso = new ActiveXObject('Scripting.FileSystemObject');
     var win = function (p) { return dir + '\\' + p.replace(/\//g, '\\'); };
@@ -417,7 +432,7 @@ function winMain() {
     if (core) io.write('docProps/core.xml', /<cp:keywords\b/.test(core)
       ? core.replace(/<cp:keywords\/>|<cp:keywords>[^<]*<\/cp:keywords>/, '<cp:keywords>UULA PDF</cp:keywords>')
       : core.replace('</cp:coreProperties>', '<cp:keywords>UULA PDF</cp:keywords></cp:coreProperties>'));
-    r = JSON.stringify(prepare(io, +A[2] || 200));
+    r = JSON.stringify(prepare(io, +A[2] || 200, A[3] || ''));
   }
   winWrite(out, r);
 }
@@ -441,7 +456,7 @@ function macDialog(text, buttons, warn) {
 function ProgWin() {
   var w = null, bar = null, lab = null;
   try {
-    ObjC.import('Cocoa');
+    ObjC.import('Cocoa'); macIcon();
     $.NSApplication.sharedApplication.activateIgnoringOtherApps(true);
     w = $.NSPanel.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, 380, 96), 1, 2, false);   // titled, buffered
     w.title = 'UULA PDF'; w.level = 3; w.center;
@@ -511,7 +526,7 @@ function macExport(arg, ui) {
     stage = 'unzip'; setProg(2); log(stage);
     app.doShellScript('/usr/bin/unzip -q -o ' + q(file) + ' -d ' + q(w + 'x'));
     stage = 'prepare'; log(stage);
-    var info = macPrepare(w + 'x', a.ppi, prog, a.id);
+    var info = macPrepare(w + 'x', a.ppi, prog, a.id, a.en != null ? a.en : (macPrefs().en || ''));
     stage = 'zip'; log(stage);
     app.doShellScript('cd ' + q(w + 'x') + ' && /usr/bin/zip -q -X ' + q(conv) + " '[Content_Types].xml' && /usr/bin/zip -q -X -r " + q(conv) + " . -x '[Content_Types].xml'");
     // 3) PowerPoint makes the PDF from the copy
@@ -558,11 +573,26 @@ function macExport(arg, ui) {
   return '';
 }
 
+// ---------- the app's icon while it runs (Dock): downloaded once per version (the file icon is set by the installer) ----------
+var ICON_VER = '2';
+function macIcon() {
+  try {
+    ObjC.import('Cocoa');
+    var app = macApp(), sup = ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/UULA PDF/', ico = sup + 'icon-' + ICON_VER + '.png';
+    if (!$.NSFileManager.defaultManager.fileExistsAtPath(ico))
+      app.doShellScript('mkdir -p ' + q(sup) + ' && /usr/bin/curl -fsSL --max-time 8 https://zaheralkablawi.github.io/uula-toolkit/pdf/helper/icon.png -o ' + q(ico + '.new') + ' && mv -f ' + q(ico + '.new') + ' ' + q(ico) + '; true');
+    var img = $.NSImage.alloc.initWithContentsOfFile(ico);
+    if (img.isNil()) return;
+    $.NSApplication.sharedApplication.applicationIconImage = img;
+  } catch (e) {}
+}
+
 // ---------- the UULA PDF window (opened when the app is opened by itself): drop a .pptx, choose the quality, see the progress ----------
 function macWindow() {
   ObjC.import('Cocoa');
   var NSApp = $.NSApplication.sharedApplication;
   NSApp.setActivationPolicy(0);
+  macIcon();
   var st = { pending: null, open: true, dest: '' };
   var ppiList = [300, 200, 150], pref = +macPrefs().ppi || 200;
   // the classes (registered once per run)
@@ -592,7 +622,7 @@ function macWindow() {
   } catch (e) {}
   var ctl = $.UPCtl.alloc.init;
   var blue = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0x1f / 255, 0x71 / 255, 0xde / 255, 1);
-  var W = 420, H = 340;
+  var W = 420, H = 400;
   var win = $.NSWindow.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, W, H), 1 | 2 | 4, 2, false);
   win.title = 'UULA PDF'; win.releasedWhenClosed = false; win.delegate = ctl; win.center;
   var cv = win.contentView;
@@ -604,22 +634,26 @@ function macWindow() {
     t.stringValue = text; cv.addSubview(t); return t;
   };
   // the drop area
-  var box = $.NSBox.alloc.initWithFrame($.NSMakeRect(20, 150, W - 40, 170));
+  var box = $.NSBox.alloc.initWithFrame($.NSMakeRect(20, 210, W - 40, 170));
   box.boxType = 4; box.borderColor = blue; box.borderWidth = 2; box.cornerRadius = 14;
   box.fillColor = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0.906, 0.937, 0.988, 1); box.titlePosition = 0;
   cv.addSubview(box);
-  label(30, 250, W - 60, 40, '\u2b07', 30, false, blue);
-  label(30, 215, W - 60, 26, MSG.wDrop, 17, true);
-  label(30, 192, W - 60, 20, MSG.wOr, 12, false, $.NSColor.secondaryLabelColor);
+  label(30, 310, W - 60, 40, '\u2b07', 30, false, blue);
+  label(30, 275, W - 60, 26, MSG.wDrop, 17, true);
+  label(30, 252, W - 60, 20, MSG.wOr, 12, false, $.NSColor.secondaryLabelColor);
   var choose = $.NSButton.buttonWithTitleTargetAction(MSG.wChoose, ctl, 'choose:');
-  choose.frame = $.NSMakeRect(W / 2 - 70, 158, 140, 30); cv.addSubview(choose);
-  var drop = $.UPDropView.alloc.initWithFrame($.NSMakeRect(20, 190, W - 40, 130));
+  choose.frame = $.NSMakeRect(W / 2 - 70, 218, 140, 30); cv.addSubview(choose);
+  var drop = $.UPDropView.alloc.initWithFrame($.NSMakeRect(20, 250, W - 40, 130));
   drop.registerForDraggedTypes($(['NSFilenamesPboardType', 'public.file-url'])); cv.addSubview(drop);
   // the quality
-  label(20, 112, W - 40, 20, MSG.wQuality, 12, true);
+  label(20, 172, W - 40, 20, MSG.wQuality, 12, true);
   var seg = $.NSSegmentedControl.segmentedControlWithLabelsTrackingModeTargetAction($([MSG.qH + ' 300', MSG.qM + ' 200', MSG.qS + ' 150']), 0, $(), $());
-  seg.frame = $.NSMakeRect(20, 82, W - 40, 28);
+  seg.frame = $.NSMakeRect(20, 142, W - 40, 28);
   seg.selectedSegment = Math.max(0, ppiList.indexOf(pref)); cv.addSubview(seg);
+  // slides kept in English digits (besides the cover, the page number and the footer)
+  var enLab = label(W - 200, 106, 180, 20, MSG.wEn, 12, true); enLab.alignment = 2;
+  var enBox = $.NSTextField.alloc.initWithFrame($.NSMakeRect(20, 104, W - 230, 24));
+  enBox.placeholderString = MSG.wEnPh; enBox.stringValue = String(macPrefs().en || ''); enBox.alignment = 1; cv.addSubview(enBox);
   // the progress and the result
   var bar = $.NSProgressIndicator.alloc.initWithFrame($.NSMakeRect(20, 56, W - 40, 16));
   bar.indeterminate = false; bar.minValue = 0; bar.maxValue = 100; bar.hidden = true; cv.addSubview(bar);
@@ -639,7 +673,7 @@ function macWindow() {
     }
     win.display;
   };
-  var busy = function (on) { choose.enabled = !on; seg.enabled = !on; bar.hidden = !on; if (on) { bOpen.hidden = true; bShow.hidden = true; } };
+  var busy = function (on) { choose.enabled = !on; seg.enabled = !on; enBox.enabled = !on; bar.hidden = !on; if (on) { bOpen.hidden = true; bShow.hidden = true; } };
   var ui = {
     set: function (pct, text) { bar.doubleValue = pct; stat.textColor = $.NSColor.labelColor; stat.stringValue = text; pump(); },
     done: function (text, dest) {
@@ -656,7 +690,7 @@ function macWindow() {
     pump();
     if (st.pending) {
       var f = st.pending; st.pending = null;
-      var ppi = ppiList[seg.selectedSegment] || 200; macPrefs({ ppi: ppi });
+      var ppi = ppiList[seg.selectedSegment] || 200; macPrefs({ ppi: ppi, en: ObjC.unwrap(enBox.stringValue) || '' });
       stat.frame = $.NSMakeRect(20, 18, W - 40, 36);
       busy(true); ui.set(2, MSG.p1);
       try { macExport(f + '', ui); } catch (e) { ui.error(MSG.failed + ' ' + e.message); }
@@ -673,7 +707,7 @@ function run(argv) {
   if (c === 'msg') return MSG[argv[1]] || '';
   if (c === 'ready') return macWindow();
   if (c === 'export') return macExport(argv[1]);
-  if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
+  if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id + '\n' + (p.en || ''); }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
   if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200, argv[3], argv[4]);
   if (c === 'finish') return macFinish(argv[1], argv[2], argv[3]);

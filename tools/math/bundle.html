@@ -287,7 +287,7 @@ input[type=color]{ width:var(--ctl-h); padding:3px; cursor:pointer }
 
   <div class="grid">
     <section class="panel" aria-label="كتابة المعادلة">
-      <div class="symhead"><label class="label" for="src">المعادلة</label><span class="iconbar"><button class="ib" id="copySrc" type="button" title="نسخ النص" aria-label="نسخ النص"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button><button class="ib" id="cutSrc" type="button" title="قص" aria-label="قص"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="15" r="2.5"/><circle cx="14.5" cy="15" r="2.5"/><path d="M7.3 13.2 15 3M12.7 13.2 5 3"/></svg></button><button class="ib" id="pasteSrc" type="button" title="لصق" aria-label="لصق"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="14" rx="2"/><path d="M7.5 4V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1"/><path d="M7.5 9.5h5M7.5 13h5"/></svg></button><button class="ib" id="clearSrc" type="button" title="مسح الكل" aria-label="مسح الكل"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.8 11a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-11"/></svg></button><span class="histwrap"><button class="ib" id="histBtn" type="button" title="السابقة" aria-label="السابقة" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a6.5 6.5 0 1 0 1.9-4.6"/><path d="M3 3.5v3.3h3.3"/><path d="M10 6.5V10l2.5 1.6"/></svg></button><div class="hist" id="hist" hidden></div></span><button class="ib" id="undoBtn" type="button" title="تراجع (⌘Z)" aria-label="تراجع"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5l3.5 3.5-3.5 3.5"/><path d="M16.5 8H8a4.5 4.5 0 0 0 0 9h3"/></svg></button><button class="ib" id="redoBtn" type="button" title="إعادة (⌘⇧Z)" aria-label="إعادة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L3.5 8 7 11.5"/><path d="M3.5 8H12a4.5 4.5 0 0 1 0 9H9"/></svg></button><button class="ib" id="revBtn" type="button" title="عكس الترتيب" aria-label="عكس ترتيب السطر"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h13M13.5 4l3 3-3 3"/><path d="M16.5 13h-13M6.5 10l-3 3 3 3"/></svg></button><button class="ib" id="mathBtn" type="button" title="رموز ↔ نص" aria-label="رموز رياضيات / كتابة عادية"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><text x="10" y="10.5" font-size="10.5" font-weight="700" font-family="UULA Sans" fill="currentColor" text-anchor="middle" direction="rtl">أب</text><path d="M4 14.5h12M13.5 12.5l2.5 2-2.5 2M6.5 12.5L4 14.5l2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="editEq" type="button" hidden aria-label="تعديل معادلة من الشريحة" data-tip="تعديل المعادلة المحددة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4.5A1.5 1.5 0 0 0 3 5.5v9A1.5 1.5 0 0 0 4.5 16h9a1.5 1.5 0 0 0 1.5-1.5V11"/><path d="M3.5 14l3.5-3.6 2.4 2.3 1.6-1.5 3.5 3.3"/><path d="M17.5 4.2a3 3 0 1 0 .3 3.3"/><path d="M17.7 2.4v2h-2"/></svg></button></span><span class="airow"><button class="mini" id="ocrBtn" type="button" title="✨ صورة ← معادلة بالذكاء الاصطناعي (أو الصق صورة Ctrl+V)"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6zM15.5 12.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>من صورة</button><select id="aiQuick" hidden title="🔁 التبديل بين الذكاءات المحفوظة"></select><button class="ib" id="aiGear" type="button" title="⚙️ الذكاء الاصطناعي والمفاتيح" aria-label="إعدادات الذكاء الاصطناعي"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg></button></span><input type="file" id="ocrFile" accept="image/*" hidden><span class="hint" id="ocrStatus"></span></div>
+      <div class="symhead"><label class="label" for="src">المعادلة</label><span class="iconbar"><button class="ib" id="copySrc" type="button" title="نسخ النص" aria-label="نسخ النص"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg></button><button class="ib" id="cutSrc" type="button" title="قص" aria-label="قص"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="15" r="2.5"/><circle cx="14.5" cy="15" r="2.5"/><path d="M7.3 13.2 15 3M12.7 13.2 5 3"/></svg></button><button class="ib" id="pasteSrc" type="button" title="لصق" aria-label="لصق"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="14" rx="2"/><path d="M7.5 4V3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1"/><path d="M7.5 9.5h5M7.5 13h5"/></svg></button><button class="ib" id="clearSrc" type="button" title="مسح الكل" aria-label="مسح الكل"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.8 11a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-11"/></svg></button><span class="histwrap"><button class="ib" id="histBtn" type="button" title="السابقة" aria-label="السابقة" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a6.5 6.5 0 1 0 1.9-4.6"/><path d="M3 3.5v3.3h3.3"/><path d="M10 6.5V10l2.5 1.6"/></svg></button><div class="hist" id="hist" hidden></div></span><button class="ib" id="undoBtn" type="button" title="تراجع (⌘Z)" aria-label="تراجع"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5l3.5 3.5-3.5 3.5"/><path d="M16.5 8H8a4.5 4.5 0 0 0 0 9h3"/></svg></button><button class="ib" id="redoBtn" type="button" title="إعادة (⌘⇧Z)" aria-label="إعادة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5L3.5 8 7 11.5"/><path d="M3.5 8H12a4.5 4.5 0 0 1 0 9H9"/></svg></button><button class="ib" id="revBtn" type="button" title="عكس الترتيب" aria-label="عكس ترتيب السطر"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h13M13.5 4l3 3-3 3"/><path d="M16.5 13h-13M6.5 10l-3 3 3 3"/></svg></button><button class="ib" id="mathBtn" type="button" title="رموز ↔ نص" aria-label="رموز رياضيات / كتابة عادية"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><text x="10" y="10.5" font-size="10.5" font-weight="700" font-family="UULA Sans" fill="currentColor" text-anchor="middle" direction="rtl">أب</text><path d="M4 14.5h12M13.5 12.5l2.5 2-2.5 2M6.5 12.5L4 14.5l2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" id="editEq" type="button" hidden aria-label="تعديل معادلة من الشريحة" data-tip="تعديل المعادلة المحددة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4.5A1.5 1.5 0 0 0 3 5.5v9A1.5 1.5 0 0 0 4.5 16h9a1.5 1.5 0 0 0 1.5-1.5V11"/><path d="M3.5 14l3.5-3.6 2.4 2.3 1.6-1.5 3.5 3.3"/><path d="M17.5 4.2a3 3 0 1 0 .3 3.3"/><path d="M17.7 2.4v2h-2"/></svg></button></span><span class="airow"><button class="mini" id="ocrBtn" type="button" title="✨ صورة ← معادلة بالذكاء الاصطناعي (أو الصق صورة Ctrl+V)"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6zM15.5 12.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>من صورة</button><select id="aiQuick" hidden title="🔁 التبديل بين الذكاءات المحفوظة"></select><button class="ib" id="aiGear" type="button" title="⚙️ الذكاء الاصطناعي والمفاتيح" aria-label="إعدادات الذكاء الاصطناعي"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg></button><button class="ib" id="toShapes" type="button" hidden title="📐 الشكل المحدد ← رسم بأداة UULA Shapes" aria-label="تحويل الشكل المحدد بأداة UULA Shapes"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L10 3l7 14z"/><path d="M7.2 11.5l2.2 1.4M10 3v14" stroke-width="1.3"/></svg></button></span><input type="file" id="ocrFile" accept="image/*" hidden><span class="hint" id="ocrStatus"></span></div>
       <div class="settings fmt">
         <div class="field">
           <div class="swatches cwrap"><button type="button" class="colorbtn" id="colorBtn" data-tip="اللون" aria-label="اللون" aria-haspopup="true" aria-expanded="false"><span class="sw" id="colorSw"></span><svg viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cpop" id="cpop" hidden></div><input type="color" id="custom" class="vh" tabindex="-1" aria-hidden="true"></div>
@@ -413,7 +413,7 @@ input[type=color]{ width:var(--ctl-h); padding:3px; cursor:pointer }
           <tr><td>مخطط سهمي</td><td><code>مخطط.سهمي{</code> ثم <code>النقاط : ١، ٢، ٣، ٥</code> ثم <code>العلاقة : (١، ٣)، (٣، ٥)، (٥، ٣)، (٣، ٣)</code> ثم <code>}</code>. كل زوج سهم من الأول إلى الثاني، والزوج (أ، أ) حلقة، والزوجان المتعاكسان قوسان متقابلان</td></tr>
           <tr><td>مخطط سهمي بين مجموعتين</td><td><code>مخطط.سهمي{</code> ثم <code>س : ٣، ٤، ٥</code> ثم <code>ص : ٠، ١، ٢، ٣</code> ثم <code>العلاقة : (٣، ٠)، (٤، ١)</code> ثم <code>}</code>. الأولى يمينًا والثانية يسارًا، والسهم من الأولى إلى الثانية. للمستطيلات بدل البيضاوي: <code>مخطط.سهمي.مستطيل{…}</code></td></tr>
           <tr><td>مخطط بياني لعلاقة</td><td>في <code>شبكة{…}</code> أضف سطر <code>العلاقة : (١، ٠)، (٢، ٣)، (٣، ٦)</code>: نقطة لكل زوج (س، ص)، وإذا تركت الحدود «عدد» تُضبط الشبكة على النقاط وحدها</td></tr>
-          <tr><td>حرف بذيل</td><td>اكتب الحرف مرتين: <code>سس</code> ، <code>شش</code> ، <code>صص</code> ، <code>حح</code></td></tr>
+          <tr><td>حرف بذيل</td><td>اكتب الحرف مرتين: <code>سس</code> ، <code>شش</code> ، <code>صص</code> ، <code>حح</code> ، <code>عع</code></td></tr>
           <tr><td>كلمة تصير رمزًا</td><td>اكتب الكلمة ثم مسافة: باي π ، تقاطع ∩ ، اتحاد ∪ ، زائد + ، ناقص − ، ضرب × ، تقسيم ÷ ، أكبر &gt; ، أصغر &lt; ، ينتمي ∈ ، لا ينتمي ∉ ، يوازي // ، يعامد ⊥ ، درجة ° ، لا نهاية ∞ ، دلتا ∆ ، تربيع ² ، تكعيب ³. لإرجاعها كلمة: زر «أب ↔» أو ⌘Z</td></tr>
           <tr><td>العدد الدوري</td><td><code>٠.خط{٣}</code> ، <code>٠٫١خط{٢٣}</code> : عدد واحد يُقرأ من اليسار، والخط فوق الأرقام المتكررة</td></tr>
           
@@ -462,7 +462,7 @@ input[type=color]{ width:var(--ctl-h); padding:3px; cursor:pointer }
 const $ = id => document.getElementById(id);
 const st = { align:'right', font:'UULA Sans', color:'#000000', pt:12, weight:'400', scale:6, lastPng:null };
 const COLORS = [['أبيض','#ffffff'],['أسود','#000000'],['أزرق','#1f71de'],['أرجواني','#fe00fe'],['أصفر','#ffe600']]; // the booklet's own colors (top row of the color grid)
-const SYMS = ['+','−','×','÷','±','=','≠','<','>','≤','≥','≅','≈','∈','∉','⊂','⊆','∩','∪','∅','∆','°','π','∞','،','…','⊄','⟸','⟹','∴'];
+const SYMS = ['+','−','×','÷','±','=','≠','<','>','≤','≥','≅','≈','≡','∈','∉','∋','∌','⊂','⊆','⊄','⊈','⊃','⊇','⊅','⊉','∩','∪','∅','∀','∆','°','π','∞','،','…','⟸','⟹','⟺','∴','∵'];
 const EXAMPLES = [
   ['جذر على كسر','كسر{جذر{٤}}{٥}'],
   ['تبسيط جذر','جذر{٤٩٠٠} = جذر{١٠٠ × ٤٩} = جذر{٤٩} × جذر{١٠٠} = ٧ × ١٠ = ٧٠'],
@@ -479,14 +479,14 @@ const toAr = s => s.replace(/[0-9]/g, d => AR_DIG[+d]);
 const isDigit = c => /[0-9٠-٩]/.test(c);
 const isLetter = c => /[ء-غف-يٱ-ۓـً-ٰٟa-zA-Z]/.test(c);
 const BIN = new Set(['+','−','×','÷','±','∓','·']);
-const REL = new Set(['=','≠','<','>','≤','≥','≅','≈','≡','∈','∉','⊂','⊃','⊆','⊇','⊄','⊅','∩','∪',':','⟸','⟹','⟺','←','→','∴','∵','∼']);
+const REL = new Set(['=','≠','<','>','≤','≥','≅','≈','≡','∈','∉','⊂','⊃','⊆','⊇','⊄','⊅','⊈','⊉','∋','∌','∩','∪',':','⟸','⟹','⟺','←','→','∴','∵','∼']);
 const MAZ = {m1:0xE000, m2:0xE200};
 // a letter used as a symbol: drawn in Naskh (the booklet font), except the hooked math alef
 const LG_KEEP = new Set(['أ','ا','إ','آ']);
 function LG(ch){ const c=MATHLETTER[ch]; if (c==null) return ch; if (LG_KEEP.has(ch)) return String.fromCharCode(0xE000+c); return ch==='\u0001' ? 'جـ' : ch==='ه' ? 'هـ' : ch; }
 [[MAZ.m1,[0x76,0x77,0x78,0x79,0x7A,0x7B,0x7C,0x7D,0x7E,0x80,0x81,0x82,0x83,0x84,0x85,0x86,0x87,0x88,0x89,0x8A,0x8B,0x8C,0x8D,0x8E,0x8F,0x90,0x91,0x92,0x93,0x94,0x95,0x96,0x97,0x98,0x99,0x9A,0x9B,0x9C,0xB6,0xB9,0xBB,0xBC,0xBD]],
  [MAZ.m2,[0x75,0x76,0x89,0x8A,0x8D,0x8E,0x93,0x94,0x95,0x97,0x98,0x9A,0x9B,0x9C]]].forEach(([b,l])=>l.forEach(c=>REL.add(String.fromCharCode(b+c))));
-const MIRROR = {'<':'>','>':'<','≤':'≥','≥':'≤','∈':'∋','∋':'∈','∉':'∌','⊂':'⊃','⊃':'⊂','⊆':'⊇','⊇':'⊆','⊄':'⊅','⊅':'⊄','(':')',')':'(','[':']',']':'[','«':'»','»':'«'};
+const MIRROR = {'<':'>','>':'<','≤':'≥','≥':'≤','∈':'∋','∋':'∈','∉':'∌','⊂':'⊃','⊃':'⊂','⊆':'⊇','⊇':'⊆','⊄':'⊅','⊅':'⊄','⊈':'⊉','⊉':'⊈','∌':'∉','(':')',')':'(','[':']',']':'[','«':'»','»':'«'};
 const CMD_RENAME = [["شبكةموجبةخالية", "شبكة.موجبة.خالية"], ["شبكةموجبةفارغة", "شبكة.موجبة.فارغة"], ["خطأعدادفارغ", "خط.أعداد.فارغ"], ["توافيقأقواس", "توافيق.أقواس"], ["جدولداخلي", "جدول.داخلي"], ["جدولعنوان", "جدول.عنوان"], ["دائرةملونة", "دائرة.ملونة"], ["شبكةمرقمة", "شبكة.مرقمة"], ["شبكةموجبة", "شبكة.موجبة"], ["شبكةخالية", "شبكة.خالية"], ["جدولقيم", "جدول.قيم"], ["خطأعداد", "خط.أعداد"], ["شطبتحت", "شطب.تحت"]]; // old one-word names -> dotted names (old names still work)
 const renameCmds = s => typeof s==='string' ? CMD_RENAME.reduce((t,[a,b])=>t.split(a).join(b), s) : s;
 const CMDS = [['بخط','lfont'],['مسافة','space'],['حاصرة.فوق','brt'],['حاصرة.تحت','brb'],['حاصرة.يمين','brr'],['حاصرة.يسار','brl'],['حاصرة','brt'],['سهم.يمين','xarrr'],['سهم','xarr'],['ضرب.رأسي','vmul'],['محاور.موجبة.خالية','axespx'],['محاور.موجبة','axesp'],['محاور.خالية','axesx'],['محاور','axes'],['ترتيب','arr'],['فوق','over'],['تسطير','under'],['مربع','box'],['مصفوفة','mat'],['جدولداخلي','tbli'],['جدولعنوان','tblh'],['جدولقيم','tblv'],['جدول','tbl'],['دائرةملونة','circf'],['دائرة','circ'],['شبكةمرقمة','planen'],['شبكةموجبةخالية','planepx'],['شبكةخالية','planex'],['شبكةموجبةفارغة','planep0'],['شبكةموجبة','planep'],['خطأعدادفارغ','nline0'],['خطأعداد','nline'],['شبكة','plane'],['محدد','det'],['نظام','sys'],['قواعد','cases'],['قسمة','ldiv'],['عمودي','vert'],['شطب','strike'],['شطبتحت','strikeb'],['لون','color'],['رمز','mathify'],['نص','plain'],['حجم','size'],['سماكة','wt'],['زاوية','angle'],['نها','lim'],['مجموع','sum'],['تكامل','int'],['توافيقأقواس','binom'],['توافيق','comb'],['تباديل','perm'],['مثلث','triu'],['مستقيم','line'],['قوس','arc'],['متجه','vec'],['جذر','root'],['كسر','frac'],['مطلق','abs'],['خط','bar'],['\\sqrt','root'],['\\frac','frac'],['\\overline','bar'],['\\abs','abs']];
@@ -816,6 +816,7 @@ class P {
       const w=s.slice(this.i,j); this.i=j;
       // a lone letter (a variable or a point name) is drawn with the Mazeri math letter
       const bare=w.replace(/[\u0640\u064B-\u065F\u0670]/g,'');
+      if (bare==='عع') return {t:'txt',s:'\u{1EE4F}',k:'word'}; // tailed ع (the Arabic math letter)
       if (MATHWORD[bare]) return {t:'txt',s:String.fromCharCode(0xE000+MATHWORD[bare]),k:'word'}; // جا جتا ظا ... نق as one Mazeri sign
       { // up to three letters (a variable, a point, a segment name: س، أب، أبجـ) are drawn as separate Mazeri math letters
         const ls=[...bare];
@@ -881,19 +882,29 @@ function joinRows(src){
   for (let i=0;i<src.length;i++){ const c=src[i]; if (src[i-1]==='\\') continue;
     if (c==='{') st.push(i); else if (c==='}' && st.length){ const o=st.pop(), pv=src[o-1];
       if (src.slice(o,i).includes('\n') && (o===0 || !/[\p{L}\p{N}}\]_^.]/u.test(pv))){ set.add(o); set.add(i); } } }
-  let d=0, out='';
+  let d=0, out=''; const gs=[]; // open groups: is each one a text/format wrapper (نص{…}, لون{…}{…} …)?
   for (let i=0;i<src.length;i++){ const c=src[i];
     if (src[i-1]==='\\'){ out+=c; continue; } // \{ \} are drawn braces, not groups
     if (set.has(i)){ out+= c==='{' ? '\u0002' : '\u0001'; continue; }
-    if (c==='{') d++; else if (c==='}') d=Math.max(0,d-1);
+    if (c==='{'){ d++; gs.push(!!wrapOpener(src.slice(Math.max(0,i-60), i+1))); } else if (c==='}'){ d=Math.max(0,d-1); gs.pop(); }
+    if (c==='\n' && d>0 && gs.every(Boolean)){ out+='\n'; continue; } // Enter inside نص{…} (or a color, weight, font, size) is always a new line
     if (c==='\n' && d>0){ const prev=out.replace(/[ \t]+$/,'').slice(-1), next=(src.slice(i+1).match(/^[ \t]*(.)/)||[])[1];
       out += (prev==='{' || prev===';' || prev==='' || next==='}' || next===';' || next===undefined || next==='\n') ? ' ' : ';'; }
     else out+=c; }
   return out;
 }
+// the opening of a wrapper group that ends this text: نص{  رمز{  لون{أحمر}{  سماكة{700}{  بخط{نسخ}{  حجم{…}{
+function wrapOpener(t){ const m=/(?:(?:نص|رمز)\{|(?:لون|سماكة|بخط|حجم)\{[^{}\n]*\}\{)$/.exec(t); return m ? m[0] : ''; }
 function parse(src){
   let off=0; src=joinRows(src);
-  return src.split('\n').map(line => { const {s:ns, map}=normalizeMap(line); const p=new P(ns); p.map=map; p.off=off; off+=line.length+1; return p.seq(null); });
+  // a line inside a wrapper that runs over several lines: the wrapper is opened again before it and closed after it
+  let open=[];
+  return src.split('\n').map(line => { const head=open.join(''), full0=head+line, gs=[];
+    for (let i=0;i<full0.length;i++){ if (full0[i-1]==='\\') continue; if (full0[i]==='{') gs.push(wrapOpener(full0.slice(Math.max(0,i-60),i+1))); else if (full0[i]==='}') gs.pop(); }
+    open = gs.length && gs.every(Boolean) ? gs : [];
+    const full=full0+'}'.repeat(open.length);
+    const {s:ns, map:m0}=normalizeMap(full), map=head||open.length ? m0.map(x=>Math.min(line.length, Math.max(0, x-head.length))) : m0;
+    const p=new P(ns); p.map=map; p.off=off; off+=line.length+1; return p.seq(null); });
 }
 
 // ---------- layout ----------
@@ -972,20 +983,22 @@ function txtBox(n, sz, ctx){
 }
 // symbols missing from UULA Sans, drawn by hand to match the font
 function drawnSym(s, sz, k){
+  const pad = k==='rel' ? sz*.28 : sz*.12; // room on each side, as the font's own relation signs
   if (s==='∥'){ // parallel: two slanted strokes ⫽ as in the booklets
     const P_=sz*.28, dx=sz*.24, gp=sz*.17, top=sz*.66, bot=sz*.04;
     return { w:dx+gp+2*P_, a:top+sz*.02, d:Math.max(bot, sz*.12), draw(g,x,y){ g.save(); g.lineWidth=lw(sz); g.lineCap='round'; g.strokeStyle=g.fillStyle; g.beginPath();
       for (const o of [0,gp]){ g.moveTo(x+P_+o, y+bot); g.lineTo(x+P_+o+dx, y-top); } g.stroke(); g.restore(); } };
   }
-  if (s==='⊄'||s==='⊅'){
-    const base = s==='⊄'?'⊂':'⊃', m=measure(base, sz);
+  const NEG={'⊄':'⊂','⊅':'⊃','⊈':'⊆','⊉':'⊇'};
+  if (NEG[s]){ // not a subset: the sign with a slash through it
+    const base = NEG[s], m=measure(base, sz);
     return { w:m.w+2*pad, a:Math.max(m.a+sz*.1, sz*.62), d:Math.max(m.d+sz*.1, sz*.12), draw(g,x,y){
       g.font=fontStr(sz); g.direction='ltr'; g.textAlign='left'; g.fillText(base, x+pad, y);
       g.save(); g.lineWidth=lw(sz); g.lineCap='round'; g.strokeStyle=g.fillStyle; g.beginPath();
       g.moveTo(x+pad+m.w*.25, y+m.d+sz*.08); g.lineTo(x+pad+m.w*.75, y-m.a-sz*.08); g.stroke(); g.restore();
     }};
   }
-  if (s==='⟹'||s==='⟸'){
+  if (s==='⟹'||s==='⟸'||s==='⟺'){
     const eq=measure('=', sz), cy=(eq.a-eq.d)/2, gap=Math.max(eq.a-eq.d, sz*.14)*.5, L=sz*1.25, head=sz*.26, t=lw(sz);
     return { w:L+2*pad, a:sz*.62, d:sz*.12, draw(g,x,y){
       const x0=x+pad, x1=x0+L, ym=y-cy, right = s==='⟹';
@@ -994,6 +1007,7 @@ function drawnSym(s, sz, k){
       g.moveTo(tail, ym-gap); g.lineTo(tip-dir*head*.55, ym-gap);
       g.moveTo(tail, ym+gap); g.lineTo(tip-dir*head*.55, ym+gap);
       g.moveTo(tip-dir*head, ym-gap-head*.75); g.lineTo(tip, ym); g.lineTo(tip-dir*head, ym+gap+head*.75);
+      if (s==='⟺'){ g.moveTo(tail+dir*head, ym-gap-head*.75); g.lineTo(tail, ym); g.lineTo(tail+dir*head, ym+gap+head*.75); } // both ways
       g.stroke(); g.restore();
     }};
   }
@@ -2857,7 +2871,7 @@ const balancedBr = t => { let d=0; for (let i=0;i<t.length;i++){ if (t[i-1]==='\
 const logicalRows = t => { const rows=[]; let d=0, cur='';  // lines, but a {…} running over several lines stays one row
   for (let i=0;i<t.length;i++){ const c=t[i]; if (t[i-1]!=='\\'){ if (c==='{') d++; else if (c==='}') d=Math.max(0,d-1); }
     if (c==='\n' && d===0){ rows.push(cur); cur=''; } else cur+=c; } rows.push(cur); return rows; };
-function wrapLines(cmd, val, text){ return logicalRows(text).map(l => l.trim() && !joinRows(l).includes('\n') ? cmd+'{'+val+'}{'+l+'}' : l).join('\n'); } // a set written over several lines is left as it is
+function wrapLines(cmd, val, text){ return logicalRows(text).map(l => l.trim() && !/[\u0001\u0002]/.test(joinRows(l)) ? cmd+'{'+val+'}{'+l+'}' : l).join('\n'); } // a set written over several lines is left as it is
 function unwrapLines(cmd, text){ const re=new RegExp('^\\s*'+cmd+'\\{[^{}]*\\}\\{([\\s\\S]*)\\}\\s*$'); return logicalRows(text).map(l => { const m=re.exec(l); return m && balancedBr(m[1]) ? m[1] : l; }).join('\n'); }
 function wrapSel(cmd, val, r){
   const [a,b]=r, part=src.value.slice(a,b); let txt=cmd+'{'+val+'}{'+part+'}';
@@ -2962,6 +2976,8 @@ Syntax (commands; inside V: lines everything follows the left-to-right rule abov
 - points / asymptotes inside تمثيل.بياني{…} or شبكة{…}: a line نقطة أ(٢، ٣) ب(−١، ٠) and a line تقارب س = ٢ (dashed)
 - probability tree: شجرة.احتمالات{⏎ح : ١/٢ (ح : ١/٢ * ت : ١/٢)⏎ت : ١/٢ (…)⏎} (event : probability, first branch on top)
 - Venn diagram: فن{⏎ش : ١، ٢، ٣، ٥، ٧⏎س : ١، ٢، ٣⏎ص : ٣، ٥⏎} — universal set ش first, then each set's full elements;
+  RED Q: a red Q icon (a red circle or a bold red Q) at the start of a question (its right end) is the booklet's question mark: write the capital letter Q in that place (on a V: line it is the LAST thing, since V: lines go left to right). Never drop it.
+  TAILED LETTERS: a booklet math letter drawn with a long tail (the set/variable letters س ش ص ح ع with a curved tail) is written DOUBLED: سس شش صص حح عع (e.g. a tailed ش = {…} → شش = {…}). Plain letters stay single.
   VENN SET NAMES: copy each set's own letter exactly as printed next to its circle (they are often small and far from the circle): common names are س ص ع ش ك ن ل م أ ب جـ د هـ و ح; tailed booklet letters: س with a tail is س, ص with a tail is ص, ع with a tail is ع (not ح), ح with a tail is ح; a dotted-above ن is ن (not ب, which has its dot below). Never invent or rename a set, and use only the name lines (no ش line) when there is no rectangle.
   VENN ELEMENTS: for every number decide which circles it lies INSIDE (look at all circle edges around it), then list it under each of those sets; a number in the middle of all three circles goes in all three. Check: every number of the picture appears, each in the right sets.
   VENN LAYOUT — order the set lines so the editor draws each circle where the picture has it. Two circles: the RIGHT circle first, then the left. Three circles with TWO ON TOP and one below: top-right first, top-left second, bottom third. Three circles with ONE ON TOP and two below: add a line مقلوب and list bottom-right first, bottom-left second, top third. Example: a top circle ك, bottom-left ن, bottom-right ع → فن{⏎مقلوب⏎ع : …⏎ن : …⏎ك : …⏎}. Intersections, outside, disjoint and subset layouts are automatic.
@@ -3138,7 +3154,12 @@ async function pickImage(){
   if (!blob) blob=await commonSelectionImage(d);
   if (blob) readEquationImage(blob); else flash('📌 حدّد صورة المعادلة أولًا (صورة أو مجموعة)، ثم اضغط الزر.', false);
 }
-if (window.Office && Office.onReady) Office.onReady(()=>{ if (officeDoc()){ $('ocrBtn').lastChild.textContent='الصورة المحددة'; aiBadge(); } });
+if (window.Office && Office.onReady) Office.onReady(()=>{ if (officeDoc()){ $('ocrBtn').lastChild.textContent='الصورة المحددة'; $('toShapes').hidden=false; aiBadge(); } });
+// 📐 a geometric figure: open UULA Shapes (same site, same AI keys), which analyzes the selected shape at once
+$('toShapes').addEventListener('click', ()=>{
+  try { localStorage.setItem('ushp-go', String(Date.now())); } catch(e){}
+  location.href = /\/uula-toolkit\/tools\/[^/]+\//.test(location.pathname) ? '../shapes/app.html?v='+Date.now() : 'https://zaheralkablawi.github.io/uula-shapes/taskpane.html';
+});
 $('ocrBtn').addEventListener('click', pickImage);
 // ---- AI settings ----
 const setMsg=(t,c)=>{ $('setMsg').textContent=t||''; $('setMsg').className='hint '+(c||''); };
@@ -3452,7 +3473,7 @@ const OMML = (() => {
   const M = 'http://schemas.openxmlformats.org/officeDocument/2006/math';
   const isD = c => /[0-9٠-٩]/.test(c);
   const isAr = c => /[\u0621-\u065F\u0670-\u06D3\u0640]/.test(c||''); // letters, harakat, tatweel
-  const MW = new Set(['نق','جا','جتا','ظا','ظتا','قا','قتا','لو','لط','هـ','نها','مج']);
+  const MW = new Set(['نق','جا','جتا','ظا','ظتا','قا','قتا','لو','لط','هـ','نها','مج','سس','شش','صص','حح','عع']); // math words, and the tailed letters سس شش …
   const MIR = {'<':'>','>':'<','≤':'≥','≥':'≤','(':')',')':'(','[':']',']':'[','{':'}','}':'{','∈':'∋','∋':'∈','∉':'∌','∌':'∉','⊂':'⊃','⊃':'⊂','⊆':'⊇','⊇':'⊆','⊄':'⊅','⊅':'⊄','⊈':'⊉','⊉':'⊈'}; // turn round with the order (∋ typed to look right in a left-to-right equation = ∈)
   const kids = (el, name) => [...el.childNodes].filter(n => n.nodeType === 1 && n.localName === name);
   const kid = (el, name) => kids(el, name)[0];
@@ -3549,7 +3570,7 @@ const OMML = (() => {
         let tok;
         if (isD(c)){ let k=i; while (k<t.length && (isD(t[k]) || (/[.,٫]/.test(t[k]) && isD(t[k+1])))) k++; tok=t.slice(i,k); i=k; }
         else if (c === 'ـ'){ tok = '−'; i++; }
-        else if (isAr(c) && isAr(t[i+1])){ let k=i; while (k<t.length && isAr(t[k])) k++; const w=t.slice(i,k); tok = (w.length===2 && w[1]==='ـ' && !/[لبكفو]/.test(w[0])) ? w : 'نص{'+w+'}'; i=k; } // جـ: a symbol
+        else if (isAr(c) && isAr(t[i+1])){ let k=i; while (k<t.length && isAr(t[k])) k++; const w=t.slice(i,k); tok = (w.length===2 && w[1]==='ـ' && !/[لبكفو]/.test(w[0])) || /^(سس|شش|صص|حح|عع)$/.test(w) ? w : 'نص{'+w+'}'; i=k; } // جـ: a symbol
         else { tok = c==='-'?'−':c; i++; }
         toks.push({tok, pos, gap: i - tok.length > 0 && /\s/.test(t[i - (tok==='−'&&c==='ـ'?1:tok.length) - 1] || '') });
       }
@@ -3572,15 +3593,54 @@ const OMML = (() => {
   }
   const A = 'http://schemas.openxmlformats.org/drawingml/2006/main';
   // text typed in the Mazeri math font: Latin keys drawn as Arabic letters (Arabic keyboard: s → س, U → ع …)
-  const MAZKB = {q:'ض',w:'ص',e:'ث',r:'ق',t:'ف',y:'غ',u:'ع',i:'ه',o:'خ',p:'ح','[':'ج',']':'د',a:'ش',s:'س',d:'ي',f:'ب',g:'ل',h:'أ',j:'ت',k:'ن',l:'م',';':'ك',"'":'ط',z:'ئ',x:'ء',c:'ؤ',v:'ر',n:'ى',m:'ة','`':'ذ',H:'أ',A:'أ',Y:'إ',N:'آ',b:'لا'}; // capital A is the hooked alef
+  // Mazeri fonts of the old booklets. Two kinds: "Mazeri Arabic Math symbol" puts the letters on Latin keys in alphabet order
+  // (A أ, B ب, C ت … P ش … t tailed ش), as its glyph table shows; other Mazeri fonts follow the Arabic keyboard (a or A → ش, s → س, u → ع).
+  const MAZKB = {q:'ض',w:'ص',e:'ث',r:'ق',t:'ف',y:'غ',u:'ع',i:'ه',o:'خ',p:'ح','[':'ج',']':'د',a:'ش',s:'س',d:'ي',f:'ب',g:'ل',h:'أ',j:'ت',k:'ن',l:'م',';':'ك',"'":'ط',z:'ئ',x:'ء',c:'ؤ',v:'ر',n:'ى',m:'ة','`':'ذ',H:'أ',Y:'إ',N:'آ',b:'لا'};
+  const MAZSYM = {A:'أ',B:'ب',C:'ت',D:'ث',E:'ج',F:'ج',G:'خ',H:'ح',I:'د',J:'ء',K:'ر',L:'ر',M:'ز',N:'ذ',O:'س',P:'ش',Q:'ص',R:'ض',S:'ط',T:'ظ',U:'ع',V:'غ',W:'ف',X:'ق',Y:'ك',Z:'ل','[':'ل','\\':'م',']':'ن','^':'ه','_':'ه','`':'ه',a:'و',b:'ي',p:'ح',q:'ك',r:'حح',s:'سس',t:'شش',u:'صص'};
   function mazText(rp, t){ if (!rp || !t) return t; const f = [...rp.childNodes].filter(x => x.nodeType === 1).map(x => x.getAttribute('typeface') || '').join(' ');
-    if (!/mazeri/i.test(f) || /symbol2/i.test(f)) return t; return [...t].map(c => { const k = c.charCodeAt(0) >= 0xF020 && c.charCodeAt(0) <= 0xF0FF ? String.fromCharCode(c.charCodeAt(0) - 0xF000) : c; return MAZKB[k] || MAZKB[k.toLowerCase()] || c; }).join(''); }
+    if (!/mazeri/i.test(f) || /symbol2/i.test(f)) return t; const sym = /symbol/i.test(f);
+    return [...t].map(c => { const k = c.charCodeAt(0) >= 0xF020 && c.charCodeAt(0) <= 0xF0FF ? String.fromCharCode(c.charCodeAt(0) - 0xF000) : c;
+      return sym ? (MAZSYM[k] || (/[A-Za-z]/.test(k) ? MAZSYM[k.toUpperCase()] || k : k)) : (MAZKB[k] || MAZKB[k.toLowerCase()] || c); })
+      .map((x, i, a) => { if (sym || !/^[سشصحع]$/.test(x)) return x; const lt = y => y && /[\u0621-\u064A]/.test(y); return lt(a[i-1]) || lt(a[i+1]) ? x : x + x; }).join(''); } // a lone math letter of these fonts is the tailed one: سس شش صص حح عع
   // ق with ن above and ر below = combinations, ل = permutations: written ق{ن}{ر} / ل{ن}{ر} as in the tool
   const G = '(?:\\{([^{}]*)\\}|([^\\s{}^_]))';
   const CP_RE = new RegExp('(^|[^\\u0621-\\u064A])([قل])(?:\\^' + G + '_' + G + '|_' + G + '\\^' + G + ')(?![\\u0621-\\u064A])', 'g');
   function combPerm(code){ return String(code).replace(CP_RE, (m0, pre, L, a1, a2, b1, b2, c1, c2, d1, d2) => {
     const up = a1 != null || a2 != null ? (a1 != null ? a1 : a2) : (d1 != null ? d1 : d2), dn = a1 != null || a2 != null ? (b1 != null ? b1 : b2) : (c1 != null ? c1 : c2);
     return pre + L + '{' + up.trim() + '}{' + dn.trim() + '}'; }); }
+  // brackets typed in right-to-left text come out mirrored or doubled (fonts that do not mirror, mixed runs): the lone { } ( ) of a line
+  // are set right again by type: the nesting that needs the fewest changes (turn one round, or drop a doubled one)
+  function fixBrackets(code){
+    const tk = code.split(' ');
+    for (const [o, c] of [['{','}'], ['(',')']]){
+      const at = tk.map((x,i) => x === o || x === c ? i : -1).filter(i => i >= 0), n = at.length; if (!n || n > 12) continue;
+      let best = null;
+      for (let m = 0; m < (1 << n); m++){ // m: which ones open; a dropped one costs more than a turned one
+        for (let drop = (n % 2 ? 0 : -1); drop < (n % 2 ? n : 0); drop++){
+          let d = 0, ok = true, cost = drop >= 0 ? 2 : 0;
+          for (let k = 0; k < n && ok; k++){ if (k === drop) continue; const op = (m >> k) & 1; if (op !== (tk[at[k]] === o ? 1 : 0)) cost++; d += op ? 1 : -1; if (d < 0) ok = false; }
+          if (ok && d === 0 && (!best || cost < best.cost)) best = { m, drop, cost };
+        } }
+      if (!best || !best.cost) continue;
+      at.forEach((i, k) => { tk[i] = k === best.drop ? '' : ((best.m >> k) & 1) ? o : c; });
+    }
+    return tk.filter(x => x !== '').join(' ');
+  }
+  // the booklet's red Q: a bullet of the paragraph, set on it or inherited from the box's list style: the letter Q (also in a symbol font),
+  // a picture bullet, or a red bullet; buNone on the paragraph means no bullet
+  function isQ(p){
+    const pPr = kid(p,'pPr'); if (pPr && kid(pPr,'buNone')) return false;
+    const lvl = +(pPr && pPr.getAttribute('lvl') || 0), body = p.parentNode, ls = body && kid(body,'lstStyle'), lp = ls && kid(ls,'lvl'+(lvl+1)+'pPr');
+    const pick = n => (pPr && kid(pPr,n)) || (!(pPr && (kid(pPr,'buChar') || kid(pPr,'buBlip') || kid(pPr,'buAutoNum'))) && lp && kid(lp,n)) || null;
+    if (lp && kid(lp,'buNone') && !(pPr && (kid(pPr,'buChar') || kid(pPr,'buBlip')))) return false;
+    if (pick('buBlip')) return true;
+    const ch = pick('buChar'); if (!ch) return false;
+    let c = ch.getAttribute('char') || ''; if (c.charCodeAt(0) >= 0xF020 && c.charCodeAt(0) <= 0xF0FF) c = String.fromCharCode(c.charCodeAt(0) - 0xF000);
+    if (c.toUpperCase() === 'Q') return true;
+    const cl = pick('buClr'), rgb = cl && kid(cl,'srgbClr'), v = rgb && rgb.getAttribute('val');
+    if (v && /^[0-9a-f]{6}$/i.test(v)){ const r = parseInt(v.slice(0,2),16), g = parseInt(v.slice(2,4),16), b = parseInt(v.slice(4,6),16); if (r > 150 && g < 90 && b < 90) return true; }
+    return false;
+  }
   function paraLine(p){ // one paragraph: text runs and equations in their (Arabic) order
     const segs = []; let txt = [];
     const flush = () => { if (txt.length){ const s = textLine(txt); if (s) segs.push(s); txt = []; } };
@@ -3590,9 +3650,8 @@ const OMML = (() => {
       else { const ms = n.localName==='oMath' ? [n] : [...n.getElementsByTagNameNS(M,'oMath')]; if (ms.length){ flush(); for (const m of ms) segs.push(conv(m)); } }
     }
     flush();
-    const pPr = kid(p,'pPr'), bu = pPr && kid(pPr,'buChar'); // the booklet's red Q is a bullet of the paragraph
-    if (bu && bu.getAttribute('char') === 'Q' && segs.length) segs.unshift('Q');
-    return segs.join(' ');
+    if (isQ(p) && segs.length) segs.unshift('Q'); // the booklet's red Q is a bullet of the paragraph
+    return fixBrackets(segs.join(' '));
   }
   // every shape that holds an equation → its code (one line per paragraph with math)
   function fromSlideXml(xml){
@@ -3659,11 +3718,11 @@ async function nativeEqs(pics){ // per shape: its equation, or false; null = cou
       const slide = sl.items[0]; const shs = pics.map(pc => { const sh = slide.shapes.getItem(pc.id); sh.load('id,name,left,top,width,height'); return sh; }); await ctx.sync();
       let b64 = null;
       if (Office.context.requirements.isSetSupported('PowerPointApi','1.8')){ try { const ex = slide.exportAsBase64(); await ctx.sync(); b64 = ex.value; } catch(e){} }
-      const clr = await Promise.all(shs.map(async sh => { try { // the first visible letter's color, as PowerPoint shows it (theme colors resolved)
+      const clr = []; for (const sh of shs) clr.push(await (async () => { try { // the first visible letter's color, as PowerPoint shows it (theme colors resolved)
         const tr = sh.textFrame.textRange; tr.load('text'); tr.font.load('color'); await ctx.sync();
         if (tr.font.color) return tr.font.color;
         const i = String(tr.text || '').search(/\S/); if (i < 0) return null;
-        const f = tr.getSubstring(i, 1).font; f.load('color'); await ctx.sync(); return f.color || null; } catch(e){ return null; } }));
+        const f = tr.getSubstring(i, 1).font; f.load('color'); await ctx.sync(); return f.color || null; } catch(e){ return null; } })());
       return { b64, idx: all.items.findIndex(x => x.id === slide.id), shs: shs.map((sh,i) => ({ id: sh.id, name: sh.name, left: sh.left, top: sh.top, width: sh.width, height: sh.height, color: clr[i] })) };
     });
     let xml = null, zipRef = null, slideName = '';
@@ -3695,7 +3754,7 @@ async function nativeEqs(pics){ // per shape: its equation, or false; null = cou
     const byId = list.find(f => String(f.id) === String(s.id) && f.name === s.name);
     const hit = byId || list.filter(f => f.name === s.name).sort((a,b)=>near(a)-near(b))[0] || list.slice().sort((a,b)=>near(a)-near(b))[0];
     const hx = c => /^#?[0-9a-f]{6}$/i.test(String(c||'')) ? ('#' + String(c).replace('#','')).toLowerCase() : null;
-    return hit && (byId || hit.name === s.name || near(hit) < 40) ? { ...hit, color: hx(s.color) || hit.color || null, m: true } : false; }); // m: the size is in slide points already
+    return hit && (byId || hit.name === s.name || near(hit) < 40) ? { ...hit, color: hx(s.color) || hit.color || ('pt' in hit ? '#000000' : null), m: true } : false; }); // m: the size is in slide points already
   } catch(e){ return null; }
 }
 window.__aeq.nativeEq = nativeEq; window.__aeq.omml = OMML;
@@ -3855,6 +3914,8 @@ if (window.Office) Office.onReady(info => {
     const bg = document.createElement('div'); bg.className = 'howbg';
     bg.innerHTML = pics ? '<div class="howbox" dir="rtl"><b>حدّدت ' + n + ' صور</b><button type="button" class="btn primary" data-v="merge">معادلة واحدة لها كلها</button><button type="button" class="btn" data-v="each">معادلة لكل صورة في مكانها</button><button type="button" class="howx" data-v="" aria-label="إلغاء">✕</button></div>'
       : '<div class="howbox" dir="rtl"><b>حدّدت ' + n + ' مربعات</b><button type="button" class="btn primary" data-v="merge">صورة واحدة لها كلها</button><button type="button" class="btn" data-v="each">صورة لكل مربع في مكانه</button><button type="button" class="howx" data-v="" aria-label="إلغاء">✕</button></div>';
+    const sw = '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #8a93a1;vertical-align:-2px;margin-inline-start:6px;background:' + st.color + '"></span>';
+    bg.querySelector('[data-v=each]').insertAdjacentHTML('afterend', '<button type="button" class="btn" data-v="eachc">' + (pics ? 'لكل صورة في مكانها باللون المختار' : 'لكل مربع في مكانه باللون المختار') + sw + '</button>');
     bg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== bg) return; bg.remove(); res(b ? b.dataset.v : ''); });
     document.body.appendChild(bg); bg.querySelector('[data-v=merge]').focus(); }); }
   // several selected pictures (AI reading): one equation for all of them, or each picture read alone and replaced by its equation in its place
@@ -3868,14 +3929,14 @@ if (window.Office) Office.onReady(info => {
       flash('⏳ صورة ' + n + ' من ' + list.length + '…');
       let code = ''; try { code = await window.__aeqReadCode(x.blob); } catch(e){ flash(e.message || 'تعذّرت قراءة الصورة.', false); continue; }
       if (!code) continue;
-      const ink = window.__aeqInk && await window.__aeqInk(x.blob); setColor(ink || keepClr); // the color of this picture's own writing
+      const ink = how === 'eachc' ? null : window.__aeqInk && await window.__aeqInk(x.blob); setColor(ink || keepClr); // the color of this picture's own writing
       src.setRangeText(String(code), 0, src.value.length, 'end'); snap(true); update();
       editTarget = { id: x.id, slide };
       if (await doInsert()) ok++;
       await new Promise(r => setTimeout(r, 150)); }
     setColor(keepClr); showMode(); flash('وُضعت ' + ok + ' من ' + list.length + '، كل معادلة مكان صورتها.', ok === list.length);
     return 'done'; };
-  async function eachOwn(list, tags, need, nat, slide){
+  async function eachOwn(list, tags, need, nat, slide, force){
     const keep = { color: st.color, pt: st.pt, m: matchedPt }; let ok = 0, n = 0;
     for (let i = 0; i < list.length; i++){
       const x = list[i]; let code = null, meta = null;
@@ -3883,7 +3944,7 @@ if (window.Office) Office.onReady(info => {
       else { const r = nat[need.indexOf(x)]; if (r){ code = r.code; meta = r; } }
       if (!code) continue; n++;
       flash('صورة ' + n + '…');
-      setColor(meta.color || keep.color); if (meta.pt) setSize(+meta.pt, !!meta.m);
+      setColor(force || meta.color || keep.color); if (meta.pt) setSize(+meta.pt, !!meta.m);
       if (meta.align) setAlign(meta.align); if (meta.lf) setLf(meta.lf); if (meta.ls) setLsp(meta.ls);
       src.setRangeText(String(code), 0, src.value.length, 'end'); snap(true); update();
       editTarget = { id: x.id, slide };
@@ -3916,7 +3977,7 @@ if (window.Office) Office.onReady(info => {
     const lines = rows.map(r => r.items.sort((a,b) => (b.x.left + b.x.width) - (a.x.left + a.x.width)).map(g => g.code).join(' '));
     if (!lines.length) return flash('لم أجد معادلات في المربعات المحددة.', false);
     if (used.length > 1){ const how = await chooseHow(used.length); if (!how) return flash('أُلغي.', false);
-      if (how === 'each') return eachOwn(list, tags, need, nat, slide); }
+      if (how === 'each' || how === 'eachc') return eachOwn(list, tags, need, nat, slide, how === 'eachc' ? st.color : null); }
     if (first && first.color) setColor(first.color);
     if (first && first.ls) setLsp(first.ls);
     if (first && first.pt) setSize(+first.pt, !!first.m);

@@ -7,7 +7,7 @@ var io = {
   write: function (p, t) { fs.writeFileSync(path.join(dir, p), t); },
   list: function (d) { try { return fs.readdirSync(path.join(dir, d)).map(function (n) { return d + '/' + n; }); } catch (e) { return []; } }
 };
-var t = Date.now(), r = C.prepare(io, ppi);
+var t = Date.now(), r = C.prepare(io, ppi, process.argv[4] || '');
 fs.writeFileSync('need.json', JSON.stringify(r.need));
 console.log('ms', Date.now() - t, 'slides', r.slides, 'changed text nodes', r.changed, 'covers', r.covers, 'hidden', r.hidden, 'warn', r.warn);
 console.log('links', r.links.length); r.links.slice(0, 4).forEach(function (l) { console.log(JSON.stringify(l)); });
