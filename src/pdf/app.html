@@ -258,13 +258,13 @@ function watch(id, agentOk) {
         else if (j.done) { end(); showProg(6); say(T('doneMsg', j.name || '', sizeTxt(j.size || 0)), 'ok'); setTimeout(() => { if (!poll) $('pwrap').hidden = true; }, 6000); }
         else showProg(j.step);
       }
-    } catch (e) {}
+    } catch (e) { window._pollErr = String(e && e.message || e); }
     busy = false;
     const dt = Date.now() - t0;
     // UULA PDF needs a few seconds to start (it fetches its newest version first): wait longer when the agent took the job
     if (!seen && dt > (agentOk ? 90000 : 20000) && poll) {
       // no answer: the helper did not start, or the pane can't reach it — the helper still shows its own message at the end
-      end(); $('pwrap').hidden = true; say(T('noStart'), 'warn'); $('retry').hidden = false; $('toSettings').hidden = false;
+      end(); $('pwrap').hidden = true; say(T('noStart') + ' [' + (agentOk ? 'a:ok' : 'a:' + (window._agentErr || 'no')) + ' / p:' + (window._pollErr || '-') + ']', 'warn'); $('retry').hidden = false; $('toSettings').hidden = false;
     }
     if (dt > 20 * 60000 && poll) { end(); $('pwrap').hidden = true; }
   }, 700);
