@@ -24,5 +24,8 @@ var TK_TOOLS = [
     icon: TK_C + '<rect x="8.6" y="11" width="14.8" height="10" rx="1.6" fill="#1f71de"/><path d="M12 15h8M13.5 18h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>' },
   { id: 'shapes', name: 'Shapes', hosts: ['ppt', 'word'], ribbon: false,
     desc: { ppt: 'رسم شكل هندسي من صورة بالذكاء الاصطناعي', ppt_en: 'Redraw a geometry figure from an image with AI' },
-    icon: TK_C + '<path d="M9.6 21.6L14.6 11.2L22.4 21.6z" fill="none" stroke="#1f71de" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 7.6l.75 1.95 1.95.75-1.95.75L21 13l-.75-1.95-1.95-.75 1.95-.75z" fill="#1f71de"/>' }
+    icon: TK_C + '<path d="M9.6 21.6L14.6 11.2L22.4 21.6z" fill="none" stroke="#1f71de" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 7.6l.75 1.95 1.95.75-1.95.75L21 13l-.75-1.95-1.95-.75 1.95-.75z" fill="#1f71de"/>' },
+  { id: 'pdf', name: 'PDF', hosts: ['ppt'], ribbon: false,
+    desc: { ppt: 'تصدير PDF بأرقام هندية وروابط وحجم صغير', ppt_en: 'Export PDF with Hindi digits, links and a small size' },
+    icon: TK_C + '<path d="M11 8.5h7l4 4v11h-11z" fill="#1f71de"/><path d="M18 8.5v4h4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M13.2 19.2h5.6M13.2 16.4h5.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>' }
 ];

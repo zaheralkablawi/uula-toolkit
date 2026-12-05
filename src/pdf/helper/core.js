@@ -1,0 +1,385 @@
+// UULA_PDF_CORE — the work of the UULA PDF helper (Mac). Run by "UULA PDF.app" (AppleScript) with
+//   run script <this file> in "JavaScript" with parameters {command, ...}
+// The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
+// The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
+// Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
+var CORE_VERSION = '1.0';
+
+// ======================= pure part =======================
+var HD = '٠١٢٣٤٥٦٧٨٩';
+var EN_TAG = 'UULA_PDF_EN';           // set by the PDF tool: keep this shape / slide in English digits
+
+function hindiDigits(s) { return s.replace(/[0-9]/g, function (d) { return HD.charAt(+d); }); }
+
+// digits of one text node → Hindi (the decimal point is kept as written). Entities (&#160;) stay. In normal text a word with Latin letters (UULA.COM, fx-991, www…) stays.
+function convertText(t, isMath) {
+  var parts = t.split(/(&[#A-Za-z0-9]+;)/);
+  var plain = parts.map(function (p, i) { return i % 2 ? ' ' : p; }).join('');
+  if (!/[0-9]/.test(plain)) return t;
+  var out = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (i % 2) { out += parts[i]; continue; }
+    out += parts[i].replace(/[^\s]+/g, function (tok) {
+      if (!isMath && /[A-Za-z@\/\\]/.test(tok)) return tok;
+      return hindiDigits(tok.replace(/([0-9])%/g, '$1٪'));
+    });
+  }
+  return out;
+}
+
+// element ranges of shapes (nesting kept): [{name, s, e, nvEnd}]
+function shapeRanges(xml) {
+  var re = /<(\/?)p:(sp|grpSp|pic|graphicFrame|cxnSp)(?=[\s>\/])[^>]*?(\/?)>/g, m, stack = [], out = [];
+  while ((m = re.exec(xml))) {
+    if (m[1]) { var o = stack.pop(); if (o) { o.e = re.lastIndex; out.push(o); } }
+    else if (m[3]) out.push({ name: m[2], s: m.index, e: re.lastIndex, nvEnd: re.lastIndex });
+    else stack.push({ name: m[2], s: m.index });
+  }
+  out.forEach(function (r) { var k = xml.indexOf('</p:nv', r.s); r.nvEnd = k > 0 && k < r.e ? k : r.s; });
+  return out.sort(function (a, b) { return a.s - b.s; });
+}
+
+function relsMap(relsXml) {
+  var map = {}, re = /<Relationship\b([^>]*)\/?>/g, m;
+  while ((m = re.exec(relsXml || ''))) {
+    var a = m[1], id = (a.match(/\bId="([^"]*)"/) || [])[1], tg = (a.match(/\bTarget="([^"]*)"/) || [])[1];
+    if (id) map[id] = { target: (tg || '').replace(/&amp;/g, '&'), external: /TargetMode="External"/.test(a), type: (a.match(/\bType="([^"]*)"/) || [])[1] || '' };
+  }
+  return map;
+}
+// "../media/image1.png" from "ppt/slides/" → "ppt/media/image1.png"
+function resolvePart(baseDir, target) {
+  var p = (baseDir + target).split('/'), out = [];
+  p.forEach(function (x) { if (x === '..') out.pop(); else if (x && x !== '.') out.push(x); });
+  return out.join('/');
+}
+function tagNames(nvXml, rels, tags) {
+  var names = [], re = /<p:tags\s+r:id="([^"]+)"/g, m;
+  while ((m = re.exec(nvXml))) {
+    var r = rels[m[1]]; if (!r) continue;
+    var t = tags(resolvePart('ppt/slides/', r.target)) || '';
+    var tr = /<p:tag\s+name="([^"]+)"\s+val="([^"]*)"/g, n;
+    while ((n = tr.exec(t))) names.push({ name: n[1].toUpperCase(), val: n[2] });
+  }
+  return names;
+}
+function hasTag(list, name) { return list.some(function (t) { return t.name === name; }); }
+
+// is this slide kept in English digits? (cover)
+function slideInfo(xml, rels, tags, index, layoutName) {
+  var ranges = shapeRanges(xml), myNumber = false;
+  ranges.forEach(function (r) { if (hasTag(tagNames(xml.slice(r.s, r.nvEnd), rels, tags), 'MYNUMBER')) myNumber = true; });
+  var tail = xml.slice(xml.lastIndexOf('</p:spTree>') + 1);
+  var slideTags = tagNames(tail, rels, tags);
+  var cover = hasTag(slideTags, EN_TAG) || /cover|غلاف/i.test(layoutName || '') || (index === 0 && !myNumber);
+  return { cover: cover, hidden: /<p:sld\b[^>]*\bshow="0"/.test(xml), myNumber: myNumber, ranges: ranges };
+}
+
+// the slide XML with Hindi digits (cover slides: unchanged). Returns {xml, n}.
+function convertSlide(xml, rels, tags, info) {
+  if (info.cover) return { xml: xml, n: 0 };
+  var skip = [];
+  info.ranges.forEach(function (r) {
+    var nv = xml.slice(r.s, r.nvEnd), tl = tagNames(nv, rels, tags);
+    if (hasTag(tl, 'MYNUMBER') || hasTag(tl, EN_TAG) || /<p:ph\b[^>]*\btype="(sldNum|dt|ftr)"/.test(nv)) skip.push([r.s, r.e]);
+  });
+  var re = /<a:fld\b[\s\S]*?<\/a:fld>/g, m;
+  while ((m = re.exec(xml))) skip.push([m.index, re.lastIndex]);
+  re = /<a:r>((?:(?!<\/a:r>)[\s\S])*)<\/a:r>/g;
+  while ((m = re.exec(xml))) if (m[1].indexOf('hlinkClick') >= 0) skip.push([m.index, re.lastIndex]);
+  var inSkip = function (i) { for (var k = 0; k < skip.length; k++) if (i >= skip[k][0] && i < skip[k][1]) return true; return false; };
+  var n = 0;
+  var out = xml.replace(/<(a:t|m:t)(\s[^>]*)?>([^<]*)<\/(a:t|m:t)>/g, function (all, tg, at, txt, tg2, off) {
+    if (inSkip(off)) return all;
+    var c = convertText(txt, tg === 'm:t');
+    if (c !== txt) n++;
+    return '<' + tg + (at || '') + '>' + c + '</' + tg2 + '>';
+  });
+  return { xml: out, n: n };
+}
+
+// ---- geometry ----
+function num(s, name) { var m = s.match(new RegExp('\\b' + name + '="(-?\\d+)"')); return m ? +m[1] : 0; }
+function ownXfrm(xml, r) {
+  // the shape's own xfrm (in spPr / grpSpPr / p:xfrm of a graphicFrame), right after its nv part
+  var from = r.nvEnd, to = r.e;
+  var seg = xml.slice(from, to), k = seg.search(/<(a|p):xfrm\b/);
+  if (k < 0) return null;
+  var end = seg.indexOf('</', k); var close = seg.indexOf(seg.charAt(k + 1) === 'a' ? '</a:xfrm>' : '</p:xfrm>', k);
+  var x = seg.slice(k, close > 0 ? close : end);
+  var off = x.match(/<a:off\b[^>]*>/), ext = x.match(/<a:ext\b[^>]*>/), choff = x.match(/<a:chOff\b[^>]*>/), chext = x.match(/<a:chExt\b[^>]*>/);
+  if (!off || !ext) return null;
+  return { x: num(off[0], 'x'), y: num(off[0], 'y'), w: num(ext[0], 'cx'), h: num(ext[0], 'cy'),
+    cx: choff ? num(choff[0], 'x') : 0, cy: choff ? num(choff[0], 'y') : 0, cw: chext ? num(chext[0], 'cx') : 0, ch: chext ? num(chext[0], 'cy') : 0 };
+}
+// the shape's box on the slide (through its groups)
+function slideBox(xml, ranges, r) {
+  var b = ownXfrm(xml, r); if (!b) return null;
+  var box = { x: b.x, y: b.y, w: b.w, h: b.h };
+  var groups = ranges.filter(function (g) { return g.name === 'grpSp' && g.s < r.s && g.e >= r.e; }).sort(function (a, c) { return c.s - a.s; });
+  for (var i = 0; i < groups.length; i++) {
+    var g = ownXfrm(xml, groups[i]); if (!g || !g.cw || !g.ch) continue;
+    var sx = g.w / g.cw, sy = g.h / g.ch;
+    box = { x: g.x + (box.x - g.cx) * sx, y: g.y + (box.y - g.cy) * sy, w: box.w * sx, h: box.h * sy };
+  }
+  return box;
+}
+
+// clickable areas of one slide: [{x,y,w,h (0..1 of the slide), url | page}]
+function slideLinks(xml, rels, ranges, sld, slidePartIndex) {
+  var out = [], seen = {};
+  ranges.forEach(function (r) {
+    var nv = xml.slice(r.s, r.nvEnd), id = (nv.match(/<a:hlinkClick\b[^>]*\br:id="([^"]+)"/) || [])[1];
+    var act = (nv.match(/<a:hlinkClick\b[^>]*\baction="([^"]+)"/) || [])[1] || '';
+    if (!id && r.name === 'sp') {      // a text box whose whole text is one link
+      var body = xml.slice(r.nvEnd, r.e), runs = body.match(/<a:r>(?:(?!<\/a:r>)[\s\S])*<\/a:r>/g) || [];
+      var ids = runs.map(function (x) { return (x.match(/<a:hlinkClick\b[^>]*\br:id="([^"]+)"/) || [])[1] || ''; });
+      if (ids.length && ids.every(function (x) { return x && x === ids[0]; })) id = ids[0];
+    }
+    var target = null;
+    if (id && rels[id]) {
+      var rl = rels[id];
+      if (rl.external && /^(https?:|mailto:)/i.test(rl.target)) target = { url: rl.target };
+      else if (/slide\d+\.xml$/.test(rl.target)) { var pi = slidePartIndex[resolvePart('ppt/slides/', rl.target)]; if (pi != null) target = { page: pi }; }
+    } else if (/hlinkshowjump\?jump=(next|previous|first|last)slide/.test(act)) target = { jump: RegExp.$1 };
+    if (!target) return;
+    var b = slideBox(xml, ranges, r); if (!b || b.w <= 0 || b.h <= 0) return;
+    var l = { x: b.x / sld.cx, y: b.y / sld.cy, w: b.w / sld.cx, h: b.h / sld.cy };
+    for (var k in target) l[k] = target[k];
+    var key = [l.x, l.y, l.w, l.h, l.url, l.page, l.jump].map(String).join('|');
+    if (!seen[key]) { seen[key] = 1; out.push(l); }
+  });
+  return out;
+}
+
+// the pixels each picture needs: {media path: {w, h}} (in pixels at ppi), for one part (slide, layout, master)
+function imageNeeds(xml, rels, partDir, sld, ppi, need) {
+  var ranges = shapeRanges(xml);
+  var add = function (rid, wEmu, hEmu, src) {
+    var r = rels[rid]; if (!r || r.external) return;
+    var p = resolvePart(partDir, r.target); if (!/\.(png|jpe?g|tiff?|gif|bmp)$/i.test(p)) return;
+    var vw = 1 - (num(src, 'l') + num(src, 'r')) / 100000, vh = 1 - (num(src, 't') + num(src, 'b')) / 100000;
+    vw = vw > 0.02 ? vw : 1; vh = vh > 0.02 ? vh : 1;
+    var w = wEmu / 914400 / vw * ppi, h = hEmu / 914400 / vh * ppi;
+    var o = need[p] || (need[p] = { w: 0, h: 0 });
+    o.w = Math.max(o.w, w); o.h = Math.max(o.h, h);
+  };
+  ranges.forEach(function (r) {
+    if (r.name !== 'pic' && r.name !== 'sp') return;
+    var body = xml.slice(r.nvEnd, r.e);
+    if (r.name === 'sp' && body.indexOf('<a:blipFill') < 0) return;
+    var b = slideBox(xml, ranges, r); if (!b) return;
+    var re = /<a:blip\b[^>]*\br:embed="([^"]+)"/g, m, src = (body.match(/<a:srcRect\b[^>]*>/) || [''])[0];
+    while ((m = re.exec(body))) add(m[1], Math.abs(b.w), Math.abs(b.h), src);
+  });
+  var bg = xml.match(/<p:bg>[\s\S]*?<\/p:bg>/);
+  if (bg) { var mm = bg[0].match(/<a:blip\b[^>]*\br:embed="([^"]+)"/); if (mm) add(mm[1], sld.cx, sld.cy, ''); }
+  return need;
+}
+
+// the whole prepare step on an unzipped .pptx (files read/written through io): Hindi digits + links + image needs
+function prepare(io, ppi) {
+  var pres = io.read('ppt/presentation.xml'), prels = relsMap(io.read('ppt/_rels/presentation.xml.rels'));
+  var sz = pres.match(/<p:sldSz\b[^>]*>/); var sld = { cx: num(sz[0], 'cx'), cy: num(sz[0], 'cy') };
+  var ids = [], re = /<p:sldId\b[^>]*\br:id="([^"]+)"/g, m;
+  while ((m = re.exec(pres))) ids.push(resolvePart('ppt/', prels[m[1]].target));
+  var partIndex = {}; ids.forEach(function (p, i) { partIndex[p] = i; });
+  var tagCache = {}, tags = function (p) { return p in tagCache ? tagCache[p] : (tagCache[p] = io.read(p)); };
+  var res = { slides: ids.length, hidden: [], covers: [], changed: 0, links: [], warn: [], sld: sld };
+  var need = {};
+  ids.forEach(function (part, i) {
+    var dir = part.replace(/[^\/]+$/, ''), name = part.slice(dir.length);
+    var xml = io.read(part), rels = relsMap(io.read(dir + '_rels/' + name + '.rels'));
+    var layout = ''; for (var k in rels) if (/slideLayout/.test(rels[k].type)) layout = resolvePart(dir, rels[k].target);
+    var lxml = layout ? io.read(layout) || '' : '';
+    var lname = (lxml.match(/<p:cSld\s+name="([^"]*)"/) || [])[1] || '';
+    var info = slideInfo(xml, rels, tags, i, lname);
+    if (info.hidden) res.hidden.push(i);
+    if (info.cover) res.covers.push(i + 1);
+    var c = convertSlide(xml, rels, tags, info);
+    if (c.n) { io.write(part, c.xml); res.changed += c.n; }
+    slideLinks(xml, rels, info.ranges, sld, partIndex).forEach(function (l) { l.slide = i; res.links.push(l); });
+    imageNeeds(xml, rels, dir, sld, ppi, need);
+    // UULA Math pictures drawn with English digits can't be changed here (they are pictures): tell the user
+    if (!info.cover) info.ranges.forEach(function (r) {
+      var tl = tagNames(xml.slice(r.s, r.nvEnd), rels, tags), parts = {};
+      tl.forEach(function (t) { var mm = t.name.match(/^UULA_AEQ(?:_(\d+))?$/); if (mm) parts[mm[1] || 1] = t.val; });
+      if (!parts[1]) return;
+      var whole = ''; for (var k = 1; parts[k] != null; k++) whole += parts[k];
+      try { if (/[0-9]/.test(JSON.parse(decodeURIComponent(whole)).c || '')) res.warn.push(i + 1); } catch (e) {}
+    });
+  });
+  // layouts and masters are drawn too (the watermark…): their pictures need pixels as well
+  (io.list('ppt/slideLayouts') || []).concat(io.list('ppt/slideMasters') || []).forEach(function (p) {
+    if (!/\.xml$/.test(p)) return;
+    var dir = p.replace(/[^\/]+$/, ''), name = p.slice(dir.length);
+    imageNeeds(io.read(p) || '', relsMap(io.read(dir + '_rels/' + name + '.rels')), dir, sld, ppi, need);
+  });
+  res.need = need;
+  res.warn = res.warn.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  return res;
+}
+
+// the new size of a picture: null = keep. (only made smaller, never larger; small gains are skipped)
+function newMaxSide(px, need) {
+  if (!px || !px.w || !px.h || !need) return null;
+  var s = Math.max(need.w / px.w, need.h / px.h);
+  if (!(s < 0.8)) return null;
+  var side = Math.ceil(Math.max(px.w, px.h) * s);
+  return side >= 16 ? side : 16;
+}
+
+// "uulapdf://export?file=…&ppi=200" or a path → {file, ppi}
+function parseArg(u) {
+  var file = u, ppi = 200;
+  if (/^uulapdf:/i.test(u)) {
+    var q = u.slice(u.indexOf('?') + 1).split('&'); file = '';
+    q.forEach(function (kv) {
+      var i = kv.indexOf('='), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+      if (k === 'file') file = v; if (k === 'ppi') ppi = +v || 200;
+    });
+  }
+  if (/^file:\/\//i.test(file)) file = decodeURIComponent(file.replace(/^file:\/\/(localhost)?/i, ''));
+  return { file: file, ppi: Math.max(96, Math.min(600, ppi)) };
+}
+
+// ======================= messages (Arabic, the helper's dialogs) =======================
+var MSG = {
+  title: 'UULA PDF',
+  ready: 'UULA PDF جاهز ✓\n\nصدّر من أداة PDF في باوربوينت (UULA Toolkit)،\nأو اسحب ملف باوربوينت إلى هذا التطبيق.',
+  cloud: 'الملف محفوظ على السحابة (OneDrive / SharePoint).\nاحفظ نسخة منه على جهازك ثم صدّر منها.',
+  notSaved: 'احفظ ملف الباوربوينت أولاً ثم صدّر.',
+  notPptx: 'هذا ليس ملف باوربوينت (pptx).',
+  start: 'جارٍ التصدير…',
+  done: 'تم التصدير ✓',
+  failed: 'تعذّر التصدير:',
+  warnMath: 'تنبيه: صور UULA Math في هذه الشرائح مكتوبة بأرقام إنجليزية (صور لا تتغير):',
+  covers: 'بقيت بأرقام إنجليزية (غلاف): الشريحة',
+  open: 'فتح', show: 'إظهار في Finder', ok: 'تم', mb: 'م.ب', kb: 'ك.ب'
+};
+
+// ======================= Mac part (JXA) =======================
+function macApp() { var a = Application.currentApplication(); a.includeStandardAdditions = true; return a; }
+function q(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'"; }
+function readFile(p) {
+  var s = $.NSString.stringWithContentsOfFileEncodingError(p, $.NSUTF8StringEncoding, null);
+  return s.isNil() ? null : ObjC.unwrap(s);
+}
+function writeFile(p, t) { $(t).writeToFileAtomicallyEncodingError(p, true, $.NSUTF8StringEncoding, null); }
+function fileSize(p) {
+  var a = $.NSFileManager.defaultManager.attributesOfItemAtPathError(p, null);
+  return a.isNil() ? 0 : ObjC.unwrap(a.objectForKey('NSFileSize')) || 0;
+}
+function sizeText(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' ' + MSG.mb : Math.round(b / 1024) + ' ' + MSG.kb; }
+
+function macPrepare(dir, ppi) {
+  var sh = macApp();
+  var io = {
+    read: function (p) { return readFile(dir + '/' + p); },
+    write: function (p, t) { writeFile(dir + '/' + p, t); },
+    list: function (d) {
+      var a = $.NSFileManager.defaultManager.contentsOfDirectoryAtPathError(dir + '/' + d, null);
+      return a.isNil() ? [] : ObjC.deepUnwrap(a).map(function (n) { return d + '/' + n; });
+    }
+  };
+  var res = prepare(io, ppi);
+  // pictures: read their sizes (sips), make the too-large ones smaller (keep the original if the new file is not smaller)
+  var files = Object.keys(res.need);
+  var before = 0, after = 0, done = 0;
+  if (files.length) {
+    var info = sh.doShellScript('cd ' + q(dir) + ' && /usr/bin/sips -g pixelWidth -g pixelHeight ' + files.map(q).join(' ') + ' 2>/dev/null; true');
+    var byPath = {}, cur = null;
+    info.split(/\r?\n|\r/).forEach(function (ln) {
+      if (/^\S/.test(ln)) { cur = ln.trim(); byPath[cur] = byPath[cur] || {}; return; }
+      var w = ln.match(/pixelWidth:\s*(\d+)/), h = ln.match(/pixelHeight:\s*(\d+)/);
+      if (cur && w) byPath[cur].w = +w[1]; if (cur && h) byPath[cur].h = +h[1];
+    });
+    var px = {};
+    files.forEach(function (f) { for (var p in byPath) if (p === f || p.slice(-f.length - 1) === '/' + f) px[f] = byPath[p]; });
+    var cmds = [];
+    files.forEach(function (f) {
+      var side = newMaxSide(px[f], res.need[f]);
+      if (!side) return;
+      cmds.push('f=' + q(f) + '; s=$(stat -f%z "$f"); cp "$f" "$f.bak" && /usr/bin/sips -Z ' + side + ' "$f" >/dev/null 2>&1; n=$(stat -f%z "$f"); ' +
+        'if [ "$n" -ge "$s" ] || [ "$n" -eq 0 ]; then mv -f "$f.bak" "$f"; else rm -f "$f.bak"; echo "$s $n"; fi');
+    });
+    if (cmds.length) {
+      var out = sh.doShellScript('cd ' + q(dir) + ' && ' + cmds.join('\n'));
+      out.split(/\r?\n|\r/).forEach(function (ln) { var m = ln.match(/^(\d+) (\d+)$/); if (m) { before += +m[1]; after += +m[2]; done++; } });
+    }
+  }
+  delete res.need;
+  res.images = { done: done, before: before, after: after };
+  return JSON.stringify(res);
+}
+
+// add the links to the PDF made by PowerPoint, save it next to the .pptx. Returns "path\nmessage"
+function K(name, fb) { var v = $[name]; return typeof v === 'undefined' || v === null ? $(fb) : v; }
+function macFinish(pdfIn, infoJson, pptx) {
+  ObjC.import('PDFKit');
+  var info = JSON.parse(infoJson);
+  var doc = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(pdfIn));
+  if (doc.isNil()) throw new Error('PDF?');
+  var n = doc.pageCount;
+  // pages ↔ slides (PowerPoint may leave the hidden slides out)
+  var map = [], k0 = 0;
+  for (var i = 0; i < info.slides; i++) if (n === info.slides || info.hidden.indexOf(i) < 0) map[i] = k0++;
+  var added = 0;
+  info.links.forEach(function (l) {
+    var pi = map[l.slide]; if (pi == null || pi >= n) return;
+    var page = doc.pageAtIndex(pi), mb = page.boundsForBox(0);
+    var W = mb.size.width, H = mb.size.height, X = mb.origin.x, Y = mb.origin.y;
+    var r = $.NSMakeRect(X + l.x * W, Y + H - (l.y + l.h) * H, l.w * W, l.h * H);
+    // skip if PowerPoint already put a link there
+    var old = ObjC.unwrap(page.annotations) || [], dup = false;
+    for (var k = 0; k < old.length; k++) {
+      var b = old[k].bounds;
+      if (Math.abs(b.origin.x - r.origin.x) < 3 && Math.abs(b.origin.y - r.origin.y) < 3 && String(ObjC.unwrap(old[k].type)) === 'Link') dup = true;
+    }
+    if (dup) return;
+    var a = $.PDFAnnotation.alloc.initWithBoundsForTypeWithProperties(r, K('PDFAnnotationSubtypeLink', 'Link'), $());
+    var bd = $.PDFBorder.alloc.init; bd.lineWidth = 0; a.border = bd;
+    if (l.url) a.URL = $.NSURL.URLWithString(l.url);
+    else {
+      var to = l.page != null ? map[l.page] : (l.jump === 'next' ? pi + 1 : l.jump === 'previous' ? pi - 1 : l.jump === 'first' ? 0 : n - 1);
+      if (to == null || to < 0 || to >= n) return;
+      var tp = doc.pageAtIndex(to), tb = tp.boundsForBox(0);
+      a.action = $.PDFActionGoTo.alloc.initWithDestination($.PDFDestination.alloc.initWithPageAtPoint(tp, $.NSMakePoint(0, tb.size.height)));
+    }
+    page.addAnnotation(a); added++;
+  });
+  // where: next to the .pptx, same name. An older PDF made by UULA PDF is replaced; any other PDF is kept (" - UULA.pdf")
+  var base = pptx.replace(/\.pptx?$/i, ''), dest = base + '.pdf', fm = $.NSFileManager.defaultManager;
+  if (fm.fileExistsAtPath(dest)) {
+    var od = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(dest)), mine = false;
+    if (!od.isNil()) { var at = od.documentAttributes; mine = !at.isNil() && String(ObjC.unwrap(at.objectForKey(K('PDFDocumentCreatorAttribute', 'Creator')))) === 'UULA PDF'; }
+    if (!mine) dest = base + ' - UULA.pdf';
+  }
+  var name = base.replace(/^.*\//, '');
+  var attrs = $.NSMutableDictionary.alloc.init;
+  var oa = doc.documentAttributes; if (!oa.isNil()) attrs.addEntriesFromDictionary(oa);
+  attrs.setObjectForKey($('UULA PDF'), K('PDFDocumentCreatorAttribute', 'Creator'));
+  attrs.setObjectForKey($(name), K('PDFDocumentTitleAttribute', 'Title'));
+  doc.documentAttributes = attrs;
+  var tmp = pdfIn.replace(/\.pdf$/, '-final.pdf');
+  if (!doc.writeToURL($.NSURL.fileURLWithPath(tmp))) throw new Error('PDF write');
+  macApp().doShellScript('/bin/mv -f ' + q(tmp) + ' ' + q(dest));
+  var msg = MSG.done + '\n\n' + dest.replace(/^.*\//, '') + '\n' + sizeText(fileSize(dest));
+  if (info.covers && info.covers.length) msg += '\n\n' + MSG.covers + ' ' + info.covers.join('، ');
+  if (info.warn && info.warn.length) msg += '\n\n' + MSG.warnMath + ' ' + info.warn.join('، ');
+  return dest + '\n' + msg;
+}
+
+// entry: run script … with parameters {command, …}
+function run(argv) {
+  var c = argv[0];
+  if (c === 'version') return CORE_VERSION;
+  if (c === 'msg') return MSG[argv[1]] || '';
+  if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi; }
+  if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200);
+  if (c === 'finish') return macFinish(argv[1], argv[2], argv[3]);
+  return '';
+}
+
+if (typeof module !== 'undefined') module.exports = { convertText: convertText, shapeRanges: shapeRanges, relsMap: relsMap, slideInfo: slideInfo,
+  convertSlide: convertSlide, slideLinks: slideLinks, imageNeeds: imageNeeds, prepare: prepare, newMaxSide: newMaxSide, parseArg: parseArg, run: run };

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>UULA PDF</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#18212e;--muted:#5d6878;--line:#d9dfe7;--accent:#1f71de;--accent-soft:#e7effc;
+  --ok:#1f8a4c;--warn:#b4541a;--err:#c62828;--f:"UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{padding:10px 14px 16px;display:grid;gap:10px}
+header{display:flex;align-items:center;gap:8px;direction:rtl}
+h1{margin:0;display:flex;align-items:center;gap:7px;font-weight:500;direction:ltr;margin-left:auto}
+h1 svg{width:30px;height:30px;flex:none}
+h1 .bt{display:flex;flex-direction:column;justify-content:center;height:30px}
+h1 .root{color:#1f71de;font-size:14px;line-height:15px;font-weight:600;letter-spacing:.03em}
+h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
+.ib{display:inline-grid;place-items:center;width:30px;height:28px;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:7px;cursor:pointer;padding:0}
+.ib:hover,.ib[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.ib.updbtn{position:relative;color:#e8590c;border-color:#e8590c}
+.updbtn .dot{position:absolute;top:-3px;inset-inline-end:-3px;width:8px;height:8px;border-radius:50%;background:#e8590c;animation:updp 1.6s ease-in-out infinite}
+@keyframes updp{50%{transform:scale(1.5);opacity:.5}}
+.appmenu{position:relative}
+.menu{position:absolute;left:0;top:calc(100% + 4px);z-index:40;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgb(0 0 0 / .18);padding:5px}
+.menu button{display:block;width:100%;font:inherit;font-size:12px;text-align:start;background:none;border:0;border-radius:7px;padding:6px 10px;color:var(--ink);cursor:pointer}
+.menu button:hover{background:var(--accent-soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px}
+.label{font-size:12px;color:var(--muted);font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;min-height:32px;padding:3px;line-height:1.2;border:0;background:var(--panel);color:var(--muted);cursor:pointer}
+.seg button small{display:block;font-size:10.5px;opacity:.8}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.act{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-size:15px;font-weight:600;min-height:50px;padding:6px 12px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;text-align:start}
+.act svg{width:24px;height:24px;flex:none}
+.act small{display:block;font-weight:400;font-size:11.8px;opacity:.9}
+.act:hover{filter:brightness(1.07)}.act:disabled{opacity:.55;cursor:default;filter:none}
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool{display:grid;justify-items:center;gap:3px;font:inherit;font-size:12px;font-weight:600;line-height:1.25;padding:7px 4px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:center}
+.tool svg{width:20px;height:20px;color:var(--accent)}
+.tool:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btn2{font:inherit;font-size:12.5px;font-weight:600;height:32px;border:1px solid var(--accent);border-radius:8px;background:var(--panel);color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn2:hover{background:var(--accent-soft)}
+.status{font-size:12.8px;color:var(--muted);min-height:1.2em}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}.status.warn{color:var(--warn)}
+.status:empty{display:none}
+.note{font-size:11.8px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted);background:#f8fafc}
+.linkbtn{font:inherit;font-size:11.8px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;justify-self:start}
+.credit{text-align:center;font-size:11.5px;color:var(--muted);padding:4px 0 0}
+.modal{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .35);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--panel);border-radius:12px;max-width:420px;width:100%;max-height:80vh;overflow:auto;padding:14px 16px;box-shadow:0 16px 40px rgb(0 0 0 / .3)}
+.mbox h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mbox p{margin:6px 0}.mbox ul{margin:6px 0;padding-inline-start:1.2em}
+.mbox .foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#1f71de" stroke-width="2.6"/><path d="M11 8.5h7l4 4v11h-11z" fill="#1f71de"/><path d="M18 8.5v4h4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M13.2 19.2h5.6M13.2 16.4h5.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bt"><span class="root">UULA</span><span class="sub">PDF</span></span></h1>
+    <button type="button" class="ib updbtn" id="updBtn" hidden data-i18n-title="update"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3"/><path d="M16.2 3.2v3.5h-3.5"/></svg><span class="dot"></span></button>
+    <div class="appmenu">
+      <button type="button" class="ib" id="menuBtn" aria-expanded="false" data-i18n-title="menu"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h12M4 10h12M4 14h12"/></svg></button>
+      <div class="menu" id="appMenu" hidden data-i18n-dir>
+        <button type="button" id="chkUpd" data-i18n="chkUpd"></button>
+        <button type="button" id="helperItem" data-i18n="helperGet"></button>
+        <button type="button" id="langItem" data-i18n="langName"></button>
+        <button type="button" id="aboutBtn" data-i18n="about"></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <span class="label" data-i18n="quality"></span>
+    <div class="seg" id="ppi">
+      <button type="button" data-v="150" aria-pressed="false"><span data-i18n="qS"></span><small dir="ltr">150 ppi</small></button>
+      <button type="button" data-v="200" aria-pressed="true"><span data-i18n="qM"></span><small dir="ltr">200 ppi</small></button>
+      <button type="button" data-v="300" aria-pressed="false"><span data-i18n="qH"></span><small dir="ltr">300 ppi</small></button>
+    </div>
+    <button type="button" class="act" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span><span data-i18n="export"></span><small data-i18n="exportSub"></small></span></button>
+    <div class="status" id="status" role="status"></div>
+    <button type="button" class="linkbtn" id="retry" hidden data-i18n="retry"></button>
+  </section>
+
+  <section class="panel">
+    <span class="label" data-i18n="enHead"></span>
+    <div class="chips"><span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip" data-i18n="c3"></span></div>
+    <div class="tools2">
+      <button type="button" class="tool" id="markEn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle" font-family="Arial">123</text></svg><span data-i18n="markEn"></span></button>
+      <button type="button" class="tool" id="markAr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="15" height="12" rx="2" stroke-dasharray="3 2.2"/><text x="10" y="13.4" font-size="8" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">١٢٣</text></svg><span data-i18n="markAr"></span></button>
+    </div>
+    <span class="note" data-i18n="markNote"></span>
+    <div class="status" id="status2" role="status"></div>
+  </section>
+
+  <section class="panel" id="helperPanel">
+    <span class="label" data-i18n="helperHead"></span>
+    <span class="note" id="helperNote" data-i18n="helperNote"></span>
+    <button type="button" class="btn2" id="helperBtn"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9.5l4 4 4-4M4 16.5h12"/></svg><span data-i18n="helperGet"></span></button>
+  </section>
+
+  <div class="credit" dir="ltr">By Zaher Alkablawi <span id="ver"></span></div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox" data-i18n-dir><h3><span id="modalT"></span><button type="button" class="x" id="modalX">×</button></h3><div id="modalB"></div></div></div>
+
+<script>
+'use strict';
+const VER = '1.0';
+const SITE = 'https://zaheralkablawi.github.io/uula-toolkit/pdf/';
+const KEY = 'UULA_PDF_EN';
+const $ = id => document.getElementById(id);
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+
+// ---------- words ----------
+const D = {
+  ar: { dir: 'rtl', langName: 'English', menu: 'القائمة', update: 'تحديث متاح — اضغط', chkUpd: 'التحقق من التحديثات', about: 'حول الأداة',
+    latest: 'لديك أحدث نسخة ✓', hasUpd: 'تحديث متاح ↻', noConn: 'لا اتصال',
+    quality: 'دقة الصور', qS: 'صغير', qM: 'متوسط', qH: 'عالية',
+    export: 'تصدير PDF', exportSub: 'أرقام هندية • روابط • حجم صغير',
+    sent: '⏳ بدأ التصدير في UULA PDF… تظهر رسالة عند الانتهاء.',
+    retry: 'لم يبدأ؟ اضغط هنا',
+    noFile: '⚠ احفظ الملف على جهازك أولاً.', cloudFile: '⚠ الملف على السحابة — احفظ نسخة على جهازك.',
+    noMac: '⚠ التصدير متاح على الماك فقط حاليًا.',
+    enHead: 'تبقى بأرقام إنجليزية تلقائيًا', c1: 'الغلاف', c2: 'رقم الصفحة', c3: 'الخلفية والروابط',
+    markEn: 'إبقاء المحدد إنجليزيًا', markAr: 'إرجاعه هنديًا',
+    markNote: 'للأشكال المحددة، أو للشرائح المحددة إن لم تحدد شكلًا.',
+    selNone: '⚠ حدد شكلًا أو شريحة.', markedEn: n => `✓ ${n} — إنجليزي`, markedAr: n => `✓ ${n} — هندي`,
+    shapes: 'شكل', slides: 'شريحة', apiOld: '⚠ نسخة باوربوينت قديمة لهذه الميزة.',
+    helperHead: 'التطبيق المساعد (مرة واحدة)', helperNote: 'يصنع PDF ويحفظه بجانب الملف. ثبّته مرة واحدة على كل ماك.',
+    helperGet: 'تنزيل UULA PDF للماك',
+    aboutHtml: '<p>تحوّل الملف إلى PDF:</p><ul><li>أرقام هندية في محتوى الشرائح (حتى المعادلات).</li><li>الغلاف ورقم الصفحة والخلفية بأرقام إنجليزية.</li><li>روابط قابلة للضغط (مثل رمز QR).</li><li>صور بحجم مناسب ← ملف صغير وتصفح سلس.</li></ul><p>صور UULA Math لا تتغير أرقامها (صور)؛ ينبّهك التصدير إن وُجد فيها رقم إنجليزي.</p><p>يُحفظ PDF بجانب ملف الباوربوينت.</p>' },
+  en: { dir: 'ltr', langName: 'العربية', menu: 'Menu', update: 'Update available — click', chkUpd: 'Check for updates', about: 'About',
+    latest: 'You have the latest version ✓', hasUpd: 'Update available ↻', noConn: 'No connection',
+    quality: 'Image quality', qS: 'Small', qM: 'Medium', qH: 'High',
+    export: 'Export PDF', exportSub: 'Hindi digits • links • small size',
+    sent: '⏳ Export started in UULA PDF… a message shows when done.',
+    retry: 'Didn’t start? Click here',
+    noFile: '⚠ Save the file on your computer first.', cloudFile: '⚠ The file is in the cloud — save a copy on your computer.',
+    noMac: '⚠ Export works on Mac only for now.',
+    enHead: 'Kept in English digits automatically', c1: 'Cover', c2: 'Page number', c3: 'Background & links',
+    markEn: 'Keep selection English', markAr: 'Back to Hindi',
+    markNote: 'Selected shapes, or selected slides if no shape is selected.',
+    selNone: '⚠ Select a shape or a slide.', markedEn: n => `✓ ${n} — English`, markedAr: n => `✓ ${n} — Hindi`,
+    shapes: 'shape(s)', slides: 'slide(s)', apiOld: '⚠ PowerPoint is too old for this.',
+    helperHead: 'Helper app (once)', helperNote: 'Makes the PDF and saves it next to the file. Install once on each Mac.',
+    helperGet: 'Download UULA PDF for Mac',
+    aboutHtml: '<p>Turns the file into a PDF:</p><ul><li>Hindi digits in the slides (equations too).</li><li>Cover, page number and background keep English digits.</li><li>Clickable links (QR codes…).</li><li>Right-sized images → small file, smooth scrolling.</li></ul><p>UULA Math pictures keep their digits (pictures); the export tells you if one has English digits.</p><p>The PDF is saved next to the PowerPoint file.</p>' }
+};
+let lang = load('up-lang', null) || (function () { try { return localStorage.getItem('tk-lang') === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } })();
+const T = (k, ...a) => { const v = D[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+function apply() {
+  document.documentElement.lang = lang; document.documentElement.dir = D[lang].dir;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = T(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = T(e.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-dir]').forEach(e => { e.dir = D[lang].dir; });
+}
+function setLang(l) { lang = l; save('up-lang', l); apply(); say(''); say2(''); }
+$('ver').textContent = VER;
+
+const say = (m, c) => { $('status').textContent = m || ''; $('status').className = 'status' + (c ? ' ' + c : ''); };
+const say2 = (m, c) => { $('status2').textContent = m || ''; $('status2').className = 'status' + (c ? ' ' + c : ''); };
+
+// ---------- image quality ----------
+let ppi = load('up-ppi', 200);
+function paintPpi() { $('ppi').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === ppi))); }
+$('ppi').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ppi = +b.dataset.v; save('up-ppi', ppi); paintPpi(); });
+paintPpi();
+
+// ---------- export: the helper app does the work (Office on Mac can't save files from an add-in) ----------
+const openUrl = u => { try { Office.context.ui.openBrowserWindow(u); } catch (e) { window.open(u, '_blank'); } };
+const isMac = () => { try { return Office.context.platform === Office.PlatformType.Mac; } catch (e) { return /Mac/.test(navigator.platform); } };
+let lastLink = '';
+$('exportBtn').addEventListener('click', () => {
+  $('retry').hidden = true;
+  if (!isMac()) { say(T('noMac'), 'warn'); return; }
+  let url = ''; try { url = Office.context.document.url || ''; } catch (e) {}
+  if (!url) { say(T('noFile'), 'warn'); return; }
+  if (/^https?:/i.test(url)) { say(T('cloudFile'), 'warn'); return; }
+  lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + Date.now();
+  openUrl(lastLink);
+  say(T('sent'));
+  $('exportBtn').disabled = true; setTimeout(() => { $('exportBtn').disabled = false; $('retry').hidden = false; }, 4000);
+});
+// if PowerPoint refuses to open the link itself: through a small web page that opens it
+$('retry').addEventListener('click', () => { if (lastLink) openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink)); });
+
+// ---------- keep English: a tag on the selected shapes (or slides); the helper reads it ----------
+async function mark(on) {
+  say2('');
+  try {
+    if (!Office.context.requirements.isSetSupported('PowerPointApi', '1.3')) { say2(T('apiOld'), 'warn'); return; }
+    await PowerPoint.run(async ctx => {
+      const shapes = ctx.presentation.getSelectedShapes(); shapes.load('items'); await ctx.sync();
+      let list = shapes.items, what = 'shapes';
+      if (!list.length) {
+        const sl = ctx.presentation.getSelectedSlides(); sl.load('items'); await ctx.sync();
+        list = sl.items; what = 'slides';
+      }
+      if (!list.length) { say2(T('selNone'), 'warn'); return; }
+      if (on) list.forEach(o => o.tags.add(KEY, '1'));
+      else {
+        const tags = list.map(o => { const t = o.tags.getItemOrNullObject(KEY); t.load('key'); return t; });
+        await ctx.sync();
+        tags.forEach((t, i) => { if (!t.isNullObject) list[i].tags.delete(KEY); });
+      }
+      await ctx.sync();
+      say2((on ? T('markedEn', list.length) : T('markedAr', list.length)) + ' ' + T(what), 'ok');
+    });
+  } catch (e) { say2('⚠ ' + (e.message || e), 'err'); }
+}
+$('markEn').addEventListener('click', () => mark(true));
+$('markAr').addEventListener('click', () => mark(false));
+
+// ---------- helper download ----------
+const getHelper = () => openUrl(SITE + 'UULA-PDF-Mac.zip');
+$('helperBtn').addEventListener('click', getHelper);
+$('helperItem').addEventListener('click', () => { menu(false); getHelper(); });
+
+// ---------- menu, about, language ----------
+function menu(o) { $('appMenu').hidden = !o; $('menuBtn').setAttribute('aria-expanded', String(o)); }
+$('menuBtn').addEventListener('click', e => { e.stopPropagation(); menu($('appMenu').hidden); });
+document.addEventListener('click', e => { if (!e.target.closest('.appmenu')) menu(false); });
+$('langItem').addEventListener('click', () => { menu(false); setLang(lang === 'ar' ? 'en' : 'ar'); });
+function modal(t, html) { $('modalT').textContent = t; $('modalB').innerHTML = html; $('modal').hidden = false; }
+$('modalX').addEventListener('click', () => { $('modal').hidden = true; });
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) $('modal').hidden = true; });
+$('aboutBtn').addEventListener('click', () => {
+  menu(false);
+  modal(T('about'), T('aboutHtml') + '<p class="foot" dir="ltr">Developed by <b>Zaher Alkablawi</b> · Version ' + VER + '<br>© 2026 UULA. All rights reserved.</p>');
+});
+
+// ---------- updates (same method as UULA Arabic Math) ----------
+(function () {
+  const head = () => fetch('app.html?chk=' + Date.now(), { method: 'HEAD', cache: 'no-store' })
+    .then(r => r.ok ? (r.headers.get('etag') || r.headers.get('last-modified')) : null).catch(() => null);
+  let base = null, last = 0;
+  const note = m => { say(m); setTimeout(() => { if ($('status').textContent === m) say(''); }, 5000); };
+  async function check(manual) {
+    last = Date.now(); const t = await head();
+    if (!base) { base = t; if (manual) note(t ? T('latest') : T('noConn')); return; }
+    if (t && t !== base) { $('updBtn').hidden = false; if (manual) note(T('hasUpd')); }
+    else if (manual) note(t ? T('latest') : T('noConn'));
+  }
+  head().then(t => { base = t; });
+  setInterval(() => check(false), 60 * 60 * 1000);
+  const soon = () => { if (Date.now() - last > 60 * 60 * 1000) check(false); };
+  window.addEventListener('focus', soon); document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
+  $('updBtn').addEventListener('click', () => location.replace('app.html?v=' + Date.now()));
+  $('chkUpd').addEventListener('click', () => { menu(false); check(true); });
+})();
+
+apply();
+if (window.Office) Office.onReady(() => { if (!isMac()) { $('helperNote').textContent = T('noMac'); } });
+</script>
+</body></html>

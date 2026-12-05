@@ -27,6 +27,7 @@ TOOLS = {
     'dark': PAGES + 'uula-dark/app.html',
     'cover': PAGES + 'uula-dark/app.html',      # PPT Video Template = UULA Dark's page in "cover" mode
     'shapes': PAGES + 'uula-shapes/app.html',
+    'pdf': PAGES + 'uula-toolkit/pdf/app.html',   # PDF lives in this repository (src/pdf → pdf/), with its Mac helper
 }
 
 # ---------- Toolkit parts added to every tool ----------
@@ -86,6 +87,7 @@ BUNDLES = {
     'dark': dark,
     'cover': dark,
     'shapes': sibling('uula-shapes') or read(SRC / 'shapes' / 'app.html'),
+    'pdf': read(SRC / 'pdf' / 'app.html'),
 }
 # keep src/math and src/graph in step with the bundles
 for k, f in [('math', SRC / 'math' / 'app.html'), ('graph', SRC / 'graph' / 'app.html'), ('shapes', SRC / 'shapes' / 'app.html')]:
@@ -115,6 +117,26 @@ for tool, src in TOOLS.items():
 tpl = OUT / 'tools' / 'cover' / 'templates'
 shutil.rmtree(tpl, ignore_errors=True)
 shutil.copytree(SRC / 'cover-templates', tpl)
+
+# ---------- PDF: its page and the Mac helper (UULA PDF.app, made on the Mac by install-mac.command) ----------
+# pdf/helper/core.js is downloaded by the helper at every export (newest work, no reinstall); the zip installs the helper.
+def ascii_js(t):  # the helper reads core.js on the Mac: keep it pure ASCII
+    return ''.join(c if ord(c) < 128 else ('\\u%04x' % ord(c) if ord(c) < 0x10000 else
+                   '\\u%04x\\u%04x' % (0xD800 + ((ord(c) - 0x10000) >> 10), 0xDC00 + ((ord(c) - 0x10000) & 0x3FF))) for c in t)
+PDF = OUT / 'pdf'
+(PDF / 'helper').mkdir(parents=True)
+for f in ('app.html', 'go.html'):
+    shutil.copy(SRC / 'pdf' / f, PDF / f)
+core = ascii_js(read(SRC / 'pdf' / 'helper' / 'core.js'))
+(PDF / 'helper' / 'core.js').write_text(core, encoding='ascii')
+import zipfile
+with zipfile.ZipFile(PDF / 'UULA-PDF-Mac.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in ('install-mac.command', 'uninstall-mac.command', 'UULA PDF.applescript', 'core.js', 'README.txt'):
+        info = zipfile.ZipInfo('UULA PDF/' + f, (2026, 1, 1, 0, 0, 0))
+        info.external_attr = (0o755 if f.endswith('.command') else 0o644) << 16
+        info.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(info, core if f == 'core.js' else (SRC / 'pdf' / 'helper' / f).read_bytes())
+print('pdf: page, go.html, helper/core.js, UULA-PDF-Mac.zip')
 
 # ---------- home page: shared menu icons and tooltips (between the markers) ----------
 h = read(SRC / 'index.html')
