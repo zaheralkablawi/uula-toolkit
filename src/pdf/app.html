@@ -215,8 +215,8 @@ $('exportBtn').addEventListener('click', () => {
   if (/^https?:/i.test(url)) { say(T('cloudFile'), 'warn'); return; }
   const id = String(Date.now());
   lastLink = 'uulapdf://export?file=' + encodeURIComponent(url) + '&ppi=' + ppi + '&t=' + id;
-  // PowerPoint for Mac does not open uulapdf:// links itself: a small web page opens it (the browser asks once: tick "Always allow")
-  openUrl(SITE + 'go.html#' + encodeURIComponent(lastLink));
+  // straight from the pane (no browser): a link click on uulapdf://. ("لم يبدأ؟" opens it through go.html in the browser.)
+  const a = document.createElement('a'); a.href = lastLink; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
   watch(id);
 });
 
