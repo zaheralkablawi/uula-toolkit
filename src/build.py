@@ -1,5 +1,7 @@
-# UULA Toolkit — build.
-#   python3 build.py
+# UULA Toolkit — build (everything comes from src/, the result goes to ../build/, not kept in git).
+#   cd src && python3 build.py               # the site: index, tools, runtime, icons, install file (UULA-Toolkit.xml)
+#   cd src && python3 build.py --installers  # also the Mac and Windows install zips (when the install file changed)
+#   then publish: cp -R ../build/. ..         (GitHub Pages serves the repository root)
 #
 # Each tool opens LIVE from its own repository: tools/<id>/app.html is a small loader that fetches the newest
 # app.html of the tool (e.g. https://zaheralkablawi.github.io/uula-math/app.html), adds the Toolkit parts
@@ -7,11 +9,14 @@
 # So a change pushed to a tool's own repository reaches the Toolkit at once, with no Toolkit build.
 #
 # tools/<id>/bundle.html is the copy saved with the Toolkit, used only when the repository can't be reached.
-# Bundles come from the sibling clones (../uula-math etc.) when they exist, else from src/.
-import json, pathlib, re, shutil
+# Bundles come from the sibling clones (next to this repository: ../uula-math etc.) when they exist, else from src/.
+import json, pathlib, re, shutil, subprocess, sys
 
-ROOT = pathlib.Path(__file__).parent
-SRC = ROOT / 'src'
+SRC = pathlib.Path(__file__).resolve().parent
+ROOT = SRC.parent            # the repository
+OUT = ROOT / 'build'         # the build result (git-ignored); published by copying it to the repository root
+shutil.rmtree(OUT, ignore_errors=True)
+OUT.mkdir()
 PAGES = 'https://zaheralkablawi.github.io/'
 
 # ---------- the tools: id → its live page ----------
@@ -51,7 +56,7 @@ PARTS = {'THEME': read(SRC / 'theme.css'), 'TOOL_CSS': TOOL_CSS, 'SCRIPTS': SCRI
          'MATH_LOGO': MATH_LOGO, 'GRAPH_LOGO': GRAPH_LOGO, 'COVER_LOGO': COVER_LOGO, 'DARK_HALF': DARK_HALF,
          'RESTYLE_OLD': RESTYLE_OLD, 'RESTYLE_LOGO': RESTYLE_LOGO}
 runtime = read(SRC / 'runtime.js').replace('/*TK_PARTS*/', 'var P = ' + json.dumps(PARTS, ensure_ascii=False) + ';')
-(ROOT / 'tk-runtime.js').write_text(runtime, encoding='utf8')
+(OUT / 'tk-runtime.js').write_text(runtime, encoding='utf8')
 print('tk-runtime.js', len(runtime))
 
 
@@ -98,25 +103,50 @@ window.TK_TOOL = {tool_js}; window.TK_SRC = {src_js};
 </body></html>
 '''
 for tool, src in TOOLS.items():
-    d = ROOT / 'tools' / tool
+    d = OUT / 'tools' / tool
     d.mkdir(parents=True, exist_ok=True)
     (d / 'bundle.html').write_text(BUNDLES[tool], encoding='utf8')
     (d / 'app.html').write_text(LOADER.format(tool=tool, tool_js=json.dumps(tool), src_js=json.dumps(src)), encoding='utf8')
     print(f'tools/{tool}: loader -> {src}  (bundle {len(BUNDLES[tool])})')
 
 # PPT Video Template opens UULA Dark's page from this folder: its slide templates live here
-tpl = ROOT / 'tools' / 'cover' / 'templates'
+tpl = OUT / 'tools' / 'cover' / 'templates'
 shutil.rmtree(tpl, ignore_errors=True)
 shutil.copytree(SRC / 'cover-templates', tpl)
 
 # ---------- home page: shared menu icons and tooltips (between the markers) ----------
-idx = ROOT / 'index.html'
-h = read(idx)
+h = read(SRC / 'index.html')
 mi = '/*MI*/\n' + read(SRC / 'menu-icons.js') + '/*MI-END*/\n'
 h = re.sub(r'/\*MI\*/\n(?:.*?/\*MI-END\*/\n)?', lambda m: mi, h, count=1, flags=re.S)
 tl = '/*TL*/\n' + read(SRC / 'tools-list.js') + '/*TL-END*/\n'
 h = re.sub(r'/\*TL\*/\n(?:.*?/\*TL-END\*/\n)?', lambda m: tl, h, count=1, flags=re.S)
 tips = "/*TIPS*/\nwindow.TK_TOOL = 'home';\n" + TIPS.replace('</script', '<\\/script') + '/*TIPS-END*/\n'
 h = re.sub(r'/\*TIPS\*/\n(?:.*?/\*TIPS-END\*/\n)?', lambda m: tips, h, count=1, flags=re.S)
-idx.write_text(h, encoding='utf8')
+(OUT / 'index.html').write_text(h, encoding='utf8')
 print('index.html: menu icons and tooltips updated')
+
+# ---------- the rest of the site: loader, logo and icons ----------
+shutil.copy(SRC / 'taskpane.html', OUT / 'taskpane.html')
+(OUT / '.nojekyll').write_text('')
+for f in (SRC / 'assets').iterdir():
+    if f.is_file(): shutil.copy(f, OUT / f.name)
+shutil.copytree(SRC / 'assets' / 'icons', OUT / 'icons')
+(OUT / 'mac').mkdir()
+for f in ('README.txt', 'install-mac.command'):
+    shutil.copy(SRC / 'mac' / f, OUT / 'mac' / f)
+
+# ---------- the install file (ribbon buttons) ----------
+subprocess.run([sys.executable, str(SRC / 'build_manifest.py')], check=True)
+
+# ---------- the install zips (only with --installers: needed when the install file changed) ----------
+if '--installers' in sys.argv:
+    import zipfile
+    zp = OUT / 'mac' / 'UULA-Toolkit-Mac.zip'
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in ('UULA-Toolkit.xml', 'install-mac.command', 'README.txt'):
+            info = zipfile.ZipInfo('UULA-Toolkit/' + f, (2026, 1, 1, 0, 0, 0))
+            info.external_attr = (0o755 if f.endswith('.command') else 0o644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, (OUT / 'mac' / f).read_bytes())
+    print('mac/UULA-Toolkit-Mac.zip')
+    subprocess.run(['sh', str(SRC / 'windows' / 'build.sh')], check=True)

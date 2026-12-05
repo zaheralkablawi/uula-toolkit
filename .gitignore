@@ -1,2 +1,5 @@
-windows/UULA-Toolkit-Setup.exe
-windows/UULA-Toolkit/
+build/
+__pycache__/
+src/windows/UULA-Toolkit-Setup.exe
+src/windows/UULA-Toolkit/
+src/windows/UULA-Toolkit.xml

@@ -16,12 +16,12 @@
 - لذلك **التعديل على أداة يكون في مستودعها هي**؛ يصل إلى Toolkit تلقائيًا بدون بناء جديد.
   (PPT Video Template = صفحة UULA Dark في وضع cover.)
 - `tools/<id>/bundle.html` نسخة احتياطية تُستخدم فقط إذا تعذّر الوصول إلى المستودع.
-- تعديل أجزاء Toolkit نفسها: `src/runtime.js` و`src/theme.css` و`src/tips.js` و`src/home-bar.js` و`src/menu-icons.js`، ثم `python3 build.py`.
+- تعديل أجزاء Toolkit نفسها: `src/runtime.js` و`src/theme.css` و`src/tips.js` و`src/home-bar.js` و`src/menu-icons.js`، ثم `cd src && python3 build.py` ونسخ `build/` إلى الجذر.
+- التفاصيل الكاملة (البناء والنشر والقواعد): `CLAUDE.md`.
 
 ## إضافة أداة جديدة
-1. ضع صفحتها في `src/<id>/` وأضف سطرًا لها في `build.py`.
-2. أضف سطرًا في قائمة `TOOLS` داخل `index.html`.
-3. شغّل `python3 build.py` وارفع. تظهر عند كل الفريق تلقائيًا.
+1. سطر في `src/tools-list.js` (مع `ribbon: false` لتظهر في «أدوات أخرى» دون تنصيب جديد)، وسطر في `TOOLS` داخل `src/build.py`.
+2. `cd src && python3 build.py` ثم `cp -R build/. .` من الجذر، وارفع. تظهر عند كل الفريق تلقائيًا.
 
 ## التثبيت
 - ويندوز: `windows/UULA-Toolkit-Windows.zip` (فك الضغط ثم شغّل UULA-Toolkit-Setup.exe).

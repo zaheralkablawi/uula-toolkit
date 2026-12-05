@@ -1,18 +1,19 @@
 # UULA Toolkit — writes UULA-Toolkit.xml (the install file): the UULA tab with a UULA Toolkit button
 # (opens the tools list) and one button per tool (opens that tool in its own pane, so several tools can be open together).
-#   python3 build_manifest.py
+#   (run by build.py; alone: cd src && python3 build_manifest.py) — writes ../build/UULA-Toolkit.xml and ../build/mac/UULA-Toolkit.xml
 # A changed install file means installing again (once). Tools added later still show in the UULA Toolkit list at once.
 import json, pathlib, re, subprocess
 from xml.sax.saxutils import escape
 
-ROOT = pathlib.Path(__file__).parent
+SRC = pathlib.Path(__file__).resolve().parent
+OUT = SRC.parent / 'build'
 U = 'https://zaheralkablawi.github.io/uula-toolkit/'
 ID = '36f5f959-c945-487a-b5d3-c33d6c76f199'
 VERSION = '1.6.0.0'
 # the tool buttons, in ribbon order: id, label, Arabic tip, hosts (from src/tools-list.js)
 tools = json.loads(subprocess.check_output(['node', '-e', '''
-global.window = {}; eval(require('fs').readFileSync('src/tools-list.js', 'utf8').replace(/var /g, 'global.'));
-console.log(JSON.stringify(TK_TOOLS.filter(t => t.ribbon !== false).map(t => ({ id: t.id, name: t.name, hosts: t.hosts, tip: t.desc.ppt }))));'''], cwd=ROOT))
+global.window = {}; eval(require('fs').readFileSync('tools-list.js', 'utf8').replace(/var /g, 'global.'));
+console.log(JSON.stringify(TK_TOOLS.filter(t => t.ribbon !== false).map(t => ({ id: t.id, name: t.name, hosts: t.hosts, tip: t.desc.ppt }))));'''], cwd=SRC))
 HOSTS = {'Presentation': 'ppt', 'Document': 'word'}
 
 
@@ -110,6 +111,7 @@ xml = f'''<?xml version="1.0" encoding="UTF-8"?>
   </VersionOverrides>
 </OfficeApp>
 '''
-(ROOT / 'UULA-Toolkit.xml').write_text(xml, encoding='utf8')
-(ROOT / 'mac' / 'UULA-Toolkit.xml').write_text(xml, encoding='utf8')
+(OUT / 'mac').mkdir(parents=True, exist_ok=True)
+(OUT / 'UULA-Toolkit.xml').write_text(xml, encoding='utf8')
+(OUT / 'mac' / 'UULA-Toolkit.xml').write_text(xml, encoding='utf8')
 print('UULA-Toolkit.xml', VERSION, '—', len(tools), 'tool buttons')
