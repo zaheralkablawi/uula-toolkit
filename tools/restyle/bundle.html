@@ -79,8 +79,8 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 .selhint b{color:#9aa3ad;font-weight:400}
 .selhint[data-on="1"]{color:#1f71de;background:#e7effc;border-color:#b9d0f5}
 .selhint[data-on="1"] b{color:#1f71de}
-.selhint[data-on="need"]{color:#b4541a;background:#fff4e5;border-color:#f3c58f}
-.selhint[data-on="need"] b{color:#b4541a;font-weight:700}
+.selhint[data-on="need"]{color:#c62828;background:#fdecec;border-color:#f2a7a7}
+.selhint[data-on="need"] b{color:#c62828;font-weight:700}
 .tbtn[style*="background"]:hover{filter:brightness(.95)}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .tbtn{font:inherit;font-size:.72rem;min-height:24px;padding:1px 5px;white-space:nowrap;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:start;display:flex;align-items:center;gap:4px;line-height:1.2}
@@ -156,32 +156,28 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
 
 
   <section class="panel" data-pane="obj">
-    <div class="seg scopeSeg">
-      <button type="button" data-v="cur" aria-pressed="true" data-en="Current slide">الشريحة الحالية</button>
-      <button type="button" data-v="all" aria-pressed="false" data-en="All slides">كل الشرائح</button>
-    </div>
-    <div class="sprow2" style="justify-content:space-between;grid-template-columns:auto auto"><span class="gt2" data-en="Restyle the slide">تحويل الشريحة لستايل علا</span><button type="button" class="big" id="goBtn" style="min-width:90px;padding:0 16px" data-en="Convert" data-ar-title="يحوّل الشريحة كلها إلى ستايل مذكرة علا: الخط والأحجام والألوان وترتيب المربعات." data-en-title="Restyles the whole slide to the UULA booklet: font, sizes, colours and the order of the boxes." title="يحوّل الشريحة كلها إلى ستايل مذكرة علا: الخط والأحجام والألوان وترتيب المربعات.">تحويل</button></div>
+    <div class="sprow2" style="justify-content:space-between;grid-template-columns:auto auto"><span class="gt2" data-en="Restyle the slide">تحويل الشريحة لستايل علا</span><button type="button" class="big" id="goBtn" style="min-width:90px;padding:0 16px" data-en="Convert" data-ar-title="الشريحة كاملة ← ستايل علا (خط · ألوان · شبكة)" data-en-title="Whole slide → UULA style (font · colours · grid)" title="الشريحة كاملة ← ستايل علا (خط · ألوان · شبكة)">تحويل</button></div>
     <div class="sep"></div>
-    <div id="selHint" class="selhint"></div>
+    <div style="display:flex;gap:6px;align-items:stretch"><div id="selHint" class="selhint" style="flex:1;min-width:0"></div><button type="button" class="ib" id="opUndo" style="flex:none;width:32px" data-ar-title="تراجع عن آخر عملية دفعة واحدة" data-en-title="Undo the last operation at once" title="تراجع عن آخر عملية دفعة واحدة"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5L3.5 8.5 7 12"/><path d="M3.5 8.5H12a4.5 4.5 0 010 9H9"/></svg></button></div>
     <div id="roles" style="display:grid;gap:4px"></div>
     <div class="sep"></div>
     <div class="sprow" style="display:flex;gap:6px;align-items:center"><span class="splab gt2" style="white-space:nowrap" data-en="Spacing">تنسيق المسافات</span>
-      <button type="button" class="sec ico" id="spD" title="توزيع الكائنات على الشريحة كاملة: المساحة الفارغة تُقسم تحت الأسئلة ليكتب الطالب (إن وُجدت مساحة)" data-ar-title="توزيع الكائنات على الشريحة كاملة: المساحة الفارغة تُقسم تحت الأسئلة ليكتب الطالب (إن وُجدت مساحة)" data-en-title="Spread the objects over the whole slide: the free space is shared under the questions for the student to write (if there is room)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 2h10M3 14h10"/><rect x="5" y="5" width="6" height="2" rx=".5"/><rect x="5" y="9" width="6" height="2" rx=".5"/></svg></button>
-      <button type="button" class="sec ico" id="spV" title="ضبط المسافات بين الكائنات من الأعلى والأسفل" data-ar-title="ضبط المسافات بين الكائنات من الأعلى والأسفل" data-en-title="Fix the vertical gaps between objects"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v12M5 4.5 8 1.8l3 2.7M5 11.5 8 14.2l3-2.7"/></svg></button>
-      <button type="button" class="sec ico" id="spH" title="محاذاة الكائنات إلى اليمين أو اليسار" data-ar-title="محاذاة الكائنات إلى اليمين أو اليسار" data-en-title="Align objects to the right or left"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8h12M4.5 5 1.8 8l2.7 3M11.5 5l2.7 3-2.7 3"/></svg></button>
+      <button type="button" class="sec ico" id="spD" title="يوزّع الفراغ بالتساوي على الشريحة · ● بين المحدد فقط" data-ar-title="يوزّع الفراغ بالتساوي على الشريحة · ● بين المحدد فقط" data-en-title="Shares the free space evenly · ● selection only"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 2h10M3 14h10"/><rect x="5" y="5" width="6" height="2" rx=".5"/><rect x="5" y="9" width="6" height="2" rx=".5"/></svg></button>
+      <button type="button" class="sec ico" id="spV" title="↕ مسافات رأسية على شبكة الصفحة · ● بين المحدد فقط" data-ar-title="↕ مسافات رأسية على شبكة الصفحة · ● بين المحدد فقط" data-en-title="↕ Vertical gaps on the page grid · ● selection only"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2v12M5 4.5 8 1.8l3 2.7M5 11.5 8 14.2l3-2.7"/></svg></button>
+      <button type="button" class="sec ico" id="spH" title="↔ محاذاة أفقية حسب الاختيار · الإطار يرجع لعرض الصفحة" data-ar-title="↔ محاذاة أفقية حسب الاختيار · الإطار يرجع لعرض الصفحة" data-en-title="↔ Horizontal alignment as chosen · frames back to page width"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8h12M4.5 5 1.8 8l2.7 3M11.5 5l2.7 3-2.7 3"/></svg></button>
       <div class="seg seg3 icoseg" id="hAlign">
         <button type="button" data-v="auto" aria-pressed="true" title="محاذاة تلقائية" data-ar-title="محاذاة تلقائية" data-en-title="Automatic alignment"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2.5l1.3 3.2 3.2 1.3-3.2 1.3L8 11.5 6.7 8.3 3.5 7l3.2-1.3z"/><path d="M12.5 11.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" stroke-width="1"/></svg></button>
         <button type="button" data-v="right" aria-pressed="false" title="محاذاة لليمين" data-ar-title="محاذاة لليمين" data-en-title="Align right"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 3H4M14 6.5H7M14 10H4M14 13.5H7"/></svg></button>
         <button type="button" data-v="left" aria-pressed="false" title="محاذاة لليسار" data-ar-title="محاذاة لليسار" data-en-title="Align left"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h10M2 6.5h7M2 10h10M2 13.5h7"/></svg></button>
       </div>
     </div>
+    <div class="sep"></div>
+    <button type="button" class="sec" id="docxBtn" data-ar-title="ملف وورد مميَّز ← مربعات بستايل علا" data-en-title="Tagged Word file → boxes in UULA style"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M5.5 7.5l1 4 1.5-3 1.5 3 1-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Insert a Word file…">إدراج ملف وورد…</span></button>
+    <input type="file" id="docxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
   </section>
 
 
   <section class="panel" data-pane="ins" hidden>
-    <button type="button" class="sec" id="docxBtn" data-ar-title="كل جزء مميز في ملف الوورد يصبح مربعًا مستقلًا بستايل علا" data-en-title="Every tagged part of the Word file becomes its own UULA box"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M5.5 7.5l1 4 1.5-3 1.5 3 1-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Insert a Word file…">إدراج ملف وورد…</span></button>
-    <input type="file" id="docxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-    <div class="sep"></div>
     <span class="gt2" data-en="Page numbers">أرقام الصفحات</span>
     <label class="chk"><input type="checkbox" id="numChk" checked> <span data-en="Number the pages after each conversion">ترقيم الصفحات بعد كل تحويل</span></label>
     <div class="row" id="numRow"><span style="font-size:.82rem" data-en="Numbering starts at slide">يبدأ الترقيم من الشريحة</span><span style="display:flex;gap:6px;align-items:center"><input type="number" min="1" class="num" id="numStart" value="1"><button type="button" class="mini" id="numHere" data-en="Current">الحالية</button></span></div>
@@ -190,10 +186,6 @@ h1 .sub{color:#9aa3b0;font-size:13px;line-height:15px;font-weight:500}
   </section>
 
   <section class="panel" data-pane="set" hidden>
-    <div class="seg scopeSeg">
-      <button type="button" data-v="cur" aria-pressed="true" data-en="Current slide">الشريحة الحالية</button>
-      <button type="button" data-v="all" aria-pressed="false" data-en="All slides">كل الشرائح</button>
-    </div>
     <button type="button" class="sec" id="solBtn"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path id="solSlash" d="M2.5 13.5l11-11"/></svg><span id="solLbl">إخفاء الحلول</span></button>
     <div class="sprow2"><span class="splab" data-en="Solution space">مكان الحل</span><div class="seg" id="solLines" style="width:186px">
       <button type="button" data-v="0" aria-pressed="true" data-en="No lines">بدون سطور</button>
@@ -476,6 +468,134 @@ async function buildPackage(pkg, slideXml, rels) {
   for (const e of exts) if (TYPES[e] && !new RegExp('Extension="' + e + '"', 'i').test(ct)) { ct = ct.replace(/<Default /, '<Default Extension="' + e + '" ContentType="' + TYPES[e] + '"/><Default '); changed = true; }
   if (changed) pkg.zip.file('[Content_Types].xml', utf8(ct));
   return pkg.zip.generateAsync({ type: 'base64', compression: 'DEFLATE' });
+}
+
+// ---------- the correct choice, filled ----------
+// the circled letter of the correct choice (ⓐ…ⓩ) turns white on a blue highlight in the text itself, so it stays exactly
+// where it was and reads even in black-and-white print; its run is tagged (bmk="UULA:fill") so that «Hide solutions»
+// gives the plain black ⓐ back. Targets: the objects named with " #urfill" (just marked), or — all = true — every choice
+// marked correct before, or whose circled letter is blue. A box with several circled letters fills the blue one only.
+const FILLED = c => { const p = c.codePointAt(0); return p >= 0x24D0 && p <= 0x24E9 ? String.fromCodePoint(0x1F150 + p - 0x24D0) : c; };
+// the correct letter: white on a blue highlight, in the text itself (the run is tagged for «Hide solutions»)
+function highlightLetter(doc, pr) {
+  pr.setAttribute('bmk', 'UULA:fill:hl');
+  removeKids(pr, FILLS); placeChild(pr, solid(doc, 'FFFFFF'), RPR_ORDER);
+  removeKids(pr, ['highlight']); placeChild(pr, frag(doc, '<a:highlight><a:srgbClr val="1F71DE"/></a:highlight>'), RPR_ORDER);
+}
+const FILLED_BACK = c => { const p = c.codePointAt(0); return p >= 0x1F150 && p <= 0x1F169 ? String.fromCodePoint(0x24D0 + p - 0x1F150) : c; };
+function fillCorrect(pkg, all) {
+  const doc = parseXml(pkg.files.slide);
+  const ctx = { scheme: readTheme(pkg.files), bodySz: 1100 };
+  let n = 0, skipped = 0, dots = 0;
+  // the drawn circles of the first try go (their letters come back from white)
+  for (const el of topItems(doc)) { const nv = cnvOf(core(el)); if (nv && /UULA CorrectDot/.test(nv.getAttribute('name') || '') && !/^UULA Sol(Hidden|View)/.test(nv.getAttribute('name') || '')) { el.parentNode.removeChild(el); dots++; } }
+  for (const el of topItems(doc)) {
+    const c = core(el), nv = cnvOf(c); if (!nv || c.localName !== 'sp' || !kid(c, 'txBody', 'p')) continue;
+    const name = nv.getAttribute('name') || '';
+    if (/^UULA Sol(Hidden|View)/.test(name)) continue;
+    const tagged = / #urfill$/.test(name);
+    if (tagged) for (const x of allCores(el)) { const v = cnvOf(x); if (v) v.setAttribute('name', (v.getAttribute('name') || '').replace(/ #urfill$/, '')); }
+    if (!all && !tagged) continue;
+    const pinned = /^UULA:correct/.test(name);
+    // letters filled by the first version (same size as ⓐ): they get the bigger size now
+    let grown = false;
+    for (const r of desc(c, 'a', 'r')) {
+      const pr = kid(r, 'rPr', 'a'), bm = pr && /^UULA:fill(?::(\d+))?$/.exec(pr.getAttribute('bmk') || '');
+      if (!bm) continue;
+      if (bm[1]) pr.setAttribute('sz', bm[1]);
+      for (const t of desc(r, 'a', 't')) t.textContent = [...t.textContent].map(FILLED_BACK).join('');
+      highlightLetter(doc, pr); grown = true;
+    }
+    if (grown) { n++; continue; }
+    // already done: nothing more
+    if (desc(c, 'a', 'rPr').some(pr => pr.getAttribute('bmk') === 'UULA:fill:hl')) continue;
+    const runs = desc(c, 'a', 'r').filter(r => /[ⓐ-ⓩ]/.test(desc(r, 'a', 't').map(t => t.textContent).join('')));
+    if (!runs.length) continue;
+    const colour = r => { const pr = kid(r, 'rPr', 'a'); return pr ? colorOf(kid(pr, 'solidFill', 'a'), ctx) : null; };
+    const white = runs.filter(r => { const k = colour(r); return k && lum(k) > 240; });
+    const blue = runs.filter(r => { const k = colour(r); return k && isBlue(rgb(k)); });
+    let pick = white.length ? white : blue.length ? blue : (pinned || tagged) && runs.length === 1 ? runs : [];
+    // one letter per box: the blue / white one; a single-letter run list with several letters in one run is ambiguous
+    pick = pick.filter(r => [...desc(r, 'a', 't').map(t => t.textContent).join('')].filter(ch => /[ⓐ-ⓩ]/.test(ch)).length === 1);
+    if (!pick.length) { if (pinned || tagged) skipped++; continue; }
+    for (const r0 of pick.slice(0, 1)) {
+      // the letter gets a run of its own (the text before / after it keeps its run), so only the letter changes size
+      const t0 = kid(r0, 't', 'a'), txt = t0 ? t0.textContent : '';
+      const chars = [...txt], at = chars.findIndex(ch => /[\u24D0-\u24E9]/.test(ch));
+      if (at < 0) continue;
+      const piece = str => { const x = r0.cloneNode(true); kid(x, 't', 'a').textContent = str; return x; };
+      const before = chars.slice(0, at).join(''), after = chars.slice(at + 1).join('');
+      if (before) r0.parentNode.insertBefore(piece(before), r0);
+      if (after) r0.parentNode.insertBefore(piece(after), r0.nextSibling);
+      t0.textContent = chars[at];
+      const pr = kid(r0, 'rPr', 'a') || r0.insertBefore(mk(doc, 'a', 'rPr'), r0.firstChild);
+      highlightLetter(doc, pr);
+    }
+    if (!pinned) for (const x of allCores(el)) { const v = cnvOf(x); if (v) v.setAttribute('name', 'UULA:correct ' + (v.getAttribute('name') || '').replace(/^UULA:[a-z]+\s*/, '')); }
+    n++;
+  }
+  return { xml: serialize(doc), count: n, skipped, dots };
+}
+
+// ---------- QR picture + its link ----------
+// a QR picture with its address written beside it: the picture becomes the small QR of the page (1.42 × 1.65 cm, 1.27 cm
+// from the left edge, its top edge where it was), it opens the address when clicked, and the written address goes.
+// With a selection (#ursel) only the selected pictures / addresses count; the missing half is the nearest one.
+const URL_RE = /(https?:\/\/[^\s<>"]+|www\.[^\s<>"]+)/i;
+const CM = 360000;
+function qrLink(pkg) {
+  const doc = parseXml(pkg.files.slide);
+  const rels = makeRels(pkg);
+  const items = topItems(doc).map(el => {
+    const c = core(el), n = cnvOf(c);
+    const g = geomOf(el, pkg) || { x: 0, y: 0, w: 0, h: 0 };
+    const txt = c.localName === 'sp' && kid(c, 'txBody', 'p') ? textOf(c).trim() : '';
+    return { el, c, n, name: n ? n.getAttribute('name') || '' : '', g, pic: c.localName === 'pic', txt };
+  });
+  const isSel = t => / #ursel$/.test(t.name);
+  const anySel = items.some(isSel);
+  const pics = items.filter(t => t.pic && t.g.w > 0 && t.g.h / t.g.w > 0.7 && t.g.h / t.g.w < 1.5);
+  const urls = items.filter(t => t.txt && URL_RE.test(t.txt));
+  const dist = (a, b) => Math.hypot(a.g.x + a.g.w / 2 - b.g.x - b.g.w / 2, a.g.y + a.g.h / 2 - b.g.y - b.g.h / 2);
+  const pairs = [], usedP = new Set(), usedU = new Set();
+  const selU = urls.filter(isSel), selP = pics.filter(isSel);
+  // addresses first (each picks the nearest picture), then selected pictures without an address pick the nearest one
+  const uList = anySel ? (selU.length ? selU : []) : urls;
+  for (const u of uList) {
+    const pool = (anySel && selP.length ? selP : pics).filter(p => !usedP.has(p));
+    if (!pool.length) break;
+    const p = pool.sort((a, b) => dist(a, u) - dist(b, u))[0];
+    usedP.add(p); usedU.add(u); pairs.push({ p, u });
+  }
+  if (anySel) for (const p of selP) {
+    if (usedP.has(p)) continue;
+    const pool = urls.filter(u => !usedU.has(u)); if (!pool.length) break;
+    const u = pool.sort((a, b) => dist(p, a) - dist(p, b))[0];
+    usedP.add(p); usedU.add(u); pairs.push({ p, u });
+  }
+  pairs.forEach(({ p, u }, k) => {
+    const url0 = URL_RE.exec(u.txt)[1].replace(/[.,;:)\]]+$/, '');
+    const url = /^https?:/i.test(url0) ? url0 : 'https://' + url0;
+    // the size of the page's QR, 1.27 cm from the left edge
+    const x = kid(kid(p.c, 'spPr', 'p'), 'xfrm', 'a');
+    if (x) {
+      const off = kid(x, 'off', 'a'), ext = kid(x, 'ext', 'a');
+      // the horizontal place is fixed; the top edge stays where it was (only the bottom edge moves with the new size)
+      off.setAttribute('x', String(Math.round(1.27 * CM)));
+      ext.setAttribute('cx', String(Math.round(1.42 * CM))); ext.setAttribute('cy', String(Math.round(1.65 * CM)));
+    }
+    // the click: an external link on the picture itself
+    for (const h of [...kids(p.n, 'hlinkClick', 'a')]) p.n.removeChild(h);
+    const h = doc.createElementNS(NS.a, 'a:hlinkClick');
+    h.setAttributeNS(NS.r, 'r:id', rels.link(url));
+    p.n.insertBefore(h, p.n.firstChild);
+    p.n.setAttribute('descr', url);
+    // the written address goes (a box that holds more than the address keeps the rest of its text)
+    const rest = u.txt.replace(URL_RE, '').trim();
+    if (!rest) u.el.parentNode.removeChild(u.el);
+    else for (const t of desc(u.c, 'a', 't')) t.textContent = t.textContent.replace(URL_RE, '');
+  });
+  return { xml: serialize(doc), rels, count: pairs.length, pics: pics.length, urls: urls.length };
 }
 
 // ---------- shapes ----------
@@ -889,7 +1009,7 @@ function styleText(it, ctx, pkg, forcedRole) {
     let ar = pr.text ? AR.test(pr.text) : arAll;
     if (pr.role === 'choice' && ctx.choiceDir) { ar = ctx.choiceDir === 'rtl'; choiceLetterDir(pr.p, ar); }
     // an equation line inside an Arabic box stays on the right with the text around it
-    if (!ar && arAll && pr.role !== 'question' && desc(pr.p, 'm', 'oMath').length && !desc(pr.p, 'a', 't').some(x => /[A-Za-z]{3,}/.test(x.textContent))) ar = true;
+    if (!ar && arAll && !(pr.role === 'choice' && ctx.choiceDir) && pr.role !== 'question' && desc(pr.p, 'm', 'oMath').length && !desc(pr.p, 'a', 't').some(x => /[A-Za-z]{3,}/.test(x.textContent))) ar = true;
     let bullet = null, marL = 0, indent = 0;
     if (st.q) {
       bullet = 'Q'; marL = 182880; indent = -182880;
@@ -1791,7 +1911,7 @@ function questionFlags(pkg) {
   });
 }
 
-function spacing(rects, W, H) {
+function spacing(rects, W, H, toTop) {
   const free = rects.filter(r => !r.fixed);
   const inside = (o, b) => { const cx = o.x + o.w / 2, cy = o.y + o.h / 2; return cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h; };
   const boxes = free.filter(b => b.box && free.some(o => o !== b && !o.box && inside(o, b)));
@@ -1828,7 +1948,9 @@ function spacing(rects, W, H) {
         if (boxes.includes(u)) {
           const ks = kidsOf(u);
           if (ks.length) {
-            const inner = level(ks, snapUp(ny) + ROW, false);
+            // a frame stretched up to the top edge of the page: its content still starts where a frame on the
+            // first grid line would have it
+            const inner = level(ks, ny <= 2 * PT ? snapUp(Y0) + ROW : snapUp(ny) + ROW, false);
             const nh = snapUp(inner) + ROW - ny;
             out[u.key].h = Math.round(nh); ub = ny + nh;
           }
@@ -1843,14 +1965,37 @@ function spacing(rects, W, H) {
   if (!top.length) return out;
   const first = Math.min(...top.map(o => o.y));
   // a container touching the top of the page stays there; otherwise the content starts on a grid line
-  level(top, first <= 2 * PT ? first : Math.max(Y0, snapNear(first)), first <= 2 * PT);
+  // the whole slide: the first object goes up to the top of the page (a frame touching the top edge stays there)
+  level(top, first <= 2 * PT ? first : toTop ? Y0 : Math.max(Y0, snapNear(first)), first <= 2 * PT);
   return out;
 }
 // ---------- horizontal alignment only ----------
 // mode: 'auto' (an object on the right half goes to the right margin, on the left half to the left margin),
 // 'right' or 'left' (all to that side). Objects side by side move as one group, so they never overlap.
 // Inside a container with an icon, the right margin is the 488.8 guide.
-function align(rects, W, mode, only) {
+function align(rects0, W, mode, only) {
+  // a full-width frame (note, formulas…) that was pushed sideways goes back to its place (the full page width,
+  // from the left edge), and everything inside it moves with it, so the frame and its content stay together
+  const pre = {};
+  const rects = rects0.map(r => Object.assign({}, r));
+  const insideR0 = (o, b) => { const cx = o.x + o.w / 2, cy = o.y + o.h / 2; return cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h; };
+  for (const b of rects0) {
+    if (!b.box || b.fixed || b.w < W * 0.85 || (only && only.length && !only.includes(b.key))) continue;
+    const dx = -b.x;
+    if (Math.abs(dx) <= 0.3 * PT && Math.abs(b.w - W) <= 0.3 * PT) continue;
+    const rb = rects.find(r => r.key === b.key); rb.x = 0; rb.w = W;
+    pre[b.key] = { x: 0, w: Math.round(W) };
+    if (Math.abs(dx) > 0.3 * PT) for (const o of rects0) {
+      if (o === b || o.fixed || (o.box && o.w >= W * 0.85) || !insideR0(o, b)) continue;
+      const ro = rects.find(r => r.key === o.key); ro.x = o.x + dx;
+      pre[o.key] = { x: Math.round(ro.x) };
+    }
+  }
+  const res = align0(rects, W, mode, only);
+  for (const [k, m] of Object.entries(pre)) res[k] = Object.assign({}, m, res[k] || {});
+  return res;
+}
+function align0(rects, W, mode, only) {
   const insideR = (o, b) => { const cx = o.x + o.w / 2, cy = o.y + o.h / 2; return cx >= b.x && cx <= b.x + b.w && cy >= b.y && cy <= b.y + b.h; };
   const boxes = rects.filter(r => r.box && r.w > W * 0.9);
   const L = M, R0 = W - M;
@@ -1945,9 +2090,85 @@ function gridOver(pkg) {
 function choiceLetterDir(p, rtl) {
   const t = desc(p, 'a', 't').find(x => x.textContent.trim());
   if (!t) return;
-  const m = t.textContent.match(/^(\s*(?:[ⓐ-ⓩⒶ-Ⓩ]|\(?[A-Da-d][).]))‏?/);
+  const m = t.textContent.match(/^(\s*(?:[ⓐ-ⓩⒶ-Ⓩ]|\(?[A-Da-d][).]))[‎‏]?/);
   if (!m) return;
-  t.textContent = m[1] + (rtl ? '‏' : '') + t.textContent.slice(m[0].length);
+  // right-to-left: U+200F keeps the letter on the right; left-to-right: U+200E keeps it on the left, even before Arabic
+  t.textContent = m[1] + (rtl ? '‏' : '‎') + t.textContent.slice(m[0].length);
+}
+// several selected text boxes become multiple-choice options: in one row (each a quarter … of the width) or one under
+// the other on the page grid. The order: their letters if they have them, otherwise reading order. Each gets its letter
+// (ⓐ ⓑ …) and the choice style; the direction: as chosen, or «auto» (Arabic text or an Arabic question above → right-to-left)
+function arrangeChoices(pkg, layout, dirOpt) {
+  const W = pkg.slideW, CW = W - 2 * M;
+  const doc = parseXml(pkg.files.slide);
+  const ctx = { scheme: readTheme(pkg.files), bodySz: 1100 };
+  const items = topItems(doc).map((el, i) => { const c = core(el), n = cnvOf(c); return { i, el, c, n, name: n ? n.getAttribute('name') || '' : '', g: geomOf(el, pkg) || { x: 0, y: 0, w: 0, h: 0 }, kind: c.localName === 'sp' && kid(c, 'txBody', 'p') ? 'text' : c.localName, text: textOf(c).trim() }; });
+  const sel = items.filter(t => / #ursel$/.test(t.name) && t.kind === 'text');
+  if (sel.length < 2) return { count: 0 };
+  const L = 'ⓐⓑⓒⓓⓔⓕⓖⓗ';
+  const letterOf = t => { const m = t.text.match(/^\s*([ⓐ-ⓩ])/); return m ? L.indexOf(m[1]) : -1; };
+  let dir = dirOpt || 'auto';
+  if (dir === 'auto') {
+    if (sel.some(t => AR.test(t.text.replace(/[ⓐ-ⓩ]/g, '')))) dir = 'rtl';
+    else {
+      const top = Math.min(...sel.map(t => t.g.y));
+      const above = items.filter(o => !sel.includes(o) && o.kind === 'text' && o.text && o.g.y + o.g.h <= top + 2 * PT).sort((a, b) => (b.g.y + b.g.h) - (a.g.y + a.g.h))[0];
+      dir = above ? (AR.test(above.text) ? 'rtl' : 'ltr') : 'rtl';
+    }
+  }
+  const rtl = dir === 'rtl';
+  // the order
+  const known = sel.every(t => letterOf(t) >= 0);
+  // reading order: boxes that overlap in height are one line (a taller fraction starts a little higher than the
+  // options beside it), lines from top to bottom, and in a line from right to left (rtl) or left to right (ltr)
+  let order;
+  if (known) order = [...sel].sort((a, b) => letterOf(a) - letterOf(b));
+  else {
+    const lines = [];
+    for (const t of [...sel].sort((a, b) => (a.g.y + a.g.h / 2) - (b.g.y + b.g.h / 2))) {
+      const ln = lines.find(l => l.some(o => Math.min(o.g.y + o.g.h, t.g.y + t.g.h) - Math.max(o.g.y, t.g.y) > Math.min(o.g.h, t.g.h) * 0.3));
+      if (ln) ln.push(t); else lines.push([t]);
+    }
+    order = lines.flatMap(l => l.sort((a, b) => rtl ? b.g.x - a.g.x : a.g.x - b.g.x));
+  }
+  // each gets its letter and the choice look
+  order.forEach((t, k) => {
+    // the letter: in front of the first text; a box with only an equation gets a small run before the equation
+    // (outside it: the equation itself is not touched), in the equation shape and in its plain-text copy alike
+    for (const c of allCores(t.el)) {
+      const ps = kids(kid(c, 'txBody', 'p'), 'p', 'a');
+      const p0 = ps.find(p => textOf(p).trim()) || ps[0];
+      if (!p0) continue;
+      const first = [...p0.children].find(x => x.localName !== 'pPr');
+      const tt = first && first.localName === 'r' ? kid(first, 't', 'a') : null;
+      if (tt) { tt.textContent = L[k] + ' ' + tt.textContent.replace(/^\s*[ⓐ-ⓩ]‏?\s*/, ''); continue; }
+      const r = frag(doc, '<a:r><a:rPr lang="en-US" sz="1100" dirty="0"/><a:t>' + L[k] + ' </a:t></a:r>');
+      p0.insertBefore(r, first || null);
+    }
+    t.text = textOf(t.c).trim();
+    ctx.choiceDir = dir;
+    styleText(t, ctx, pkg, 'choice');
+    plainShape(t.c); setBody(t.c, {});
+    for (const c of allCores(t.el)) if (c !== t.c) for (const p of kids(kid(c, 'txBody', 'p'), 'p', 'a')) {
+      let pPr = kid(p, 'pPr', 'a'); if (!pPr) { pPr = mk(doc, 'a', 'pPr'); p.insertBefore(pPr, p.firstChild); }
+      pPr.setAttribute('algn', dir === 'rtl' ? 'r' : 'l'); pPr.setAttribute('rtl', dir === 'rtl' ? '1' : '0'); choiceLetterDir(p, dir === 'rtl');
+    }
+  });
+  ctx.choiceDir = null;
+  const y0 = snapUp(Math.min(...sel.map(t => t.g.y)));
+  if (layout === 'row') {
+    const w = Math.round(CW / order.length);
+    order.forEach((t, k) => setGeom(t.el, { x: rtl ? M + CW - (k + 1) * w : M + k * w, y: y0, w, h: ROW }));
+  } else {
+    // all the boxes the same width: the widest text and a little more; on the right edge (rtl) or the left edge (ltr)
+    const fit = t => { const full = estimateText(t.c, CW); let lo = 20 * PT, hi = CW; for (let n = 0; n < 14; n++) { const mid = (lo + hi) / 2; if (estimateText(t.c, mid) <= full + PT) hi = mid; else lo = mid; } return hi; };
+    const w = Math.min(CW, Math.round(Math.max(...order.map(fit)) + 8 * PT));
+    order.forEach((t, k) => {
+      for (const c of allCores(t.el)) { const bp = kid(kid(c, 'txBody', 'p'), 'bodyPr', 'a'); if (bp) bp.setAttribute('wrap', 'square'); }
+      setGeom(t.el, { x: rtl ? M + CW - w : M, y: y0 + k * ROW, w, h: ROW });
+    });
+  }
+  return { xml: serialize(doc), count: order.length, dir };
 }
 // the selected multiple-choice options turned to the other direction: every paragraph right-to-left (algn r) or
 // left-to-right (algn l), and options standing side by side swap places so ⓐ is on the right (rtl) or the left (ltr)
@@ -1958,7 +2179,7 @@ function flipChoices(pkg, dir) {
   // the selected ones keep their mark: the pane selects them again afterwards (to turn them again at once)
   const texts = sel.filter(t => t.c.localName === 'sp' && kid(t.c, 'txBody', 'p'));
   const rtl = dir === 'rtl';
-  for (const t of texts) for (const p of kids(kid(t.c, 'txBody', 'p'), 'p', 'a')) {
+  for (const t of texts) for (const c of allCores(t.el)) for (const p of kids(kid(c, 'txBody', 'p'), 'p', 'a')) {
     let pPr = kid(p, 'pPr', 'a'); if (!pPr) { pPr = mk(doc, 'a', 'pPr'); p.insertBefore(pPr, p.firstChild); }
     pPr.setAttribute('algn', rtl ? 'r' : 'l'); pPr.setAttribute('rtl', rtl ? '1' : '0');
     choiceLetterDir(p, rtl);
@@ -2161,6 +2382,21 @@ function findSolutions(pkg) {
       if (light) found.push({ i: t.i, how: 'copy', correct: true });
     }
   }
+  // several objects marked «حل بياني» together (one tag " #g-…" at the end of their names): one grid over all of them
+  const byTag = {};
+  for (const f of found) {
+    if (f.how !== 'grid' || !f.pinned) continue;
+    const t = items.find(x => x.i === f.i), m = t && / #g-(\w+)$/.exec(t.name);
+    if (m) (byTag[m[1]] = byTag[m[1]] || []).push({ f, t });
+  }
+  for (const list of Object.values(byTag)) {
+    if (list.length < 2) continue;
+    const x0 = Math.min(...list.map(a => a.t.g.x)), y0 = Math.min(...list.map(a => a.t.g.y));
+    const x1 = Math.max(...list.map(a => a.t.g.x + a.t.g.w)), y1 = Math.max(...list.map(a => a.t.g.y + a.t.g.h));
+    const head = list[0].f;
+    head.box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; head.w = (x1 - x0) / PT; head.h = (y1 - y0) / PT;
+    for (const a of list.slice(1)) { a.f.how = 'hide'; a.f.pinned = true; }
+  }
   return found;
 }
 // empty writing lines in the place of a hidden solution box (one group, removed again by showSolutions)
@@ -2217,9 +2453,11 @@ function hideSolutions(pkg, grids, opts) {
     n++;
     let view = f.how === 'hide' ? null : t.el.cloneNode(true);
     // a graph that is not a picture (drawn shapes, a chart): its view is a new picture of the grid at its place and size
-    if (f.how === 'grid' && t.kind !== 'pic') {
+    if (f.how === 'grid' && (t.kind !== 'pic' || f.box)) {
       const id = rels.image('grid' + f.i + '_' + Date.now().toString(36), grids[f.i]);
-      view = frag(doc, picX(t.name.replace(/^UULA:[a-z]+\s*/, '') || 'Graph', id, t.g.x, t.g.y, t.g.w, t.g.h));
+      const g = f.box || t.g;
+      view = frag(doc, picX(t.name.replace(/^UULA:[a-z]+\s*/, '').replace(/ #g-\w+$/, '') || 'Graph', id, g.x, g.y, g.w, g.h));
+      f.drawnView = true;
     }
     for (const c of allCores(t.el)) { const nv = cnvOf(c); if (nv) { nv.setAttribute('hidden', '1'); nv.setAttribute('name', 'UULA SolHidden ' + (nv.getAttribute('name') || '')); } }
     // the original also waits off the slide (PowerPoint does not always keep "hidden" on shapes with equations)
@@ -2237,13 +2475,36 @@ function hideSolutions(pkg, grids, opts) {
     if (!view) continue;
     for (const c of allCores(view)) { const nv = cnvOf(c); if (nv) { nv.setAttribute('id', String(NEXT++)); nv.setAttribute('name', 'UULA SolView ' + (nv.getAttribute('name') || '')); nv.removeAttribute('hidden'); } }
     const vt = { c: core(view), el: view, text: t.text, g: t.g, box: null, ph: null };
+    // a correct choice grouped with its filled circle: the student's copy is the box alone (out of the group), its
+    // letter black again; «Show solutions» brings the group back as it was
+    if (f.correct && vt.c.localName === 'grpSp' && desc(vt.c, 'p', 'cNvPr').some(n => /UULA CorrectDot/.test(n.getAttribute('name') || ''))) {
+      const box = [...vt.c.children].map(core).find(c => c.localName === 'sp' && kid(c, 'txBody', 'p') && !/UULA CorrectDot/.test((cnvOf(c) || { getAttribute: () => '' }).getAttribute('name') || ''));
+      if (box) {
+        const one = box.cloneNode(true);
+        // the box's place on the page (its group may scale / move its children)
+        const gx = kid(kid(vt.c, 'grpSpPr', 'p'), 'xfrm', 'a'), bx = kid(kid(one, 'spPr', 'p'), 'xfrm', 'a');
+        if (gx && bx) {
+          const n = (el, a) => +(el && el.getAttribute(a) || 0);
+          const off = kid(gx, 'off', 'a'), ext = kid(gx, 'ext', 'a'), cho = kid(gx, 'chOff', 'a'), che = kid(gx, 'chExt', 'a');
+          const sx = n(che, 'cx') ? n(ext, 'cx') / n(che, 'cx') : 1, sy = n(che, 'cy') ? n(ext, 'cy') / n(che, 'cy') : 1;
+          const bo = kid(bx, 'off', 'a'), be = kid(bx, 'ext', 'a');
+          bo.setAttribute('x', String(Math.round(n(off, 'x') + (n(bo, 'x') - n(cho, 'x')) * sx))); bo.setAttribute('y', String(Math.round(n(off, 'y') + (n(bo, 'y') - n(cho, 'y')) * sy)));
+          be.setAttribute('cx', String(Math.round(n(be, 'cx') * sx))); be.setAttribute('cy', String(Math.round(n(be, 'cy') * sy)));
+        }
+        const nv = cnvOf(one); if (nv) { nv.setAttribute('id', String(NEXT++)); nv.setAttribute('name', 'UULA SolView ' + (nv.getAttribute('name') || '')); }
+        for (const pr of desc(one, 'a', 'rPr')) { removeKids(pr, FILLS); removeKids(pr, ['highlight']); placeChild(pr, solid(doc, '000000'), RPR_ORDER); pr.setAttribute('b', '0'); if (/^UULA:fill/.test(pr.getAttribute('bmk') || '')) pr.removeAttribute('bmk'); }
+        for (const tn of desc(one, 'a', 't')) tn.textContent = [...tn.textContent].map(FILLED_BACK).join('');
+        t.el.parentNode.insertBefore(one, t.el.nextSibling);
+        continue;
+      }
+    }
     if (f.dots) {
       // the coloured-in circles lose their colour (the circle, its outline and its letter stay)
       for (const sp of blueDots(view, ctx)) { const spPr = kid(sp, 'spPr', 'p'); removeKids(spPr, FILLS); placeChild(spPr, mk(doc, 'a', 'noFill'), SPPR_ORDER); for (const pr of desc(sp, 'a', 'rPr')) { removeKids(pr, FILLS); placeChild(pr, solid(doc, '000000'), RPR_ORDER); } }
       t.el.parentNode.insertBefore(view, t.el.nextSibling);
       continue;
     }
-    if (f.how === 'grid') {
+    if (f.how === 'grid' && !f.drawnView) {
       const id = rels.image('grid' + f.i + '_' + Date.now().toString(36), grids[f.i]);
       for (const b of desc(view, 'a', 'blip')) { b.setAttributeNS(NS.r, 'r:embed', id); for (const e of [...b.children]) b.removeChild(e); }
       // the empty grid is drawn at the picture's own size: no crop of the old picture on it
@@ -2269,6 +2530,12 @@ function hideSolutions(pkg, grids, opts) {
         removeKids(pr, FILLS);
         if (m[1] === 'answer') placeChild(pr, frag(doc, '<a:solidFill><a:srgbClr val="FFFFFF"><a:alpha val="0"/></a:srgbClr></a:solidFill>'), RPR_ORDER);
         else { placeChild(pr, solid(doc, '000000'), RPR_ORDER); pr.setAttribute('b', '0'); }
+      }
+      // a correct choice filled by the tool (🅐…): back to the plain circled letter of the other options (ⓐ…)
+      for (const r of desc(view, 'a', 'r')) {
+        const pr = kid(r, 'rPr', 'a'); const bm = pr && /^UULA:fill(?::(\d+|hl))?$/.exec(pr.getAttribute('bmk') || ''); if (!bm) continue;
+        pr.removeAttribute('bmk'); if (bm[1] && bm[1] !== 'hl') pr.setAttribute('sz', bm[1]); removeKids(pr, ['highlight']); removeKids(pr, FILLS); placeChild(pr, solid(doc, '000000'), RPR_ORDER); pr.setAttribute('b', '0');
+        for (const tn of desc(r, 'a', 't')) tn.textContent = [...tn.textContent].map(FILLED_BACK).join('');
       }
       for (const tn of [...desc(view, 'a', 't'), ...desc(view, 'm', 't')]) tn.textContent = [...tn.textContent].map(NEG).join('');
       // a grey line under every line that disappeared (whole answer paragraphs)
@@ -2383,7 +2650,7 @@ function splitPoint(plan, lay) {
 
 return {
   questionFlags,
-  NS, PT, ROW, M, FOOT, C, STY, BOX, openPackage, buildPackage, parseXml, serialize, restyle, layout, applyLayout, splitParts, splitPoint, markNames, MARK, applyRole, wrapBox, gridOver, flipChoices, WRAP, reflow, spacing, align, findSolutions, hideSolutions, showSolutions, hasSolutions, TEXT_ROLES, BOX_ROLES, G, Y0, snapUp, snapX,
+  NS, PT, ROW, M, FOOT, C, STY, BOX, openPackage, buildPackage, parseXml, serialize, restyle, layout, applyLayout, splitParts, splitPoint, markNames, MARK, applyRole, wrapBox, gridOver, flipChoices, arrangeChoices, qrLink, fillCorrect, WRAP, reflow, spacing, align, findSolutions, hideSolutions, showSolutions, hasSolutions, TEXT_ROLES, BOX_ROLES, G, Y0, snapUp, snapX,
   // used by the templates module
   util: { pX, txX, boxX, gradBoxX, picX, pillX, pillW, lineX, tableX, makeRels, frag, topItems, core, cnvOf, maxId, spTreeOf, kid, kids, desc, xfrmOf, geomOf, setNext: n => { NEXT = n; }, snapUp, yearText, pageNumX, estimateText, iconW, iconH }
 };
@@ -2483,7 +2750,9 @@ function spec(id, W) {
     // the options one under the other: ⓐ on the first line … ⓓ on the fourth, each line its own text box
     case 'mcqV': {
       const L = ['ⓐ', 'ⓑ', 'ⓒ', 'ⓓ'], ltr = OPT.dirNow === 'ltr';
-      return { gap: 0, snap: true, rows: L.map((l, k) => ({ gap: 0, cells: [txt(P.runs([T(l + ' '), T(ltr ? 'Option' : 'خيار')], { marL: 182880, ar: !ltr }))] })) };
+      // each box as wide as its text and a little more, growing as the answer is typed (no wrapping)
+      const bw = 72 * PT;
+      return { gap: 0, snap: true, rows: L.map((l, k) => ({ gap: 0, cells: [txt(P.runs([T(l + ' '), T(ltr ? 'Option' : 'خيار')], { marL: 182880, ar: !ltr }), { x: ltr ? M : R - bw, w: bw, nowrap: true })] })) };
     }
     case 'problem': return { gap: 1, rows: [
       { cells: [txt(P.q('اكتب نص المسألة هنا؟'))] },
@@ -2567,7 +2836,11 @@ function build(id, W, top, rels) {
   }
   s.rows.forEach((r, ri) => r.cells.forEach((c, ci) => {
     const meta = { role: 'cell', row: ri, cell: ci, t: c.t };
-    if (c.t === 'text') add(U.txX('UULA ' + id, c.x != null ? c.x : M, 0, c.w != null ? c.w : CW, ROW, c.xml), meta);
+    if (c.t === 'text') {
+      let x = U.txX('UULA ' + id, c.x != null ? c.x : M, 0, c.w != null ? c.w : CW, ROW, c.xml);
+      if (c.nowrap) x = /wrap="[a-z]+"/.test(x) ? x.replace(/wrap="[a-z]+"/, 'wrap="none"') : x.replace('<a:bodyPr', '<a:bodyPr wrap="none"');   // grows with its text
+      add(x, meta);
+    }
     else if (c.t === 'pic') add(U.picX('UULA ' + (c.name || c.key), rels.image(c.key), c.x != null ? c.x : M, 0, c.w, c.h), meta);
     else if (c.t === 'pill') add(U.pillX(c.term, 0, 0, U.pillW(c.term)), meta);
     else if (c.t === 'table') add(U.tableX(c.rows, W, c.o), meta);
@@ -3625,7 +3898,8 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 let lang = load('ur-lang', 'ar');
 const L = (ar, en) => lang === 'en' ? en : ar;
-let scope = load('ur-scope', 'cur'); if (scope !== 'all') scope = 'cur';
+// the tool works on the current slide only (all slides at once was slow and risky)
+let scope = 'cur';
 let busy = false, supported = false;
 
 // ---------- status / results ----------
@@ -3653,6 +3927,8 @@ async function targetIds() {
     return scope === 'cur' ? ids.slice(0, 1) : ids;
   });
 }
+// every selected slide (the solutions work on all of them at once)
+async function selIds() { return run(async ctx => { const s = ctx.presentation.getSelectedSlides(); s.load('items/id'); await ctx.sync(); return s.items.map(x => x.id); }); }
 async function allIds() { return run(async ctx => { const s = ctx.presentation.slides; s.load('items/id'); await ctx.sync(); return s.items.map(x => x.id); }); }
 async function currentId() { return run(async ctx => { const s = ctx.presentation.getSelectedSlides(); s.load('items/id'); await ctx.sync(); return s.items.length ? s.items[0].id : null; }); }
 async function exportSlide(id) { return run(async ctx => { const r = ctx.presentation.slides.getItem(id).exportAsBase64(); await ctx.sync(); return r.value; }); }
@@ -3720,10 +3996,35 @@ async function refine(slideId, plan) {
 }
 // remove the " #ur<n>" marks
 async function unmark(slideId) {
-  return run(async ctx => {
+  await run(async ctx => {
     const shapes = ctx.presentation.slides.getItem(slideId).shapes;
     shapes.load('items/name'); await ctx.sync();
     for (const s of shapes.items) if (/ #ur\d+$/.test(s.name || '')) s.name = s.name.replace(/ #ur\d+$/, '');
+    await ctx.sync();
+  }).catch(() => {});
+  await frameTop(slideId);
+}
+// a frame (note, formulas, definition…) that is the first thing on the page, near the top: its top edge goes up to the
+// top edge of the slide (its bottom and everything inside it stay where they are)
+async function frameTop(slideId) {
+  const { W, H } = await getSize().catch(() => ({ W: 0, H: 0 }));
+  if (!W) return;
+  return run(async ctx => {
+    const sh = ctx.presentation.slides.getItem(slideId).shapes;
+    sh.load('items/id,items/name,items/type,items/left,items/top,items/width,items/height'); await ctx.sync();
+    const fixed = x => /^UULA (Footer|Watermark)|^CustomPageNumber_/.test(x.name || '') || x.top >= H - 54 || x.left + x.width <= 0 || x.left >= W || (x.width > W * 0.85 && x.height > H * 0.9);
+    const cand = sh.items.filter(x => x.type === 'GeometricShape' && x.width >= W * 0.85 && x.top > 0.3 && x.top <= 80 && !fixed(x) && !/Line$/.test(x.name || ''));
+    if (!cand.length) return;
+    const fills = cand.map(x => { try { x.fill.load('type'); return x.fill; } catch (e) { return null; } });
+    await ctx.sync();
+    cand.forEach((b, k) => {
+      let solid = false; try { solid = fills[k] && (fills[k].type === 'Solid' || fills[k].type === 'Gradient'); } catch (e) {}
+      if (!solid && !/Container$/.test(b.name || '')) return;
+      // nothing above it (its own content sits inside it, below its top)
+      const above = sh.items.some(o => o !== b && !fixed(o) && o.top + o.height <= b.top + 1 && o.height > 1);
+      if (above) return;
+      const bottom = b.top + b.height; b.top = 0; b.height = bottom;
+    });
     await ctx.sync();
   }).catch(() => {});
 }
@@ -3821,6 +4122,10 @@ async function doConvert() {
 
 // ---------- page numbers ----------
 function docSettings() { try { return Office.context.document.settings; } catch (e) { return null; } }
+// «Hide solutions» stays on for the slides it ran on (kept in the file), even where nothing was marked yet:
+// whatever is marked there later is hidden at once. «Show solutions» turns it off for those slides.
+function hideModeGet() { const st = docSettings(); try { const v = st && st.get('urHideMode'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function hideModeSet(list) { const st = docSettings(); if (!st) return; try { st.set('urHideMode', [...new Set(list)].slice(-500)); st.saveAsync(() => {}); } catch (e) {} }
 function numStart() { return Math.max(1, parseInt($('numStart').value, 10) || 1); }
 let slideSize = null;
 async function getSize() {
@@ -3950,6 +4255,8 @@ function iconHtml(id, col) {
     case 'tableMain': return tbl('CAD0D8', 'DAE0E9');
     case 'tablePlain': return tbl(null);
     case 'solTable': return tbl('CAD0D8', null);
+    case 'ab': return '';   // the name itself is the sign: «ⓐ ⓑ»
+    case 'qrlink': return '<i class="ic"><svg viewBox="0 0 14 14" width="14" height="14"><rect x=".5" y=".5" width="13" height="13" rx="2.5" fill="#1F71DE"/><rect x="2.5" y="2.5" width="9" height="7.5" rx="1" fill="#fff"/><path d="M3.5 3.5h2v2h-2zM8.5 3.5h2v2h-2zM3.5 7h2v2h-2zM7 6.8h1v1h-1zM9 8h1.5v1H9z" fill="#222"/><path d="M3 11.6h8" stroke="#fff" stroke-width=".9"/></svg></i>';
     case 'graph': return '<i class="ic"><svg viewBox="0 0 14 12" width="14" height="12"><path d="M1 0v12M4.5 0v12M8 0v12M11.5 0v12M0 1.5h14M0 5h14M0 8.5h14M0 11.5h14" stroke="#c5ccd6" stroke-width=".6"/><path d="M1 10.5C4 10 5 2 8 2s3.5 5 5 6" fill="none" stroke="#1F71DE" stroke-width="1.4" stroke-linecap="round"/></svg></i>';
     case 'grid': return '<i class="ic"><svg viewBox="0 0 14 12" width="14" height="12"><path d="M1 0v12M4.5 0v12M8 0v12M11.5 0v12M0 1.5h14M0 5h14M0 8.5h14M0 11.5h14" stroke="#9aa3ad" stroke-width=".7"/><path d="M8 0v12M0 5h14" stroke="#333" stroke-width=".9"/></svg></i>';
   }
@@ -4087,6 +4394,7 @@ async function wrapSelected(id, tid) {
 async function insertTemplate(tid) {
   if (busy || !supported) return;
   busy = true; lock(); tsay('');
+  await snapOp([await currentId().catch(() => null)].filter(Boolean));
   try {
     const id = await currentId();
     if (!id) { tsay(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
@@ -4105,7 +4413,8 @@ async function insertTemplate(tid) {
       const { map } = await shapesByMark(ctx, newId);
       const idx = Array.from({ length: r.count }, (_, k) => r.first + k);
       const texts = idx.filter((i, k) => r.built.shapes[k].t === 'text' && map[i]);
-      texts.forEach(i => { try { map[i].textFrame.autoSizeSetting = 'AutoSizeShapeToFitText'; map[i].textFrame.wordWrap = true; } catch (e) {} });
+      // (vertical options keep «no wrapping»: each box grows with its own answer)
+      texts.forEach(i => { try { map[i].textFrame.autoSizeSetting = 'AutoSizeShapeToFitText'; if (tid !== 'mcqV') map[i].textFrame.wordWrap = true; } catch (e) {} });
       await ctx.sync();
       texts.forEach(i => map[i].load('height'));
       await ctx.sync();
@@ -4118,12 +4427,27 @@ async function insertTemplate(tid) {
         if (p.h != null && p.h > 0 && r.built.shapes[k].t !== 'text') s.height = p.h / PT;
       });
       await ctx.sync();
+      // a template that has its own place at the top of the page (the lesson title): what is already on the slide
+      // moves down as one piece, under the title with one page-grid line between them — nothing is restyled
+      if (URT.spec(tid, pkg.slideW).fixed) {
+        const mine = new Set(Object.keys(map).filter(i => +i >= r.first && +i < r.first + r.count).map(i => map[i].id));
+        const sh = ctx.presentation.slides.getItem(newId).shapes;
+        sh.load('items/id,items/name,items/left,items/top,items/width,items/height'); await ctx.sync();
+        const W = pkg.slideW / PT, H = pkg.slideH / PT;
+        const rest = sh.items.filter(x => !mine.has(x.id) && !/^UULA (Footer|Watermark)|^CustomPageNumber_/.test((x.name || '').replace(/ #ur\d+$/, '')) && !(x.width > W * 0.85 && x.height > H * 0.6) && x.top < H - 54);
+        const onPage = rest.filter(x => x.left < W && x.left + x.width > 0);
+        if (onPage.length) {
+          const ROWE = 13.39, Y0 = 22.58, want = Y0 + Math.ceil((pl.bottom / PT + ROWE - Y0 - 0.3) / (ROWE / 2)) * (ROWE / 2);
+          const dy = want - Math.min(...onPage.map(x => x.top));
+          if (dy > 0.3) { rest.forEach(x => { x.top = x.top + dy; }); r.pushed = true; r.pushOver = Math.max(...onPage.map(x => x.top + x.height)) > H - 54 + 1; await ctx.sync(); }
+        }
+      }
       r.fitsReal = pl.bottom <= pkg.slideH - UR.FOOT;
       ctx.presentation.setSelectedSlides([newId]); await ctx.sync();
       try { ctx.presentation.slides.getItem(newId).setSelectedShapes([]); await ctx.sync(); } catch (e) {}
     });
     await unmark(newId);
-    const nm = tplName(tid); tsay(r.fitsReal === false ? L('تمت إضافة «' + nm[0] + '»، لكنه تجاوز أسفل الصفحة.', '«' + nm[1] + '» was added, but it goes past the bottom of the page.') : L('تمت إضافة «' + nm[0] + '» في الأسفل.', '«' + nm[1] + '» was added at the bottom.'));
+    const nm = tplName(tid); tsay(r.fitsReal === false ? L('تمت إضافة «' + nm[0] + '»، لكنه تجاوز أسفل الصفحة.', '«' + nm[1] + '» was added, but it goes past the bottom of the page.') : r.pushed ? (r.pushOver ? L('تمت إضافة «' + nm[0] + '» أعلى الصفحة ونزل المحتوى تحته، لكن المحتوى تجاوز أسفل الصفحة.', '«' + nm[1] + '» was added at the top and the content moved down, but it now goes past the bottom of the page.') : L('تمت إضافة «' + nm[0] + '» أعلى الصفحة، ونزل المحتوى تحته.', '«' + nm[1] + '» was added at the top; the content moved down under it.')) : L('تمت إضافة «' + nm[0] + '» في الأسفل.', '«' + nm[1] + '» was added at the bottom.'));
   } catch (e) { tsay(L('تعذّرت الإضافة: ', 'Could not insert: ') + errText(e)); }
   finally { busy = false; lock(); }
 }
@@ -4139,10 +4463,10 @@ const ROLES = [
 ];
 // the same buttons beside «Hide solutions» only mark: the colour stays as it is (colours are set in «Format»)
 const SOL_TIP = {
-  answer: ['يعلّم المحدد كحل فيُخفى عند «إخفاء الحلول». لا يغيّر اللون ولا يتحرك شيء.', 'Marks the selection as a solution, so «Hide solutions» hides it. The colour stays and nothing moves.'],
-  correct: ['يعلّم المحدد كخيار صحيح، فيتحول للأسود عند «إخفاء الحلول». لا يغيّر اللون.', 'Marks the selection as the correct choice; it turns black when solutions are hidden. The colour stays.'],
-  given: ['شكل أو نص من السؤال نفسه: يبقى ظاهرًا عند «إخفاء الحلول» حتى لو كان أزرق.', 'A shape or text that belongs to the question: it stays when solutions are hidden, even if blue.'],
-  graph: ['تمثيل بياني هو حل: عند «إخفاء الحلول» تحل مكانه شبكة بيانية فارغة بنفس مقاسه، ويرجع عند «إظهار الحلول». (أي رسم آخر كالمثلث ميّزه «حل السؤال» فيُخفى بلا شبكة)', 'A graph that is a solution: on «Hide solutions» an empty graph grid of the same size takes its place; it comes back on «Show solutions». (Other drawings, like a triangle: mark them «Solution» to hide them without a grid)']
+  answer: ['● ← حل يُخفى مع «إخفاء الحلول» · الجدول يصير أزرق', '● → a solution hidden by «Hide solutions» · a table turns blue'],
+  correct: ['● حدّد الخيار الصحيح ← حرفه في دائرة مملوءة', '● Select the correct choice → its letter in a filled circle'],
+  given: ['● ← جزء من السؤال: يبقى ظاهرًا', '● → part of the question: stays visible'],
+  graph: ['● ← حل بياني: شبكة فارغة مكانه عند الإخفاء', '● → graph solution: an empty grid in its place when hidden']
 };
 // what each button does (shown when the pointer rests on it)
 const ROLE_TIP = {
@@ -4155,7 +4479,7 @@ const ROLE_TIP = {
   question: ['نص السؤال مع علامة السؤال الحمراء', 'Question text with the red question mark'],
   choice: ['يحوّل المحدد إلى خيارات سؤال اختيار من متعدد (ⓐ ⓑ ⓒ ⓓ)', 'Turns the selection into the options of a multiple-choice question (ⓐ ⓑ ⓒ ⓓ)'],
   answer: ['يعلّم المحدد كحل ويلوّن نصه بالأزرق، فيُخفى عند «إخفاء الحلول». لا يتحرك شيء في الشريحة.', 'Marks the selection as a solution and colours its text blue, so «Hide solutions» hides it. Nothing on the slide moves.'],
-  correct: ['الخيار الصحيح بالأزرق العريض، ويتحول للأسود عند «إخفاء الحلول»', 'The correct choice in bold blue, turns black when solutions are hidden'],
+  correct: ['حرف الخيار الصحيح يصير أبيض على تظليل أزرق في مكانه (واضح حتى في الطباعة بالأبيض والأسود)، ويعود حرفًا عاديًا عند «إخفاء الحلول». مع تحديد مربع: هذا المربع فقط. بدون تحديد: كل الخيارات المميزة سابقًا كصحيحة (أو حرفها أزرق) في الشرائح المحددة دفعة واحدة.', 'The correct choice\'s letter turns white on a blue highlight in place (clear even in black-and-white print) and turns back to a plain letter when solutions are hidden. With a box selected: that box only. Nothing selected: every choice marked correct before (or with a blue letter) on the selected slides, at once.'],
   given: ['شكل أو نص من السؤال نفسه: يبقى ظاهرًا عند «إخفاء الحلول» حتى لو كان أزرق', 'A shape or text that belongs to the question: it stays when solutions are hidden, even if blue'],
   note: ['إطار ملاحظة حول ما حددته (مربع أو أكثر)', 'A note frame around the selection'],
   quote: ['إطار نص مقتطف حول ما حددته', 'A quote frame around the selection'],
@@ -4199,9 +4523,178 @@ function dirSeg() {
   });
   return d;
 }
+// «ⓐ ⓑ»: the answer circles as text — two text boxes «ⓐ» and «ⓑ», as far apart as four spaces. Nothing selected: inserted under the
+// last object; drawn shapes selected: replaced by it in their place (one box per line of shapes)
+const AB_TEXT = 'ⓐ    ⓑ';
+async function abPress() {
+  if (busy || !supported) return;
+  busy = true; lock();
+  const id = await currentId().catch(() => null);
+  await snapOp(id ? [id] : []);
+  try {
+    if (!id) { say(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
+    const top = await (async () => { const pkg = await UR.openPackage(await exportSlide(id)); return URT.freeTop(pkg, 1).top / PT; })().catch(() => 60);
+    const n = await run(async ctx => {
+      const ss = ctx.presentation.getSelectedShapes(); ss.load('items/id,items/left,items/top,items/width,items/height'); await ctx.sync();
+      const sh = ctx.presentation.slides.getItem(id).shapes;
+      // the places: shapes that overlap in height make a line; in a line, shapes close to each other make one place
+      // (two pairs side by side → two places); each place gets its own box where the shapes were
+      const lines = [];
+      for (const s of [...ss.items].sort((a, b) => a.top - b.top)) {
+        const ln = lines.find(l => l.some(o => Math.min(o.top + o.height, s.top + s.height) - Math.max(o.top, s.top) > Math.min(o.height, s.height) * 0.3));
+        if (ln) ln.push(s); else lines.push([s]);
+      }
+      const spots = [];
+      for (const ln of lines) {
+        ln.sort((a, b) => a.left - b.left);
+        let cur = null;
+        for (const s of ln) {
+          const near = cur && s.left - cur.r < Math.max(24, 1.5 * Math.max(...cur.shapes.map(o => o.width), s.width)) && cur.shapes.length < 2;
+          if (near) { cur.l = Math.min(cur.l, s.left); cur.r = Math.max(cur.r, s.left + s.width); cur.t = Math.min(cur.t, s.top); cur.b = Math.max(cur.b, s.top + s.height); cur.shapes.push(s); }
+          else { cur = { l: s.left, r: s.left + s.width, t: s.top, b: s.top + s.height, shapes: [s] }; spots.push(cur); }
+        }
+      }
+      if (!spots.length) spots.push({ l: 36, r: 110, t: top, b: top + 20, shapes: [] });
+      const made = [];
+      // two text boxes, «ⓐ» and «ⓑ», with the same gap as «ⓐ    ⓑ» (four spaces) in one box: the gap is measured once
+      // from a hidden sample (the whole pair, minus the two letters alone)
+      const style = t => {
+        try {
+          const tf = t.textFrame; tf.wordWrap = false; tf.autoSizeSetting = 'AutoSizeShapeToFitText';
+          tf.leftMargin = 0; tf.rightMargin = 0; tf.topMargin = 0; tf.bottomMargin = 0; tf.verticalAlignment = 'Middle';
+          tf.textRange.font.size = 12; tf.textRange.font.color = '#000000'; tf.textRange.paragraphFormat.horizontalAlignment = 'Left';
+        } catch (e) {}
+        return t;
+      };
+      const probe = [AB_TEXT, 'ⓐ', 'ⓑ'].map(x => style(sh.addTextBox(x, { left: -400, top: -400, width: 80, height: 20 })));
+      await ctx.sync();
+      probe.forEach(t => t.load('width')); await ctx.sync();
+      let gap = probe[0].width - probe[1].width - probe[2].width;
+      if (!(gap > 2 && gap < 60)) gap = 13;
+      probe.forEach(t => t.delete());
+      for (const p of spots) {
+        const h = 20, y = (p.t + p.b) / 2 - h / 2;
+        const a = style(sh.addTextBox('ⓐ', { left: p.l, top: y, width: 14, height: h })); a.name = 'UULA ab a';
+        await ctx.sync(); a.load('left,width'); await ctx.sync();
+        const b = style(sh.addTextBox('ⓑ', { left: a.left + a.width + gap, top: y, width: 14, height: h })); b.name = 'UULA ab b';
+        made.push(a, b);
+      }
+      await ctx.sync();
+      spots.forEach(p => p.shapes.forEach(s => s.delete()));
+      made.forEach(t => t.load('id')); await ctx.sync();
+      try { ctx.presentation.slides.getItem(id).setSelectedShapes(made.map(t => t.id)); await ctx.sync(); } catch (e) {}
+      return { boxes: made.length / 2, replaced: spots.reduce((k, p) => k + p.shapes.length, 0) };
+    });
+    say(n.replaced ? L('استُبدلت الأشكال المحددة بمربعي «ⓐ» و«ⓑ»' + (n.boxes > 1 ? ' (' + n.boxes + ' أزواج)' : '') + '.', 'The selected shapes were replaced by the «ⓐ» and «ⓑ» boxes' + (n.boxes > 1 ? ' (' + n.boxes + ' pairs)' : '') + '.') : L('تمت إضافة مربعي «ⓐ» و«ⓑ» في الأسفل.', 'The «ⓐ» and «ⓑ» boxes were added at the bottom.'));
+  } catch (e) { say(L('تعذّر: ', 'Could not: ') + errText(e)); }
+  finally { busy = false; lock(); }
+}
+// «QR برابط»: the QR picture becomes the page's small QR and opens the address written beside it; the address goes
+async function qrPress() {
+  if (busy || !supported) return;
+  busy = true; lock(); res.innerHTML = '';
+  const ids = await selIds().catch(() => []);
+  await snapOp(ids);
+  try {
+    if (!ids.length) { say(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
+    // one slide: the selected picture / address count; several slides: every address with its nearest picture
+    if (ids.length === 1) await run(async ctx => {
+      const ss = ctx.presentation.getSelectedShapes(); ss.load('items/name'); await ctx.sync();
+      ss.items.forEach(x => { x.name = (x.name || '').replace(/ #ursel$/, '') + ' #ursel'; }); await ctx.sync();
+    }).catch(() => {});
+    let pics = 0, slides = 0, noUrl = 0, noPic = 0;
+    const keep = [];
+    for (let k = 0; k < ids.length; k++) {
+      const id = ids[k];
+      prog(k / ids.length); if (ids.length > 1) say(L('QR برابط ', 'Linked QR ') + (k + 1) + L(' من ', ' of ') + ids.length + '…');
+      try {
+        const pkg = await UR.openPackage(await exportSlide(id));
+        const r = UR.qrLink(pkg);
+        if (!r.count) { await clearSel(id); if (!r.urls) noUrl++; else noPic++; keep.push(id); continue; }
+        const newId = await insertAfter(await UR.buildPackage(pkg, r.xml, r.rels), id);
+        await deleteSlide(id);
+        await clearSel(newId); await unmark(newId);
+        keep.push(newId); pics += r.count; slides++;
+      } catch (e) { keep.push(id); line('err', '✗ ' + esc(errText(e))); }
+    }
+    prog(null);
+    await run(async ctx => { ctx.presentation.setSelectedSlides(keep); await ctx.sync(); }).catch(() => {});
+    if (!pics) {
+      say(noPic ? L('لم أجد صورة QR بجانب الرابط.', 'No QR picture beside the address.') : L('لم أجد رابطًا مكتوبًا ' + (ids.length > 1 ? 'في الشرائح المحددة' : 'في الشريحة') + ' (يبدأ بـ https:// أو www).', 'No written address on the ' + (ids.length > 1 ? 'selected slides' : 'slide') + ' (starting with https:// or www).'));
+      return;
+    }
+    if (ids.length > 1 && slides < ids.length) line('', L('• شرائح بلا رابط مكتوب أو بلا صورة QR بقيت كما هي: ', '• Slides with no written address or QR picture stayed as they were: ') + (ids.length - slides) + '.');
+    say(ids.length > 1 ? L('رُبطت ' + pics + ' صور QR بروابطها في ', pics + ' QR pictures were linked in ') + (lang !== 'en' && slides === 2 ? 'شريحتين' : cnt(slides)) + L('، وحُذفت الروابط المكتوبة.', '; the written addresses were removed.')
+      : pics > 1 ? L('رُبطت ' + pics + ' صور QR بروابطها وحُذفت الروابط المكتوبة.', pics + ' QR pictures were linked and the written addresses removed.')
+      : L('صُغّرت صورة الـQR ونُقلت إلى الهامش الأيسر وحافتها العلوية في مكانها، وصارت تفتح الرابط عند الضغط عليها، وحُذف الرابط المكتوب.', 'The QR picture was resized onto the left margin, its top edge kept; a click on it opens the address, and the written address was removed.'));
+  } catch (e) { prog(null); say(L('تعذّر: ', 'Could not: ') + errText(e)); }
+  finally { busy = false; lock(); }
+}
+// how many text boxes are selected now (for the options buttons)
+async function selCount() {
+  // an equation box can be reported as another type: every selected object counts except pictures, tables, lines and groups
+  return run(async ctx => { const s = ctx.presentation.getSelectedShapes(); s.load('items/type'); await ctx.sync(); return s.items.filter(x => !['Image', 'Table', 'Line', 'Group', 'Chart', 'SmartArt', 'Media'].includes(x.type)).length; }).catch(() => 0);
+}
+// several selected text boxes become options: in one row, or one under the other; they stay selected afterwards
+async function arrangeSelected(layout) {
+  if (busy || !supported) return;
+  busy = true; lock();
+  await snapOp([await currentId().catch(() => null)].filter(Boolean));
+  let slideId = null;
+  try {
+    slideId = await run(async ctx => {
+      const slides = ctx.presentation.getSelectedSlides(); slides.load('items/id');
+      const shapes = ctx.presentation.getSelectedShapes(); shapes.load('items/name'); await ctx.sync();
+      if (!slides.items.length || !shapes.items.length) return null;
+      shapes.items.forEach(x => { x.name = (x.name || '').replace(/ #ursel$/, '') + ' #ursel'; });
+      await ctx.sync(); return slides.items[0].id;
+    });
+    if (!slideId) return;
+    const pkg = await UR.openPackage(await exportSlide(slideId));
+    const r = UR.arrangeChoices(pkg, layout, mcqDir);
+    if (!r.count) { await clearSel(slideId); say(L('حدّد مربعَي نص أو أكثر.', 'Select two or more text boxes.')); return; }
+    let newId = slideId;
+    if (!(await UQ.apply(slideId, pkg.files.slide, r.xml, exportSlide).catch(() => false))) {
+      newId = await insertAfter(await UR.buildPackage(pkg, r.xml, null), slideId);
+      await deleteSlide(slideId);
+    }
+    await run(async ctx => {
+      ctx.presentation.setSelectedSlides([newId]); await ctx.sync();
+      const sh = ctx.presentation.slides.getItem(newId).shapes; sh.load('items/id,items/name'); await ctx.sync();
+      const sel = sh.items.filter(x => / #ursel$/.test(x.name || ''));
+      // one under the other: by their real heights, each starting on the page grid right after the one above
+      // (the UULA rule for options that follow each other: no empty line between them)
+      if (layout !== 'row' && sel.length > 1) {
+        // each box as wide as its text and a little more (no wrapping; it grows when more is typed), on the right
+        // edge of the page in right-to-left, on the left edge in left-to-right
+        // the real widths of the texts (no wrapping), then all the boxes as wide as the widest and a little more
+        sel.forEach(x => { try { const tf = x.textFrame; tf.wordWrap = false; tf.autoSizeSetting = 'AutoSizeShapeToFitText'; } catch (e) {} });
+        await ctx.sync();
+        sel.forEach(x => x.load('left,top,width,height')); await ctx.sync();
+        const { W: SW } = await getSize(), Mx = 36;
+        const bw = Math.min(SW - 2 * Mx, Math.max(...sel.map(x => x.width)) + 8);
+        sel.forEach(x => { try { x.textFrame.wordWrap = true; } catch (e) {} x.width = bw; x.left = r.dir === 'rtl' ? SW - Mx - bw : Mx; });
+        await ctx.sync();
+        sel.forEach(x => x.load('top,height')); await ctx.sync();
+        const Y0 = 22.58, G = 6.695, snap = y => Y0 + Math.max(0, Math.ceil((y - Y0 - 0.3) / G)) * G;
+        const list = [...sel].sort((a, b) => a.top - b.top);
+        let y = list[0].top;
+        for (const x of list) { x.top = y; y = snap(y + x.height); }
+        await ctx.sync();
+      }
+      sel.forEach(x => { x.name = x.name.replace(/ #ursel$/, ''); }); await ctx.sync();
+      try { ctx.presentation.slides.getItem(newId).setSelectedShapes(sel.map(x => x.id)); await ctx.sync(); } catch (e) {}
+    }).catch(() => {});
+    slideId = null;
+    say((layout === 'row' ? L('رُتّبت ' + r.count + ' خيارات أفقيًا', r.count + ' options arranged in a row') : L('رُتّبت ' + r.count + ' خيارات عموديًا', r.count + ' options arranged in a column'))
+      + (r.dir === 'rtl' ? L('، من اليمين لليسار.', ', right-to-left.') : L('، من اليسار لليمين.', ', left-to-right.')));
+  } catch (e) { if (slideId) await clearSel(slideId); say(L('تعذّر ترتيب الخيارات: ', 'Could not arrange the options: ') + errText(e)); }
+  finally { busy = false; lock(); }
+}
 async function flipSelected(dir) {
   if (busy || !supported) return;
   busy = true; lock();
+  await snapOp([await currentId().catch(() => null)].filter(Boolean));
   let slideId = null;
   try {
     slideId = await run(async ctx => {
@@ -4282,7 +4775,8 @@ const MERGED = [
     { label: 'اختياري', le: 'Choice', dir: true, items: [
       { id: 'mcq', ar: 'خيارات أفقية', en: 'Options in a row', col: 'FF0000', role: 'choice', tpl: 'mcq' },
       { id: 'mcqV', ar: 'خيارات عمودية', en: 'Options in a column', col: 'FF0000', tpl: 'mcqV' },
-      { id: 'correct', ar: 'الخيار الصحيح', en: 'Correct choice', col: '2070DF', role: 'correct' }] }] },
+      { id: 'correct', ar: 'الخيار الصحيح', en: 'Correct choice', col: '2070DF', role: 'correct' },
+      { id: 'ab', ar: 'ⓐ ⓑ', en: 'ⓐ ⓑ circles', col: 'FFFFFF' }] }] },
   { g: 'إطارات', ge: 'Frames', items: [
     { id: 'note', ar: 'ملاحظة', en: 'Note', role: 'note', tpl: 'note' },
     { id: 'quote', ar: 'نص مقتطف', en: 'Quote', role: 'quote', tpl: 'quote' },
@@ -4299,21 +4793,29 @@ const MERGED = [
     { id: 'solTable', ar: 'جدول الحل', en: 'Answer table', col: 'CAD0D8', tpl: 'solTable' },
     { id: 'grid', ar: 'شبكة بيانية', en: 'Graph grid', col: 'D3D8E0', tpl: 'grid' }] },
   { g: 'نهاية الدرس', ge: 'End of lesson', items: [
-    { id: 'practice', ar: 'تدرب وتفوق', en: 'Practice & excel', col: 'EBE6FE', tpl: 'practice' }] }
+    { id: 'practice', ar: 'تدرب وتفوق', en: 'Practice & excel', col: 'EBE6FE', tpl: 'practice' },
+    { id: 'qrlink', ar: 'QR برابط', en: 'Linked QR', col: '1F71DE' }] }
 ];
 const ALL_ITEMS = MERGED.flatMap(g => g.items || g.rows.flatMap(r => r.items));
 const ITEM = Object.fromEntries(ALL_ITEMS.map(x => [x.id, x]));
 function tplName(tid) { const it = ALL_ITEMS.find(x => x.tpl === tid); return it ? [it.ar, it.en] : ['قالب', 'block']; }
+// the tip of a button: one short line (● = something selected, ○ = nothing selected)
+const SHORT_TIP = {
+  qrlink: ['QR ← 1.42×1.65 سم عند الهامش الأيسر + رابط بالضغط · يُحذف النص', 'QR → 1.42×1.65 cm at the left margin + click link · text removed'],
+  ab: ['○ ← مربعا ⓐ ⓑ · ● دوائر مرسومة ← تُستبدل في مكانها', '○ → ⓐ ⓑ boxes · ● drawn circles → replaced in place'],
+  mcq: ['● مربعات ← خيارات في صف (حسب الاتجاه) · ○ ← قالب جديد', '● boxes → options in a row (by direction) · ○ → new block'],
+  mcqV: ['● مربعات ← خيارات عمودية (حسب الاتجاه) · ○ ← قالب جديد', '● boxes → options in a column (by direction) · ○ → new block'],
+  correct: SOL_TIP.correct, answer: SOL_TIP.answer, given: SOL_TIP.given, graph: SOL_TIP.graph,
+  grid: ['● صور ← شبكة بمقاسها · ○ ← شبكة جديدة', '● pictures → grid at their size · ○ → new grid'],
+  cancelled: ['● ← إطار معلّق فوقه · ○ ← إطار بعرض الصفحة', '● → suspended frame over it · ○ → page-wide frame'],
+  practice: ['＋ «تدرب وتفوق» بعد آخر عنصر', '＋ «Practice & excel» after the last object']
+};
 function mergedTip(it) {
-  const own = ROLE_TIP[it.role || it.id];
-  const parts = [];
-  if (it.role && own) parts.push(L('مع تحديد: ', 'With a selection: ') + L(own[0], own[1]));
-  else if (it.role) parts.push(L('حدّد مربعًا ثم اضغط ليتحوّل إلى «' + it.ar + '».', 'Select a box, then press to turn it into «' + it.en + '».'));
-  if (it.tpl === 'grid') parts.push(L('مع تحديد صور: توضع الشبكة مكان كل صورة وبمقاسها. بدون تحديد: تُضاف شبكة جديدة في الأسفل.', 'With pictures selected: the grid takes each picture\'s place and size. Nothing selected: a new grid is added at the bottom.'));
-  else if (it.tpl && it.role) parts.push(L('بدون تحديد: يُضاف «' + it.ar + '» جديد في الأسفل.', 'Nothing selected: a new «' + it.en + '» is added at the bottom.'));
-  else if (it.tpl) parts.push(L('يُضاف «' + it.ar + '» جديد في الأسفل.', 'A new «' + it.en + '» is added at the bottom.'));
-  else parts.push(L('يحتاج تحديد مربع أولًا.', 'Needs a selected box first.'));
-  return parts.join('\n');
+  const t = SHORT_TIP[it.id];
+  if (t) return L(t[0], t[1]);
+  if (it.role && it.tpl) return L('● ← يتحوّل إلى «' + it.ar + '» · ○ ← يُضاف جديد', '● → turned into «' + it.en + '» · ○ → a new one is added');
+  if (it.role) return L('● حدّد ثم اضغط ← «' + it.ar + '»', '● Select, then press → «' + it.en + '»');
+  return L('＋ «' + it.ar + '» تحت آخر عنصر', '＋ «' + it.en + '» under the last object');
 }
 // what is selected now, shown above the list: the next press converts it, or adds a new one
 let selNow = 0;
@@ -4332,8 +4834,13 @@ async function selCheck() {
 async function mergedPress(id) {
   const it = ITEM[id]; if (!it || busy || !supported) return;
   await selCheck();
+  if (id === 'ab') return abPress();
+  if (id === 'qrlink') return qrPress();
+  if ((id === 'mcq' || id === 'mcqV') && (await selCount()) > 1) return arrangeSelected(id === 'mcq' ? 'row' : 'column');
+  if (id === 'mcqV' && selNow === 1) return pinRole('choice');
   if (id === 'cancelled') {
     if (busy) return; busy = true; lock();
+    await snapOp([await currentId().catch(() => null)].filter(Boolean));
     try { say(suspendSay(await suspendSelected())); } catch (e) { say(L('تعذّر: ', 'Could not: ') + errText(e)); }
     finally { busy = false; lock(); }
     return;
@@ -4341,6 +4848,7 @@ async function mergedPress(id) {
   if (it.tpl === 'grid' || it.tpl === 'practice' || !it.role) {
     if (it.tpl) return insertTemplate(it.tpl);
   }
+  if (id === 'correct' && !selNow) return needCorrect();
   if (selNow && it.role) return pinRole(it.role);
   if (it.tpl) return insertTemplate(it.tpl);
   needSel(it);
@@ -4351,7 +4859,7 @@ function needSel(it) {
   const msg = L('حدّد أولًا الكائن الذي تريد تحويله إلى «' + it.ar + '»', 'First select the object to turn into «' + it.en + '»');
   say(msg + '.');
   const h = $('selHint'); if (!h) return;
-  h.dataset.on = 'need'; h.innerHTML = '<b>!</b> ' + msg;
+  h.dataset.on = 'need'; h.innerHTML = msg + ' <b>!</b>';
   clearTimeout(needTimer); needTimer = setTimeout(selPaint, 3500);
 }
 $('roles').addEventListener('click', e => { const b = e.target.closest('.tbtn'); if (b) mergedPress(b.dataset.item); });
@@ -4374,6 +4882,7 @@ async function undoRedo(dir) {
   } catch (e) { say(L('تعذّر: ', 'Could not: ') + errText(e)); }
   finally { busy = false; lock(); }
 }
+$('opUndo').addEventListener('click', undoOp);
 $('undoBtn').addEventListener('click', () => undoRedo(-1));
 $('redoBtn').addEventListener('click', () => undoRedo(1));
 $('solRoles').addEventListener('click', e => { const b = e.target.closest('.tbtn'); if (b) pinRole(b.dataset.role, true); });
@@ -4387,8 +4896,63 @@ async function clearSel(slideId) {
 }
 // solution marks change only the selected objects, in place: no slide is rebuilt, nothing moves
 const QUIET = { answer: '1F71DE', correct: '2070DF', given: null, graph: null };
+// ---------- quick undo: the whole last operation at once ----------
+// before every operation of the tool the slides it may change are copied (by their place in the deck);
+// «تراجع» puts those copies back in their places, so one press undoes the whole operation (not step by step)
+const opStack = [];
+async function snapOp(ids) {
+  if (!ids || !ids.length || !supported || isWord || ids.length > 40) return;   // a very long deck: no copy (too heavy)
+  try {
+    const pos = await run(async ctx => { const sl = ctx.presentation.slides; sl.load('items/id'); await ctx.sync(); return ids.map(id => sl.items.findIndex(x => x.id === id)); });
+    const copies = [];
+    for (let k = 0; k < ids.length; k++) if (pos[k] >= 0) copies.push({ pos: pos[k], b64: await exportSlide(ids[k]) });
+    if (!copies.length) return;
+    opStack.push(copies); if (opStack.length > 10) opStack.shift();
+    opPaint();
+  } catch (e) {}
+}
+function opPaint() { const b = $('opUndo'); if (b) b.disabled = busy || !supported || !opStack.length; }
+async function undoOp() {
+  if (busy || !supported || !opStack.length) return;
+  busy = true; lock();
+  try {
+    const copies = opStack.pop();
+    let back = null;
+    for (const c of copies) {
+      const id = await run(async ctx => { const sl = ctx.presentation.slides; sl.load('items/id'); await ctx.sync(); return sl.items[c.pos] ? sl.items[c.pos].id : null; });
+      if (!id) continue;
+      back = await insertAfter(c.b64, id);
+      await deleteSlide(id);
+    }
+    if (back) await run(async ctx => { ctx.presentation.setSelectedSlides([back]); await ctx.sync(); }).catch(() => {});
+    solSlideId = null; await solLabel().catch(() => {});
+    say(L('رجعت الشريحة كما كانت قبل آخر عملية.', 'The slide is back as it was before the last operation.'));
+  } catch (e) { say(L('تعذّر التراجع: ', 'Could not undo: ') + errText(e)); }
+  finally { busy = false; lock(); }
+}
 // «Undo» / «Redo» of the marks given with the solution buttons (name, text colour, place), in place
 const undoStack = [], redoStack = [];
+// the text colour of every cell of a table (null where PowerPoint can't tell, or the API is missing)
+async function tableCells(ctx, shape) {
+  try {
+    const t = shape.getTable(); t.load('rowCount,columnCount'); await ctx.sync();
+    const cells = [];
+    for (let r = 0; r < t.rowCount; r++) for (let c = 0; c < t.columnCount; c++) {
+      const cell = t.getCellOrNullObject(r, c); cell.load('isNullObject'); cell.font.load('color'); cells.push({ r, c, cell });
+    }
+    await ctx.sync();
+    return cells.filter(x => !x.cell.isNullObject);
+  } catch (e) { return null; }
+}
+async function tableColours(ctx, shape) {
+  const cells = await tableCells(ctx, shape);
+  return cells ? cells.map(x => ({ r: x.r, c: x.c, color: x.cell.font.color || null })) : null;
+}
+async function paintTable(ctx, shape, colour) {
+  const cells = await tableCells(ctx, shape); if (!cells) return false;
+  cells.forEach(x => { try { x.cell.font.color = colour; } catch (e) {} });
+  await ctx.sync(); return true;
+}
 function undoPaint() {
   const u = $('undoBtn'), r = $('redoBtn');
   if (u) u.disabled = busy || !supported || !undoStack.length;
@@ -4400,25 +4964,166 @@ async function snapState(ctx, slide, ids) {
   const list = ids.map(id => sh.items.find(x => x.id === id)).filter(Boolean);
   const fonts = list.map(x => { if (!['TextBox', 'GeometricShape'].includes(x.type)) return null; try { const f = x.textFrame.textRange.font; f.load('color,bold'); return f; } catch (e) { return null; } });
   await ctx.sync();
-  return { slide, items: list.map((x, k) => ({ id: x.id, name: x.name, left: x.left, color: fonts[k] ? fonts[k].color : null, bold: fonts[k] ? fonts[k].bold : null })) };
+  const cells = []; for (const x of list) cells.push(x.type === 'Table' ? await tableColours(ctx, x) : null);
+  return { slide, items: list.map((x, k) => ({ id: x.id, name: x.name, left: x.left, color: fonts[k] ? fonts[k].color : null, bold: fonts[k] ? fonts[k].bold : null, cells: cells[k] })) };
 }
 async function stepMark(dir) {
   const from = dir < 0 ? undoStack : redoStack, to = dir < 0 ? redoStack : undoStack;
   const u = from.pop(); undoPaint(); if (!u) return 0;
   const n = await run(async ctx => {
-    to.push(await snapState(ctx, u.slide, u.items.map(i => i.id)));
+    // a correct choice grouped with its circle: the group is opened first (undo), and made again after (redo)
+    if (u.group) { const sh0 = ctx.presentation.slides.getItem(u.slide).shapes; sh0.load('items/id'); await ctx.sync(); const g = sh0.items.find(x => x.id === u.group); if (g) { try { g.group.ungroup(); await ctx.sync(); } catch (e) {} } }
+    const snap = await snapState(ctx, u.slide, u.items.map(i => i.id));
     const sh = ctx.presentation.slides.getItem(u.slide).shapes; sh.load('items/id'); await ctx.sync();
     let n = 0;
+    if (u.group) snap.regroup = true;
+    // the filled circles of a correct choice: undo takes them away, redo draws them again
+    if (u.added) { for (const a of u.added) { const c = sh.items.find(x => x.id === a.id); if (c) c.delete(); } snap.redraw = u.added.map(a => a.d); }
+    to.push(snap);
+    if (u.redraw) { const made = u.redraw.map(d => ({ c: makeDot(ctx, sh, d), d })); made.forEach(x => x.c.load('id')); await ctx.sync(); snap.added = made.map(x => ({ id: x.c.id, d: x.d })); }
     for (const it of u.items) {
       const s = sh.items.find(x => x.id === it.id); if (!s) continue;
       s.name = it.name; s.left = it.left; n++;
       if (it.color || it.bold != null) { try { const f = s.textFrame.textRange.font; if (it.color) f.color = it.color; if (it.bold != null) f.bold = it.bold; } catch (e) {} }
+      if (it.cells) { try { const t = s.getTable(); for (const c of it.cells) if (c.color) t.getCellOrNullObject(c.r, c.c).font.color = c.color; } catch (e) {} }
     }
-    await ctx.sync(); return n;
+    await ctx.sync();
+    if (u.regroup && snap.added && snap.added.length && u.items.length === 1) {
+      const gid = await groupDot(ctx, sh, u.items[0].id, snap.added[0].id);
+      if (gid) { snap.group = gid; snap.items = snap.items; }
+    }
+    return n;
   });
   undoPaint(); return n;
 }
+// the correct choice, readable in black and white too: its circled letter (ⓐ…ⓩ) gets a filled blue circle over it with
+// the plain letter in white (the circled letter under it turns white). On «Hide solutions» the circle goes (it is a
+// solution) and the letter comes back black, like the other options.
+const DOT_FILL = '#1F71DE';
+// the box and its circle as one group (so they move together); «Show / Hide solutions» handle the group as one choice
+async function groupDot(ctx, shapes, boxId, dotId) {
+  try {
+    const g = shapes.addGroup([boxId, dotId]); g.name = 'UULA:correct UULA CorrectGroup'; g.load('id'); await ctx.sync();
+    return g.id;
+  } catch (e) { return null; }
+}
+function makeDot(ctx, shapes, d) {
+  const c = shapes.addGeometricShape(((PowerPoint.GeometricShapeType || {}).ellipse) || 'Ellipse', { left: d.left, top: d.top, width: d.size, height: d.size });
+  c.name = 'UULA:answer UULA CorrectDot';
+  try { c.fill.setSolidColor(DOT_FILL); } catch (e) {}
+  try { c.lineFormat.visible = false; } catch (e) {}
+  try {
+    const tf = c.textFrame; tf.wordWrap = false; tf.autoSizeSetting = 'AutoSizeNone';
+    tf.leftMargin = 0; tf.rightMargin = 0; tf.topMargin = 0; tf.bottomMargin = 0; tf.verticalAlignment = 'Middle';
+    tf.textRange.text = d.letter;
+    const f = tf.textRange.font; f.color = '#FFFFFF'; f.size = d.font; f.bold = true; if (d.name) f.name = d.name;
+    tf.textRange.paragraphFormat.horizontalAlignment = 'Center';
+  } catch (e) {}
+  return c;
+}
+// the place of the letter is measured, not guessed: a hidden sample box with the same letters, font and size is written
+// off the slide and PowerPoint's own width of it gives where the letter ends (from the start side of the line).
+// Returns null when the letter can't be placed for sure (then the caller highlights the letter in the text instead).
+let dotMeasure = '';
+async function dotCorrect(ctx, shapes, s, slideId) {
+  dotMeasure = '';
+  if (!['TextBox', 'GeometricShape'].includes(s.type)) return null;
+  const tf = s.textFrame, tr = tf.textRange;
+  tr.load('text'); try { tf.load('leftMargin,rightMargin,topMargin,bottomMargin,verticalAlignment'); } catch (e) {} try { tr.paragraphFormat.load('horizontalAlignment'); } catch (e) {}
+  s.load('left,top,width,height'); await ctx.sync();
+  const text = tr.text || '';
+  const first = text.split(/[\r\n\v]/)[0];
+  // the circled letters of the first line; several → the blue one
+  const at = []; for (let i = 0; i < first.length; i++) if (/[ⓐ-ⓩ]/.test(first[i])) at.push(i);
+  if (!at.length) { dotMeasure = 'no letter: ' + JSON.stringify(first.slice(0, 12)); return null; }
+  let idx = at[0];
+  if (at.length > 1) {
+    const subs = at.map(i => { const x = tr.getSubstring(i, 1); try { x.font.load('color'); } catch (e) {} return x; });
+    await ctx.sync();
+    const blue = c => { const h = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!h) return false; const v = parseInt(h[1], 16), r = v >> 16, b = v & 255; return b > 150 && r < 120 && b - r > 60; };
+    const k = subs.findIndex(x => { try { return blue(x.font.color); } catch (e) { return false; } });
+    if (k < 0) { dotMeasure = 'no blue letter'; return null; }
+    idx = at[k];
+  }
+  const sub = tr.getSubstring(idx, 1); try { sub.font.load('size,name'); } catch (e) {} await ctx.sync();
+  const fs = sub.font.size || 12, fname = sub.font.name || null;
+  // the two samples: the line up to the letter (included), and the letter alone
+  const sample = str => {
+    const t = shapes.addTextBox(str, { left: -3000, top: -3000, width: 10, height: 10 });
+    try { const f = t.textFrame; f.wordWrap = false; f.autoSizeSetting = 'AutoSizeShapeToFitText'; f.leftMargin = 0; f.rightMargin = 0; f.topMargin = 0; f.bottomMargin = 0; const ft = f.textRange.font; ft.size = fs; if (fname) ft.name = fname; } catch (e) {}
+    return t;
+  };
+  // PowerPoint keeps a sample box at a minimum size and adds room around it: every sample is made long (ten more
+  // letters after it) and the sizes are taken by difference — ten letters vs eleven (one letter), two lines vs three
+  const L1 = first[idx], TEN = L1.repeat(10);
+  const pre = sample(first.slice(0, idx + 1) + TEN), ten = sample(TEN), eleven = sample(TEN + L1), r2 = sample(TEN + '\n' + TEN), r3 = sample(TEN + '\n' + TEN + '\n' + TEN);
+  await ctx.sync();
+  [pre, ten, eleven, r2, r3].forEach(x => x.load('width,height')); await ctx.sync();
+  const g = eleven.width - ten.width, lh = r3.height - r2.height;
+  const wPre = pre.width - ten.width;                  // the line up to the letter (included)
+  [pre, ten, eleven, r2, r3].forEach(x => x.delete()); await ctx.sync();
+  // the sizes did not follow the text: not sure → the other way
+  dotMeasure = 'g=' + g.toFixed(1) + ' lh=' + lh.toFixed(1) + ' pre=' + wPre.toFixed(1) + ' fs=' + fs;
+  // (the circled letter's advance is wide in the Mac fonts — about 1.65 × the size — so only absurd values are refused)
+  if (!(g > fs * 0.4 && g < fs * 3 && lh > fs * 0.6 && lh < fs * 4 && wPre >= g - 0.5)) return null;
+  const gw = g, pad = 0;
+  // the start side of the line: right for Arabic text (or a right-to-left mark), left otherwise
+  const rtl = /^[\s]*‏/.test(first) || (/[؀-ۿ]/.test(text) && !/^[\s]*‎/.test(first));
+  const al = tr.paragraphFormat.horizontalAlignment;
+  const lm = tf.leftMargin || 0, rm = tf.rightMargin || 0, tm = tf.topMargin || 0, bm = tf.bottomMargin || 0;
+  // the paragraph's own margins (marL / indent) and alignment, and the box insets, read from the slide itself
+  let geo = null;
+  try {
+    const nm0 = s.name; s.name = nm0 + ' #urdot'; await ctx.sync();
+    const ex = ctx.presentation.slides.getItem(slideId).exportAsBase64(); await ctx.sync();
+    s.name = nm0; await ctx.sync();
+    const pkg = await UR.openPackage(ex.value), doc = UR.parseXml(pkg.files.slide), A = UR.NS.a, P = UR.NS.p;
+    const nv = [...doc.getElementsByTagNameNS(P, 'cNvPr')].find(n => / #urdot$/.test(n.getAttribute('name') || ''));
+    const sp = nv && nv.parentNode && nv.parentNode.parentNode;
+    if (sp) {
+      const bp = sp.getElementsByTagNameNS(A, 'bodyPr')[0], p0 = sp.getElementsByTagNameNS(A, 'p')[0], pr = p0 && [...p0.children].find(c => c.localName === 'pPr');
+      const at = (el, a, d) => el && el.hasAttribute(a) ? +el.getAttribute(a) : d;
+      geo = { lIns: at(bp, 'lIns', 91440) / 12700, rIns: at(bp, 'rIns', 91440) / 12700, tIns: at(bp, 'tIns', 45720) / 12700, bIns: at(bp, 'bIns', 45720) / 12700,
+        marL: at(pr, 'marL', 0) / 12700, indent: at(pr, 'indent', 0) / 12700, algn: pr && pr.getAttribute('algn') || null, rtl: pr && pr.getAttribute('rtl') === '1' };
+    }
+  } catch (e) { geo = null; }
+  const RTL = geo ? (geo.rtl || (geo.algn === 'r' && rtl)) : rtl;
+  const L0 = geo ? geo.lIns : lm, R0 = geo ? geo.rIns : rm, T0 = geo ? geo.tIns : tm, B0 = geo ? geo.bIns : bm;
+  // the line starts after the paragraph margin and the first-line indent (on the right for right-to-left)
+  const inStart = geo ? geo.marL + geo.indent : 0;
+  const atStart = geo ? (RTL ? geo.algn !== 'l' && geo.algn !== 'ctr' : geo.algn !== 'r' && geo.algn !== 'ctr') : al !== 'Center';
+  let cx;
+  // the circle of the glyph sits at the start of its advance (the rest of the advance is room after it):
+  // its centre is half a font size after the text before it
+  const off = (wPre - gw) + fs * 0.55;
+  if (atStart) cx = RTL ? s.left + s.width - R0 - inStart - off : s.left + L0 + inStart + off;
+  else {
+    const all = sample(first + TEN), t2 = sample(TEN); await ctx.sync(); all.load('width'); t2.load('width'); await ctx.sync(); const wl = all.width - t2.width; all.delete(); t2.delete(); await ctx.sync();
+    const inner0 = s.left + L0 + (RTL ? 0 : inStart), inner1 = s.left + s.width - R0 - (RTL ? inStart : 0);
+    const lineL = (geo ? geo.algn === 'ctr' : al === 'Center') ? (inner0 + inner1) / 2 - wl / 2 : RTL ? inner0 : inner1 - wl;
+    cx = RTL ? lineL + wl - off : lineL + off;
+  }
+  const lines0 = text.split(/[\r\n\v]/).length;
+  // one line in its box: the line is the box minus its insets (exact); otherwise the measured line height
+  const lineH = lines0 === 1 && s.height - T0 - B0 > fs * 0.6 ? Math.min(lh, s.height - T0 - B0) : lh;
+  const va0 = tf.verticalAlignment;
+  const top0 = va0 === 'Middle' && lines0 === 1 ? s.top + (s.height - lineH) / 2 : va0 === 'Bottom' && lines0 === 1 ? s.top + s.height - B0 - lineH : s.top + T0;
+  const cyM = top0 + lineH * 0.5;
+  const cy = cyM;
+  // the circle drawn in the glyph is about the size of the font (its advance has room on both sides)
+  const dia = Math.round(fs * 1.02 * 10) / 10;
+  // already done (pressed twice): one circle is enough
+  const all = shapes; all.load('items/name,items/left,items/top,items/width,items/height'); await ctx.sync();
+  if (all.items.some(x => /UULA CorrectDot/.test(x.name || '') && Math.abs(x.left + x.width / 2 - cx) < dia / 2 && Math.abs(x.top + x.height / 2 - cy) < dia / 2)) return { id: null };
+  sub.font.color = '#FFFFFF';
+  const d = { left: Math.round((cx - dia / 2) * 10) / 10, top: Math.round((cy - dia / 2) * 10) / 10, size: dia, font: Math.round(fs * 0.95 * 2) / 2, letter: String.fromCharCode(first.charCodeAt(idx) - 0x24D0 + 97), name: null };
+  const c = makeDot(ctx, shapes, d);
+  c.load('id'); await ctx.sync();
+  return { id: c.id, d };
+}
+let fillAfter = false;
 async function quietMark(role, keepColour) {
+  fillAfter = false;
   const id = await currentId();
   const hiddenNow = (role === 'answer' || role === 'graph') && await slideSolHidden(id);
   const W = hiddenNow ? (await getSize()).W : 0;
@@ -4429,13 +5134,19 @@ async function quietMark(role, keepColour) {
     // what they were, for «Undo»
     const fonts = sel.map(x => { if (!['TextBox', 'GeometricShape'].includes(x.type)) return null; try { const f = x.textFrame.textRange.font; f.load('color,bold'); return f; } catch (e) { return null; } });
     sel.forEach(x => x.load('id')); await ctx.sync();
-    undoStack.push({ slide: id, items: sel.map((x, k) => ({ id: x.id, name: x.name, left: x.left, color: fonts[k] ? fonts[k].color : null, bold: fonts[k] ? fonts[k].bold : null })) });
+    // a table marked as (part of) a solution: its text turns solution blue at once
+    const blueTable = role === 'answer';
+    const cells = []; for (const x of sel) cells.push(blueTable && x.type === 'Table' ? await tableColours(ctx, x) : null);
+    undoStack.push({ slide: id, items: sel.map((x, k) => ({ id: x.id, name: x.name, left: x.left, color: fonts[k] ? fonts[k].color : null, bold: fonts[k] ? fonts[k].bold : null, cells: cells[k] })) });
     if (undoStack.length > 30) undoStack.shift();
     redoStack.length = 0;
     undoPaint();
     let all = null;
     if (hiddenNow) { all = ctx.presentation.slides.getItem(id).shapes; all.load('items/name,items/left'); await ctx.sync(); }
-    const base = n => (n || '').replace(/ #ursel$/, '').replace(/^UULA Sol(Hidden|View) /, '').replace(/^UULA:[a-z]+\s*/, '');
+    const base = n => (n || '').replace(/ #ursel$/, '').replace(/ #g-\w+$/, '').replace(/^UULA Sol(Hidden|View) /, '').replace(/^UULA:[a-z]+\s*/, '');
+    // several objects marked «حل بياني» together: one tag, so they get one grid over all of them
+    const gTag = role === 'graph' && sel.length > 1 ? ' #g-' + Date.now().toString(36).slice(-5) : '';
+    const gAll = [];
     for (const s of sel) {
       if (hiddenNow && /^UULA SolView /.test(s.name || '')) {
         // the student's copy of a question still showing part of a solution: the copy goes, its original (kept aside) is now a solution
@@ -4443,14 +5154,36 @@ async function quietMark(role, keepColour) {
         if (orig) orig.name = 'UULA SolHidden UULA:answer ' + b;
         s.delete(); continue;
       }
-      s.name = 'UULA:' + role + ' ' + base(s.name);
+      s.name = 'UULA:' + role + ' ' + base(s.name) + gTag;
+      if (blueTable && s.type === 'Table') await paintTable(ctx, s, '#' + (QUIET.answer || '1F71DE'));
       if (QUIET[role] && !keepColour && ['TextBox', 'GeometricShape'].includes(s.type)) {
         try { const f = s.textFrame.textRange.font; f.color = '#' + QUIET[role]; if (role === 'correct') f.bold = true; } catch (e) {}
       }
+      // the correct choice: its circled letter is filled in the text itself right after (see fillSlide)
+      if (role === 'correct' && ['TextBox', 'GeometricShape'].includes(s.type)) {
+        await ctx.sync();
+        const dot = await dotCorrect(ctx, ctx.presentation.slides.getItem(id).shapes, s, id).catch(e => { dotMeasure = (dotMeasure ? dotMeasure + ' ' : '') + 'err: ' + errText(e); return null; });
+        if (dot && dot.id) {
+          const u = undoStack[undoStack.length - 1];
+          (u.added = u.added || []).push(dot);
+          if (sel.length === 1) { const gid = await groupDot(ctx, ctx.presentation.slides.getItem(id).shapes, s.id, dot.id); if (gid) u.group = gid; }
+        }
+        // the place could not be measured: the letter is highlighted in the text instead (see fillSlide)
+        if (!dot) { s.name = s.name + ' #urfill'; fillAfter = true; }
+      }
       // the solutions of this slide are hidden now: this one goes aside too, and «Show solutions» brings it back
       // (a graph leaves the empty grid in its place)
+      if (hiddenNow && role === 'graph' && gTag) { gAll.push(s); continue; }
       if (hiddenNow && role === 'graph') { await ctx.sync(); await gridOverShape(ctx, ctx.presentation.slides.getItem(id).shapes, s, W, []); continue; }
       if (hiddenNow) { s.name = 'UULA SolHidden ' + s.name; s.left = s.left + 3 * W; }
+    }
+    if (gAll.length) {
+      // one grid over all of them, then each goes aside
+      gAll.forEach(x => x.load('left,top,width,height,name')); await ctx.sync();
+      const x0 = Math.min(...gAll.map(x => x.left)), y0 = Math.min(...gAll.map(x => x.top));
+      const x1 = Math.max(...gAll.map(x => x.left + x.width)), y1 = Math.max(...gAll.map(x => x.top + x.height));
+      await gridOverShape(ctx, ctx.presentation.slides.getItem(id).shapes, { name: gAll[0].name, left: x0, top: y0, width: x1 - x0, height: y1 - y0 }, W, []);
+      gAll.forEach(x => { x.name = 'UULA SolHidden ' + x.name; x.left = x.left + 3 * W; });
     }
     await ctx.sync();
     return hiddenNow ? -sel.length : sel.length;
@@ -4505,9 +5238,59 @@ async function suspendSelected() {
     return { n, failed: failed.filter(f => f !== 'frame' && f !== 'corners') };
   });
 }
+// fill the correct choices of one slide (in place when possible, otherwise the slide is rebuilt); returns the result
+async function fillSlide(id, all) {
+  const pkg = await UR.openPackage(await exportSlide(id));
+  const r = UR.fillCorrect(pkg, all);
+  if (!r.count && !r.dots && !/ #urfill/.test(pkg.files.slide)) return Object.assign(r, { id });
+  // the highlight behind a letter can't be set in place by the PowerPoint API: the slide is rebuilt
+  const newId = await insertAfter(await UR.buildPackage(pkg, r.xml, null), id);
+  await deleteSlide(id);
+  await run(async ctx => { ctx.presentation.setSelectedSlides([newId]); await ctx.sync(); }).catch(() => {});
+  return Object.assign(r, { id: newId });
+}
+// «الخيار الصحيح» with nothing selected: a clear message (the hint line above the list too)
+function needCorrect() {
+  const msg = L('حدّد الخيار الصحيح أولًا', 'Select the correct choice first');
+  say(msg + '.');
+  const h = $('selHint'); if (!h) return;
+  h.dataset.on = 'need'; h.innerHTML = msg + ' <b>!</b>';
+  clearTimeout(needTimer); needTimer = setTimeout(selPaint, 3500);
+}
+// (kept, not on a button now) every choice marked correct before (or whose circled letter is blue) on the
+// selected slides gets its filled circle, all at once
+async function correctAll() {
+  if (busy || !supported) return;
+  busy = true; lock(); res.innerHTML = '';
+  const ids = await selIds().catch(() => []);
+  await snapOp(ids);
+  try {
+    if (!ids.length) { say(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
+    let done = 0, slides = 0, skipped = 0;
+    const keep = [];
+    for (let k = 0; k < ids.length; k++) {
+      prog(k / ids.length);
+      const r = await fillSlide(ids[k], true).catch(e => { line('err', '✗ ' + esc(errText(e))); return { count: 0, skipped: 0, id: ids[k] }; });
+      keep.push(r.id || ids[k]); skipped += r.skipped || 0;
+      if (r.count) { done += r.count; slides++; }
+    }
+    prog(null);
+    await run(async ctx => { ctx.presentation.setSelectedSlides(keep); await ctx.sync(); }).catch(() => {});
+    if (skipped) line('warn', L('• خيارات مميزة كصحيحة لم أعرف أي حرف فيها هو الصحيح (أكثر من حرف بنفس اللون): ', '• Choices marked correct where the right letter is unclear (several letters of one colour): ') + skipped + '.');
+    const q = done === 1 ? 'سؤال واحد' : done === 2 ? 'سؤالين' : done <= 10 ? done + ' أسئلة' : done + ' سؤالًا';
+    say(done ? L('ظُلّل حرف الإجابة الصحيحة في ' + q + (ids.length > 1 ? '، في ' + (slides === 2 ? 'شريحتين' : cnt(slides)) : '') + '.', 'The correct letter was highlighted in ' + done + ' questions' + (ids.length > 1 ? ', in ' + cnt(slides) : '') + '.')
+      : L('لم أجد خيارات مميزة كصحيحة (أو حرفها أزرق) بحرف غير مظلّل. لتمييز خيار: حدّده ثم اضغط الزر.', 'No choice marked correct (or with a blue letter) left unhighlighted. To mark one: select it, then press the button.'));
+  } catch (e) { say(L('تعذّر: ', 'Could not: ') + errText(e)); }
+  finally { busy = false; lock(); }
+}
 async function pinRole(role, keepColour) {
   if (busy || !supported) return;
+  if (role === 'correct') {
+    const n = await run(async ctx => { const ss = ctx.presentation.getSelectedShapes(); ss.load('items'); await ctx.sync(); return ss.items.length; }).catch(() => 0);
+    if (!n) return needCorrect();
+  }
   busy = true; lock(); rsay('');
+  await snapOp([await currentId().catch(() => null)].filter(Boolean));
   if (role === 'cancelled') {
     try { rsay(suspendSay(await suspendSelected())); }
     catch (e) { rsay(L('تعذّر: ', 'Could not: ') + errText(e)); }
@@ -4516,12 +5299,14 @@ async function pinRole(role, keepColour) {
   }
   if (role in QUIET) {
     try {
-      const n = await quietMark(role, keepColour);
+      let n = await quietMark(role, keepColour);
+      if (fillAfter) { const id0 = await currentId().catch(() => null); if (id0) { await fillSlide(id0, false).catch(() => null); undoStack.length = 0; redoStack.length = 0; undoPaint(); } }
+      if (fillAfter) { rsay(L('تعذّر قياس مكان الحرف، فظُلّل بدل الدائرة.', 'The letter could not be measured, so it was highlighted instead.') + (dotMeasure ? ' [' + dotMeasure + ']' : '')); return; }
       if (n < 0 && role === 'graph') { rsay(L('عُلِّم كحل بياني ووُضعت مكانه الشبكة الفارغة، لأن حلول الشريحة مخفية الآن. يرجع مع «إظهار الحلول».', 'Marked as a graph solution and replaced by the empty grid, since the slide\'s solutions are hidden now. «Show solutions» brings it back.')); return; }
       if (n < 0) { rsay(L('عُلِّم كحل وأُخفي، لأن حلول الشريحة مخفية الآن. يظهر مع «إظهار الحلول».', 'Marked as a solution and hidden, since the slide\'s solutions are hidden now. «Show solutions» brings it back.')); return; }
       rsay(!n ? L('حدّد أولًا الكائن الذي تريد تمييزه.', 'First select the object to mark.')
         : role === 'given' ? L('عُلِّم كجزء من السؤال: يبقى ظاهرًا عند إخفاء الحلول.', 'Marked as part of the question: it stays when solutions are hidden.')
-        : role === 'correct' ? (keepColour ? L('عُلِّم كخيار صحيح: يتحول للأسود عند إخفاء الحلول.', 'Marked as the correct choice: it turns black when solutions are hidden.') : L('عُلِّم كخيار صحيح (أزرق عريض): يتحول للأسود عند إخفاء الحلول.', 'Marked as the correct choice (bold blue): it turns black when solutions are hidden.'))
+        : role === 'correct' ? L('عُلِّم كخيار صحيح: صار حرفه دائرة مملوءة تظهر حتى في الطباعة بالأبيض والأسود، ويعود حرفًا عاديًا عند إخفاء الحلول.', 'Marked as the correct choice: its letter is now white on a blue highlight, clear even in black-and-white print; it turns back to a plain letter when solutions are hidden.')
         : role === 'graph' ? L('عُلِّم كحل بياني: تحل مكانه شبكة فارغة عند إخفاء الحلول.', 'Marked as a graph solution: an empty grid takes its place when solutions are hidden.')
         : keepColour ? L('عُلِّم كحل: يُخفى عند إخفاء الحلول.', 'Marked as a solution: it is hidden when solutions are hidden.') : L('عُلِّم كحل (أزرق): يُخفى عند إخفاء الحلول.', 'Marked as a solution (blue): it is hidden when solutions are hidden.'));
     } catch (e) { rsay(L('تعذّر التمييز: ', 'Could not mark: ') + errText(e)); }
@@ -4608,13 +5393,14 @@ async function pinRole(role, keepColour) {
 }
 
 // ---------- vertical spacing only ----------
-async function spaceSlide(id) {
+// only: the ids of the selected objects (two or more) — then the gaps are set between those only, the rest stays
+async function spaceSlide(id, only) {
   const { W, H } = await getSize();
   return run(async ctx => {
     const sh = ctx.presentation.slides.getItem(id).shapes;
-    sh.load('items/name,items/type,items/left,items/top,items/width,items/height'); await ctx.sync();
+    sh.load('items/id,items/name,items/type,items/left,items/top,items/width,items/height'); await ctx.sync();
     // text boxes take the height of their text (so the gaps are real)
-    for (const s of sh.items) if (s.type === 'TextBox') { try { s.textFrame.autoSizeSetting = 'AutoSizeShapeToFitText'; } catch (e) {} }
+    for (const s of sh.items) if (s.type === 'TextBox' && (!only || only.includes(s.id))) { try { s.textFrame.autoSizeSetting = 'AutoSizeShapeToFitText'; } catch (e) {} }
     await ctx.sync();
     const fills = sh.items.map(s => { try { s.fill.load('type'); return s.fill; } catch (e) { return null; } });
     sh.items.forEach(s => s.load('top,height'));
@@ -4626,53 +5412,97 @@ async function spaceSlide(id) {
       const box = (s.type === 'GeometricShape' && solid && s.width > W * 0.5) || /Container$/.test(nm);
       return { key: k, x: s.left * PT, y: s.top * PT, w: s.width * PT, h: s.height * PT, fixed, box };
     });
-    const mv = UR.spacing(rects, W * PT, H * PT);
-    let moved = 0, low = 0;
+    const mine = only ? rects.filter(r => only.includes(sh.items[r.key].id)) : rects;
+    const mv = UR.spacing(mine, W * PT, H * PT, !only);
+    // with a selection, the others stay where they are but still count: a selected object that would land on one of
+    // them goes under it (one grid row lower, on the page grid), and the selected ones after it follow by as much
+    if (only) {
+      const others = rects.filter(r => !mine.includes(r) && !r.fixed);
+      const ROWE = 2 * 6.695 * PT, Y0 = 22.58 * PT, snap = y => Y0 + Math.ceil((y - Y0 - 0.3 * PT) / ROWE * 2) * ROWE / 2;
+      const placed = mine.map(r => ({ r, y: mv[r.key] && mv[r.key].y != null ? mv[r.key].y : r.y, h: mv[r.key] && mv[r.key].h != null ? mv[r.key].h : r.h })).sort((a, b) => a.y - b.y);
+      let push = 0;
+      for (const p of placed) {
+        p.y += push;
+        for (let guard = 0; guard < 20; guard++) {
+          const hit = others.find(o => o.x < p.r.x + p.r.w - PT && o.x + o.w > p.r.x + PT && o.y < p.y + p.h - PT && o.y + o.h > p.y + PT);
+          if (!hit) break;
+          const ny = snap(hit.y + hit.h + ROWE); push += ny - p.y; p.y = ny;
+        }
+        mv[p.r.key] = Object.assign(mv[p.r.key] || {}, { y: p.y });
+      }
+    }
+    // the rule: the content must fit between the top of the page and its bottom limit — if it can't, nothing moves
+    let low = 0;
+    for (const r of mine) if (!r.fixed) { const m = mv[r.key] || {}; low = Math.max(low, (m.y != null ? m.y : r.y) + (m.h != null ? m.h : r.h)); }
+    if (low > (H - 54) * PT + PT) return { status: 'big', moved: 0 };
+    let moved = 0;
     for (const [k, m] of Object.entries(mv)) {
       const s = sh.items[+k];
       if (m.y != null && Math.abs(m.y / PT - s.top) > 0.2) { s.top = m.y / PT; moved++; }
       if (m.h != null) s.height = m.h / PT;
-      low = Math.max(low, (m.y != null ? m.y : rects[+k].y) + (m.h != null ? m.h : rects[+k].h));
     }
     await ctx.sync();
-    return { moved, over: low > (H - 54) * PT + PT };
-  });
+    return { status: 'ok', moved };
+  }).then(async r => { await frameTop(id); return r; });
 }
-// distribute: after the gaps are fixed, the free space at the bottom of the page is shared out under the questions
-// (room for the student to write), as long as there is room; the first question keeps its place
-async function distributeSlide(id) {
-  await spaceSlide(id);
+// distribute: after the gaps are fixed, the whole page is used — the content is cut into bands (objects that overlap in
+// height stay together, so a box keeps its content and a figure stays beside its question), the first band goes up to the
+// top margin and the free space (top, middle, bottom) is shared out equally under every band, in whole page-grid lines.
+// Nothing is resized or restyled: whole bands only move down. With a selection only the selected objects move, inside the
+// room between the first of them and the next unselected object under them.
+async function distributeSlide(id, only) {
+  if ((await spaceSlide(id, only)).status === 'big') return { status: 'big' };
   const { W, H } = await getSize();
-  const flags = UR.questionFlags(await UR.openPackage(await exportSlide(id)));
   return run(async ctx => {
     const sh = ctx.presentation.slides.getItem(id).shapes;
-    sh.load('items/name,items/left,items/top,items/width,items/height'); await ctx.sync();
-    const lim = H - 54, G2 = 13.39;
-    const free = sh.items.map((s, k) => ({ s, k, q: !!flags[k],
-      fixed: /^UULA (Footer|Watermark)|^CustomPageNumber_/.test(s.name || '') || s.top >= lim || s.left + s.width <= 0 || s.left >= W || s.top + s.height <= 0 || (s.width > W * 0.85 && s.height > H * 0.6) })).filter(o => !o.fixed);
+    sh.load('items/id,items/name,items/left,items/top,items/width,items/height'); await ctx.sync();
+    const lim = H - 54, G2 = 13.39, Y0 = 22.58;
+    const isFixed = s => /^UULA (Footer|Watermark)|^CustomPageNumber_/.test(s.name || '') || s.top >= lim || s.left + s.width <= 0 || s.left >= W || s.top + s.height <= 0 || (s.width > W * 0.85 && s.height > H * 0.6);
+    const all = sh.items.filter(s => !isFixed(s));
+    const free = all.filter(s => !only || only.includes(s.id));
     if (!free.length) return { status: 'none' };
-    const bottom = Math.max(...free.map(o => o.s.top + o.s.height));
-    // the question starts (one per row)
-    const tops = [];
-    for (const o of free.filter(o => o.q).sort((a, b) => a.s.top - b.s.top)) {
-      // the row of the question starts with whatever sits beside it (its figure can begin a little higher)
-      const q0 = o.s.top, q1 = o.s.top + o.s.height;
-      const row = free.filter(x => x.s.top < q1 && x.s.top + x.s.height > q0 && x.s.top >= q0 - 3 * G2 && x.s.height < (lim - 30));
-      const t = Math.min(q0, ...row.map(x => x.s.top));
-      if (!tops.length || t - tops[tops.length - 1] > G2) tops.push(t);
+    // bands
+    const bands = [];
+    for (const s of free.slice().sort((a, b) => a.top - b.top)) {
+      const b = bands[bands.length - 1];
+      if (b && s.top < b.bottom - 0.5) { b.items.push(s); b.bottom = Math.max(b.bottom, s.top + s.height); }
+      else bands.push({ top: s.top, bottom: s.top + s.height, items: [s] });
     }
-    if (tops.length < 2) return { status: tops.length ? 'one' : 'noq' };
-    const room = lim - bottom - G2;
-    // each question gets the same extra room under it, in whole lines; the last one's share stays at the bottom of the page
-    const share = Math.floor(room / tops.length / G2) * G2;
-    if (share < G2) return { status: 'full' };
-    for (const o of free) {
-      const n = tops.slice(1).filter(t => o.s.top >= t - 0.5).length;
-      if (n) o.s.top = o.s.top + n * share;
+    // the room: from the top margin (or, with a selection, from the first selected object) down to the footer,
+    // or to the first unselected object that sits under the selection
+    let top = only ? bands[0].top : Math.min(bands[0].top, Y0), floor = lim - G2 / 2;
+    // something fixed at the top of the page (a header) keeps its place: the content starts under it
+    if (!only) for (const s of sh.items) if (isFixed(s) && s.top < bands[0].top && s.top + s.height > top && s.top + s.height <= bands[0].top && s.left < W && s.left + s.width > 0 && s.top < lim) top = s.top + s.height + G2;
+    if (only) {
+      const last = bands[bands.length - 1].bottom;
+      const under = all.filter(s => !only.includes(s.id) && s.top >= last - 0.5).map(s => s.top);
+      if (under.length) floor = Math.min(...under) - G2;
     }
+    const lift = Math.max(0, bands[0].top - top);
+    const room = floor - (bands[bands.length - 1].bottom - lift);
+    // the free space goes into the gaps between the parts (the last part ends at the bottom of the room), in half
+    // page-grid steps; only real gaps get it (a question and the next one, a question and its options…), not lines
+    // that sit tight together (the options of one question), so the look of each part stays as it is
+    const G = G2 / 2, units = Math.max(0, Math.floor((room + 0.3) / G));
+    const gaps = bands.slice(0, -1).map((b, k) => ({ k, g: bands[k + 1].top - b.bottom }));
+    let cand = gaps.filter(x => x.g >= G2 * 0.75);
+    if (!cand.length) cand = gaps;
+    if (lift < 0.5 && (!cand.length || units < 1)) return { status: 'full' };
+    const add = new Array(bands.length).fill(0);
+    if (cand.length) {
+      const per = Math.floor(units / cand.length); let rem = units - per * cand.length;
+      cand.forEach(x => { add[x.k] = per; });
+      // what is left over goes to the widest gaps first (between questions rather than inside one)
+      for (const x of cand.slice().sort((p, q) => q.g - p.g || p.k - q.k)) { if (rem <= 0) break; add[x.k]++; rem--; }
+    }
+    // too little room for a half step in every gap: every gap gets the same small share instead (fair before on-grid)
+    const step = cand.length && units < cand.length ? Math.max(0, room) / cand.length / G : 1;
+    if (step !== 1) cand.forEach(x => { add[x.k] = 1; });
+    let dy = -lift;
+    bands.forEach((b, k) => { if (Math.abs(dy) > 0.2) b.items.forEach(s => { s.top = s.top + dy; }); dy += add[k] * G * step; });
     await ctx.sync();
-    return { status: 'ok', lines: Math.round(share / G2) };
-  });
+    return { status: 'ok', pts: Math.round(units * G), gaps: cand.length };
+  }).then(async r => { await frameTop(id); return r; });
 }
 // horizontal: to the right / left margin (selected objects only, if any are selected on the current slide)
 let hMode = load('ur-halign', 'auto');
@@ -4697,35 +5527,41 @@ async function alignSlide(id, mode, useSel) {
     });
     const only = selIds.length ? sh.items.map((s, k) => selIds.includes(s.id) ? k : -1).filter(k => k >= 0) : null;
     const mv = UR.align(rects, W * PT, mode, only);
-    for (const [k, m] of Object.entries(mv)) sh.items[+k].left = m.x / PT;
+    for (const [k, m] of Object.entries(mv)) { if (m.w != null) sh.items[+k].width = m.w / PT; if (m.x != null) sh.items[+k].left = m.x / PT; }
     await ctx.sync();
     return Object.keys(mv).length;
-  });
+  }).then(async r => { await frameTop(id); return r; });
 }
 async function spacingRun(kind) {
   if (busy || !supported) return;
   busy = true; lock(); res.innerHTML = '';
+  await snapOp(await targetIds().catch(() => []));
   try {
     const ids = await targetIds();
     if (!ids.length) { say(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
     const over = [], skipped = [], spread = [];
+    // two or more objects selected: only those are spaced (vertical, distribute and horizontal alike)
+    const only = await run(async ctx => { const ss = ctx.presentation.getSelectedShapes(); ss.load('items/id'); await ctx.sync(); return ss.items.map(x => x.id); }).catch(() => []);
+    const sel = only.length > 1 ? only : null;
     for (let k = 0; k < ids.length; k++) {
       prog(k / ids.length); say(L('تنسيق المسافات ', 'Spacing ') + (k + 1) + L(' من ', ' of ') + ids.length + '…');
       try {
-        if (kind === 'v') { const r = await spaceSlide(ids[k]); if (r.over) over.push(ids[k]); }
-        else if (kind === 'd') { const r = await distributeSlide(ids[k]); if (r.status !== 'ok') skipped.push({ id: ids[k], why: r.status }); else spread.push(r.lines); }
+        if (kind === 'v') { const r = await spaceSlide(ids[k], sel); if (r.status === 'big') over.push(ids[k]); }
+        else if (kind === 'd') { const r = await distributeSlide(ids[k], sel); if (r.status === 'big') over.push(ids[k]); else if (r.status !== 'ok') skipped.push({ id: ids[k], why: r.status }); else spread.push(r.pts); }
         else await alignSlide(ids[k], hMode, scope === 'cur');
       } catch (e) { line('err', '✗ ' + esc(errText(e))); }
     }
     prog(null);
-    if (over.length) { const all = await allIds(); line('warn', L('• المحتوى أطول من الصفحة: ', '• Longer than the page: ') + slideLinks(over, i => all.indexOf(i) + 1)); }
+    const BIG = L('كمية المحتوى أكبر من حجم الشريحة، فلم يتحرك شيء', 'There is more content than the slide can hold, so nothing moved');
+    if (over.length && ids.length > 1) { const all = await allIds(); line('warn', '• ' + BIG + ': ' + slideLinks(over, i => all.indexOf(i) + 1)); }
+    if (over.length && over.length === ids.length) { say(BIG + '.'); return; }
     if (kind === 'd') {
       const all = await allIds(), num = i => all.indexOf(i) + 1;
-      if (spread.length) line('ok', L('✓ وُزّعت المساحة تحت الأسئلة (' + Math.min(...spread) + (Math.max(...spread) !== Math.min(...spread) ? '–' + Math.max(...spread) : '') + ' سطر إضافي لكل سؤال).', '✓ The free space was shared under the questions (' + Math.min(...spread) + '+ extra lines each).'));
-      const why = { full: L('لا توجد مساحة كافية', 'no room left'), one: L('سؤال واحد فقط، والمساحة تحته أصلًا', 'only one question, the space is already under it'), noq: L('لا توجد أسئلة', 'no questions'), none: L('فارغة', 'empty') };
-      for (const w of ['full', 'one', 'noq', 'none']) { const list = skipped.filter(x => x.why === w).map(x => x.id); if (list.length) line('', '• ' + why[w] + ': ' + slideLinks(list, num)); }
+      if (spread.length) line('ok', L('✓ وُزّعت المساحة الفارغة بالتساوي على المسافات بين أجزاء الشريحة.', '✓ The free space was shared out evenly between the parts of the slide.'));
+      const why = { full: L('لا توجد مساحة فارغة', 'no free space'), none: L('فارغة', 'empty') };
+      for (const w of ['full', 'none']) { const list = skipped.filter(x => x.why === w).map(x => x.id); if (list.length) line('', '• ' + why[w] + ': ' + slideLinks(list, num)); }
     }
-    say(L('تم تنسيق المسافات.', 'Spacing done.'));
+    say(sel ? L('تم تنسيق المسافات بين ' + sel.length + ' عناصر محددة فقط.', 'Spacing done between the ' + sel.length + ' selected objects only.') : L('تم تنسيق المسافات.', 'Spacing done.'));
   } catch (e) { prog(null); say(L('حدث خطأ: ', 'Error: ') + errText(e)); }
   finally { busy = false; lock(); }
 }
@@ -4797,6 +5633,7 @@ paintSolLines();
 let solState = false;
 async function slideSolHidden(id) {
   if (!id) return false;
+  if (hideModeGet().includes(id)) return true;
   return run(async ctx => { const sh = ctx.presentation.slides.getItem(id).shapes; sh.load('items/name'); await ctx.sync(); return sh.items.some(x => /^UULA Sol(Hidden|View) /.test(x.name || '')); }).catch(() => false);
 }
 function solHidden() { return solState; }
@@ -4887,16 +5724,20 @@ async function solSlide(id, mode) {
   if (!r.count) return 0;
   const newId = await insertAfter(await UR.buildPackage(pkg, r.xml, r.rels), id);
   await deleteSlide(id);
-  if (scope === 'cur') await run(async ctx => { ctx.presentation.setSelectedSlides([newId]); await ctx.sync(); }).catch(() => {});
+  solNew[id] = newId;
   return r.count;
 }
+let solNew = {};
 $('solBtn').addEventListener('click', async () => {
   if (busy || !supported) return;
   busy = true; lock(); res.innerHTML = '';
+  const ids0 = await selIds().catch(() => []);
+  await snapOp(ids0);
   solState = await slideSolHidden(await currentId().catch(() => null));
   const mode = solState ? 'show' : 'hide';
+  solNew = {};
   try {
-    const ids = await targetIds();
+    const ids = ids0;
     if (!ids.length) { say(L('حدّد شريحة أولًا.', 'Select a slide first.')); return; }
     let total = 0, slides = 0;
     for (let k = 0; k < ids.length; k++) {
@@ -4905,6 +5746,11 @@ $('solBtn').addEventListener('click', async () => {
       catch (e) { line('err', '✗ ' + esc(errText(e))); }
     }
     prog(null);
+    // the same slides stay selected (a rebuilt slide in place of the old one)
+    const keep = ids.map(i => solNew[i] || i);
+    if (mode === 'hide') hideModeSet([...hideModeGet(), ...keep]);
+    else { const off = new Set([...ids, ...keep]); hideModeSet(hideModeGet().filter(i => !off.has(i))); }
+    await run(async ctx => { ctx.presentation.setSelectedSlides(keep); await ctx.sync(); }).catch(() => {});
     await solLabel();
     say(total ? (mode === 'hide' ? L('أُخفيت الحلول في ', 'Solutions hidden in ') : L('ظهرت الحلول في ', 'Solutions shown in ')) + cnt(slides) + '.' : (mode === 'hide' ? L('لم أجد حلولًا لإخفائها.', 'No solutions found to hide.') : L('لا توجد حلول مخفية.', 'No hidden solutions.')));
   } catch (e) { prog(null); say(L('حدث خطأ: ', 'Error: ') + errText(e)); }
@@ -5263,19 +6109,18 @@ function lock() {
   $('solBtn').disabled = busy || !supported;
   $('spV').disabled = busy || !supported; $('spH').disabled = busy || !supported;
   document.querySelectorAll('.tbtn').forEach(b => { b.disabled = busy || !supported; });
-  undoPaint();
+  undoPaint(); opPaint();
   ['docxBtn', 'numDel', 'wAuto', 'wUntag', 'wClear', 'wMark', 'wUnmark'].forEach(k => { if ($(k)) $(k).disabled = busy || !supported; });
 }
 $('goBtn').addEventListener('click', async () => {
   if (busy || !supported) return;
   busy = true; lock(); res.innerHTML = '';
+  await snapOp(await targetIds().catch(() => []));
   try { await doConvert(); }
   catch (e) { prog(null); say(L('حدث خطأ: ', 'Error: ') + errText(e)); }
   finally { busy = false; lock(); }
 });
-function setScope(v) { scope = v; save('ur-scope', v); document.querySelectorAll('.scopeSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
-document.querySelectorAll('.scopeSeg').forEach(sg => sg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setScope(b.dataset.v); }));
-setScope(scope);
+
 // tabs
 function setTab(t) {
   document.querySelectorAll('#tabs button, #wtabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
