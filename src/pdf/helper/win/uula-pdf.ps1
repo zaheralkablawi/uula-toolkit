@@ -73,7 +73,7 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
   $bc = New-Object Windows.Forms.Button; $bc.Text = $M.wChoose; $bc.Location = New-Object Drawing.Point(190, 74); $bc.Size = New-Object Drawing.Size(140, 32)
   $zone.Controls.AddRange(@($l1, $l2, $bc))
   # the files
-  $g = New-Object Windows.Forms.DataGridView; $g.Location = New-Object Drawing.Point(20, 146); $g.Size = New-Object Drawing.Size(520, 230)
+  $g = New-Object Windows.Forms.DataGridView; $g.Location = New-Object Drawing.Point(20, 146); $g.Size = New-Object Drawing.Size(520, 196)
   $g.AllowUserToAddRows = $false; $g.AllowUserToDeleteRows = $false; $g.AllowUserToResizeRows = $false; $g.RowHeadersVisible = $false
   $g.SelectionMode = 'CellSelect'; $g.MultiSelect = $false; $g.BackgroundColor = [Drawing.Color]::White; $g.BorderStyle = 'FixedSingle'
   $g.ColumnHeadersHeightSizeMode = 'DisableResizing'; $g.ColumnHeadersHeight = 28; $g.RowTemplate.Height = 30; $g.AllowDrop = $true
@@ -85,7 +85,14 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
   foreach ($c in $g.Columns) { $c.SortMode = 'NotSortable' }
   $c2.DefaultCellStyle.Alignment = 'MiddleCenter'; $c0.DefaultCellStyle.Alignment = 'MiddleCenter'
   $empty = New-Object Windows.Forms.Label; $empty.Text = $M.wEmpty; $empty.ForeColor = [Drawing.Color]::Gray; $empty.TextAlign = 'MiddleCenter'; $empty.BackColor = [Drawing.Color]::White
-  $empty.Location = New-Object Drawing.Point(40, 230); $empty.Size = New-Object Drawing.Size(480, 60)
+  $empty.Location = New-Object Drawing.Point(40, 214); $empty.Size = New-Object Drawing.Size(480, 60)
+  # where the PDFs go: next to each .pptx (the default, every time the window opens) or a folder chosen for this session
+  $lo = New-Object Windows.Forms.Label; $lo.Text = $M.wOut; $lo.Font = New-Object Drawing.Font('Segoe UI', 9, [Drawing.FontStyle]::Bold)
+  $lo.Location = New-Object Drawing.Point(20, 352); $lo.Size = New-Object Drawing.Size(110, 30); $lo.TextAlign = 'MiddleLeft'
+  $lop = New-Object Windows.Forms.Label; $lop.Text = $M.wOutSame; $lop.ForeColor = [Drawing.Color]::Gray; $lop.AutoEllipsis = $true
+  $lop.Location = New-Object Drawing.Point(134, 352); $lop.Size = New-Object Drawing.Size(230, 30); $lop.TextAlign = 'MiddleLeft'
+  $boc = New-Object Windows.Forms.Button; $boc.Text = $M.wOutChange; $boc.Location = New-Object Drawing.Point(368, 352); $boc.Size = New-Object Drawing.Size(86, 30)
+  $bor = New-Object Windows.Forms.Button; $bor.Text = $M.wOutReset; $bor.Location = New-Object Drawing.Point(458, 352); $bor.Size = New-Object Drawing.Size(82, 30); $bor.Visible = $false
   # the quality, the convert button, the progress
   $lq = New-Object Windows.Forms.Label; $lq.Text = $M.wQuality; $lq.Font = New-Object Drawing.Font('Segoe UI', 9, [Drawing.FontStyle]::Bold)
   $lq.Location = New-Object Drawing.Point(20, 390); $lq.Size = New-Object Drawing.Size(110, 30); $lq.TextAlign = 'MiddleLeft'
@@ -100,14 +107,14 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
   $bar = New-Object Windows.Forms.ProgressBar; $bar.Location = New-Object Drawing.Point(20, 480); $bar.Size = New-Object Drawing.Size(520, 12); $bar.Visible = $false
   $st = New-Object Windows.Forms.Label; $st.Text = $M.wHint; $st.ForeColor = [Drawing.Color]::Gray; $st.TextAlign = 'MiddleCenter'
   $st.Location = New-Object Drawing.Point(20, 498); $st.Size = New-Object Drawing.Size(520, 50)
-  $f.Controls.AddRange(@($zone, $empty, $g, $lq) + $q + @($bgo, $bar, $st))
+  $f.Controls.AddRange(@($zone, $empty, $g, $lo, $lop, $boc, $bor, $lq) + $q + @($bgo, $bar, $st))
   $empty.BringToFront()
 
-  $S = @{ busy = $false; rows = New-Object System.Collections.ArrayList; cur = $null; id = ''; todo = @(); k = 0; ok = 0; bad = @(); extra = @(); ppi = 200 }
+  $S = @{ out = ''; busy = $false; rows = New-Object System.Collections.ArrayList; cur = $null; id = ''; todo = @(); k = 0; ok = 0; bad = @(); extra = @(); ppi = 200 }
   $refresh = {
     $empty.Visible = ($g.Rows.Count -eq 0)
     $bgo.Enabled = (-not $S.busy) -and (@($S.rows | Where-Object { $_.state -ne 'ok' }).Count -gt 0)
-    $g.Columns[2].ReadOnly = $S.busy; $bc.Enabled = -not $S.busy
+    $g.Columns[2].ReadOnly = $S.busy; $bc.Enabled = -not $S.busy; $boc.Enabled = -not $S.busy; $bor.Enabled = -not $S.busy
     foreach ($x in $q) { $x.Enabled = -not $S.busy }
   }
   $setRow = {
@@ -144,7 +151,7 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
     $row = $S.todo[$S.k]; $S.cur = $row; $row.state = 'run'; & $setRow $row
     $en = [string]$g.Rows[$S.rows.IndexOf($row)].Cells[2].Value
     $S.id = [string][DateTimeOffset]::Now.ToUnixTimeMilliseconds()
-    $link = 'uulapdf://export?file=' + [Uri]::EscapeDataString($row.file) + '&ppi=' + $S.ppi + '&en=' + [Uri]::EscapeDataString($en) + '&q=1&t=' + $S.id
+    $link = 'uulapdf://export?file=' + [Uri]::EscapeDataString($row.file) + '&ppi=' + $S.ppi + '&en=' + [Uri]::EscapeDataString($en) + '&q=1&out=' + [Uri]::EscapeDataString($S.out) + '&t=' + $S.id
     Start-Process -FilePath 'wscript.exe' -ArgumentList @('"' + (Join-Path $Base 'launch.vbs') + '"', '"' + $link + '"')
     $S.head = $(if ($S.todo.Count -gt 1) { $M.wNext + ' ' + ($S.k + 1) + '/' + $S.todo.Count + ' ' + [char]0xB7 + ' ' } else { '' }) + [IO.Path]::GetFileName($row.file)
     $st.ForeColor = [Drawing.Color]::Black; $st.Text = $S.head + "`n" + $M.p1
@@ -159,6 +166,9 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
     $S.busy = $true; $bar.Value = 0; $bar.Visible = $true; & $refresh
     & $next
   })
+  $showOut = { if ($S.out) { $lop.Text = $S.out; $lop.ForeColor = [Drawing.Color]::Black; $bor.Visible = $true } else { $lop.Text = $M.wOutSame; $lop.ForeColor = [Drawing.Color]::Gray; $bor.Visible = $false } }
+  $boc.Add_Click({ $d = New-Object Windows.Forms.FolderBrowserDialog; if ($S.out) { $d.SelectedPath = $S.out }; if ($d.ShowDialog() -eq 'OK') { $S.out = $d.SelectedPath; & $showOut } })
+  $bor.Add_Click({ $S.out = ''; & $showOut })
   $g.Add_CellContentClick({
     param($s, $e)
     if ($e.ColumnIndex -ne 3 -or $e.RowIndex -lt 0) { return }
@@ -199,6 +209,7 @@ if (-not $Arg -or $Arg -notmatch '^uulapdf:') {
 $parts = (Core @('parse', $Arg)) -split "`n"
 $File = $parts[0].Trim(); $Ppi = [int]$parts[1]; $Id = ''; if ($parts.Count -gt 2) { $Id = $parts[2].Trim() }
 $Quiet = $Arg -match '[?&]q=1(&|$)'
+$Out = ''; if ($Arg -match '[?&]out=([^&]*)') { $Out = [Uri]::UnescapeDataString($Matches[1]) }
 $En = $null; if ($parts.Count -gt 3 -and $parts[3].Trim()) { $En = $parts[3].Trim() }
 if ($null -eq $En) { try { $En = [string](Get-Content (Join-Path $Base 'prefs.json') -Raw | ConvertFrom-Json).en } catch { $En = '' } }
 
@@ -304,7 +315,8 @@ try {
   if ($started -and $app.Presentations.Count -eq 0) { $app.Quit() }
   Prog 5
   # 4) next to the .pptx: same name; an older PDF made by UULA PDF is replaced, any other PDF is kept (" - UULA.pdf")
-  $baseName = [IO.Path]::Combine([IO.Path]::GetDirectoryName($File), [IO.Path]::GetFileNameWithoutExtension($File))
+  $outDir = [IO.Path]::GetDirectoryName($File); if ($Out -and (Test-Path -LiteralPath $Out)) { $outDir = $Out }
+  $baseName = [IO.Path]::Combine($outDir, [IO.Path]::GetFileNameWithoutExtension($File))
   $dest = $baseName + '.pdf'
   if (Test-Path -LiteralPath $dest) {
     $txt = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($dest))
