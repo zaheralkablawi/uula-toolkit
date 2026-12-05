@@ -434,6 +434,17 @@ function macDialog(text, buttons, warn) {
   if (warn) o.withIcon = 'caution';
   try { return app.displayDialog(text, o).buttonReturned; } catch (e) { return ''; }
 }
+// opening the app by itself also answers the PDF tool for 90 s (step 2): a test that the tool can reach the helper
+function macProbe() {
+  try {
+    var app = macApp(), sup = ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/UULA PDF/';
+    app.doShellScript('mkdir -p ' + q(sup));
+    writeFile(sup + 'progress.json', progressJson('probe', 2));
+    writeFile(sup + 'srv.sh', SRV_SH);
+    app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') +
+      ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & (sleep 90; rm -f ' + q(sup + 'serve.on') + '; sleep 2; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 & true');
+  } catch (e) {}
+}
 function macExport(arg) {
   var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
   var a = parseArg(arg), file = a.file;
@@ -521,7 +532,7 @@ function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
-  if (c === 'ready') { macDialog(MSG.ready, [MSG.ok]); return ''; }
+  if (c === 'ready') { macProbe(); macDialog(MSG.ready, [MSG.ok]); return ''; }
   if (c === 'export') return macExport(argv[1]);
   if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
