@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.9';
+var CORE_VERSION = '2.0';
 
 // ======================= pure part =======================
 var HD = '٠١٢٣٤٥٦٧٨٩';
@@ -276,7 +276,7 @@ var MSG = {
   notPptx: 'هذا ليس ملف باوربوينت (pptx).',
   start: 'جارٍ التصدير…',
   done: 'تم التصدير ✓',
-  wDrop: 'اسحب ملف الباوربوينت هنا', wOr: 'أو', wChoose: 'اختر ملفًا…', wQuality: 'دقة الصور', wEn: 'شرائح بأرقام إنجليزية:', wEnPh: 'مثل: 1، 3-5', wHint: 'يُحفظ PDF بجانب الملف • أرقام هندية • روابط • حجم صغير',
+  wDrop: 'اسحب ملفات الباوربوينت هنا', wOr: 'أو', wChoose: 'اختر ملفات…', wConvert: 'تحويل', wFile: 'الملف', wEnCol: 'شرائح بأرقام إنجليزية', wRemove: 'إزالة', wEmpty: 'أضف ملفًا أو أكثر، اكتب الشرائح التي تبقى أرقامها إنجليزية، ثم اضغط «تحويل»', wDoneN: 'تم تحويل %1 من %2 ✓', wFailN: 'لم يتحول: %1', wNext: 'ملف', wQuality: 'دقة الصور', wEn: 'شرائح بأرقام إنجليزية:', wEnPh: 'مثل: 1، 3-5', wHint: 'يُحفظ PDF بجانب الملف • أرقام هندية • روابط • حجم صغير',
   qS: 'صغير', qM: 'متوسط', qH: 'عالية',
   p1: 'حفظ الملف…', p2: 'تحويل الأرقام وتصغير الصور…', p3: 'تحويل الأرقام وتصغير الصور…', p4: 'إنشاء PDF في باوربوينت…', p5: 'الروابط والحفظ…',
   failed: 'تعذّر التصدير:',
@@ -480,7 +480,7 @@ function macPrefs(set) {
   return o;
 }
 // ui (optional): the UULA PDF window — {set(pct, text), done(text, dest), error(text)}; without it, a progress window and dialogs
-function macExport(arg, ui) {
+function macExport(arg, ui, en) {
   var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
   var a = parseArg(arg), file = a.file;
   if (!a.ppiGiven) a.ppi = +macPrefs().ppi || 200;
@@ -526,7 +526,7 @@ function macExport(arg, ui) {
     stage = 'unzip'; setProg(2); log(stage);
     app.doShellScript('/usr/bin/unzip -q -o ' + q(file) + ' -d ' + q(w + 'x'));
     stage = 'prepare'; log(stage);
-    var info = macPrepare(w + 'x', a.ppi, prog, a.id, a.en != null ? a.en : (macPrefs().en || ''));
+    var info = macPrepare(w + 'x', a.ppi, prog, a.id, en != null ? en : (a.en != null ? a.en : (macPrefs().en || '')));
     stage = 'zip'; log(stage);
     app.doShellScript('cd ' + q(w + 'x') + ' && /usr/bin/zip -q -X ' + q(conv) + " '[Content_Types].xml' && /usr/bin/zip -q -X -r " + q(conv) + " . -x '[Content_Types].xml'");
     // 3) PowerPoint makes the PDF from the copy
@@ -588,13 +588,14 @@ function macIcon() {
 }
 
 // ---------- the UULA PDF window (opened when the app is opened by itself): drop a .pptx, choose the quality, see the progress ----------
-function macWindow() {
+function macWindow(files) {
   ObjC.import('Cocoa');
   var NSApp = $.NSApplication.sharedApplication;
   NSApp.setActivationPolicy(0);
   macIcon();
-  var st = { pending: null, open: true, dest: '' };
-  var ppiList = [300, 200, 150], pref = +macPrefs().ppi || 200;
+  var st = { add: [], open: true, convert: false, rowAct: -1 };
+  var ppiList = [300, 200, 150], prefs = macPrefs(), pref = +prefs.ppi || 200, enMap = prefs.enMap || {};
+  var rows = [];   // {file, en, state: ''|'run'|'ok'|'err', dest, msg, field, btn, mark}
   // the classes (registered once per run)
   try {
     ObjC.registerSubclass({ name: 'UPDropView', superclass: 'NSView', methods: {
@@ -602,66 +603,89 @@ function macWindow() {
       'draggingUpdated:': { types: ['unsigned long', ['id']], implementation: function (s) { return 1; } },
       'prepareForDragOperation:': { types: ['bool', ['id']], implementation: function (s) { return true; } },
       'performDragOperation:': { types: ['bool', ['id']], implementation: function (s) {
-        try {
-          var names = ObjC.deepUnwrap(s.draggingPasteboard.propertyListForType('NSFilenamesPboardType')) || [];
-          for (var i = 0; i < names.length; i++) if (/\.pptx$/i.test(names[i])) { st.pending = names[i]; return true; }
-          st.pending = names[0] || null;
-        } catch (e) {}
+        try { (ObjC.deepUnwrap(s.draggingPasteboard.propertyListForType('NSFilenamesPboardType')) || []).forEach(function (n) { st.add.push(n); }); } catch (e) {}
         return true;
       } } } });
   } catch (e) {}
+  try { ObjC.registerSubclass({ name: 'UPFlip', superclass: 'NSView', methods: { 'isFlipped': { types: ['bool', []], implementation: function () { return true; } } } }); } catch (e) {}
   try {
     ObjC.registerSubclass({ name: 'UPCtl', superclass: 'NSObject', methods: {
       'choose:': { types: ['void', ['id']], implementation: function (x) {
-        var p = $.NSOpenPanel.openPanel; p.allowedFileTypes = $(['pptx']); p.allowsMultipleSelection = false;
-        if (p.runModal == 1) st.pending = ObjC.unwrap(p.URL.path);
+        var p = $.NSOpenPanel.openPanel; p.allowedFileTypes = $(['pptx']); p.allowsMultipleSelection = true;
+        if (p.runModal == 1) ObjC.unwrap(p.URLs).forEach(function (u) { st.add.push(ObjC.unwrap(u.path)); });
       } },
-      'openPdf:': { types: ['void', ['id']], implementation: function (x) { if (st.dest) macApp().doShellScript('open ' + q(st.dest)); } },
-      'showPdf:': { types: ['void', ['id']], implementation: function (x) { if (st.dest) macApp().doShellScript('open -R ' + q(st.dest)); } },
+      'convert:': { types: ['void', ['id']], implementation: function (x) { st.convert = true; } },
+      'rowBtn:': { types: ['void', ['id']], implementation: function (x) { st.rowAct = x.tag; } },
       'windowWillClose:': { types: ['void', ['id']], implementation: function (n) { st.open = false; } } } });
   } catch (e) {}
   var ctl = $.UPCtl.alloc.init;
-  var blue = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0x1f / 255, 0x71 / 255, 0xde / 255, 1);
-  var W = 420, H = 400;
+  var blue = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0x1f / 255, 0x71 / 255, 0xde / 255, 1), grey = $.NSColor.secondaryLabelColor;
+  var W = 520, H = 540;
   var win = $.NSWindow.alloc.initWithContentRectStyleMaskBackingDefer($.NSMakeRect(0, 0, W, H), 1 | 2 | 4, 2, false);
   win.title = 'UULA PDF'; win.releasedWhenClosed = false; win.delegate = ctl; win.center;
   var cv = win.contentView;
-  var label = function (x, y, w, h, text, size, bold, color) {
+  var label = function (x, y, w, h, text, size, bold, color, parent, align) {
     var t = $.NSTextField.alloc.initWithFrame($.NSMakeRect(x, y, w, h));
-    t.bezeled = false; t.drawsBackground = false; t.editable = false; t.selectable = false; t.alignment = 1;   // centre
+    t.bezeled = false; t.drawsBackground = false; t.editable = false; t.selectable = false; t.alignment = align == null ? 1 : align;   // 1 centre, 2 right
     t.font = bold ? $.NSFont.boldSystemFontOfSize(size) : $.NSFont.systemFontOfSize(size);
     if (color) t.textColor = color;
-    t.stringValue = text; cv.addSubview(t); return t;
+    t.stringValue = text; (parent || cv).addSubview(t); return t;
   };
   // the drop area
-  var box = $.NSBox.alloc.initWithFrame($.NSMakeRect(20, 210, W - 40, 170));
+  var box = $.NSBox.alloc.initWithFrame($.NSMakeRect(20, H - 130, W - 40, 112));
   box.boxType = 4; box.borderColor = blue; box.borderWidth = 2; box.cornerRadius = 14;
   box.fillColor = $.NSColor.colorWithSRGBRedGreenBlueAlpha(0.906, 0.937, 0.988, 1); box.titlePosition = 0;
   cv.addSubview(box);
-  label(30, 310, W - 60, 40, '⬇', 30, false, blue);
-  label(30, 275, W - 60, 26, MSG.wDrop, 17, true);
-  label(30, 252, W - 60, 20, MSG.wOr, 12, false, $.NSColor.secondaryLabelColor);
+  label(30, H - 62, W - 60, 34, '⬇', 24, false, blue);
+  label(30, H - 86, W - 60, 24, MSG.wDrop, 16, true);
   var choose = $.NSButton.buttonWithTitleTargetAction(MSG.wChoose, ctl, 'choose:');
-  choose.frame = $.NSMakeRect(W / 2 - 70, 218, 140, 30); cv.addSubview(choose);
-  var drop = $.UPDropView.alloc.initWithFrame($.NSMakeRect(20, 250, W - 40, 130));
+  choose.frame = $.NSMakeRect(W / 2 - 70, H - 124, 140, 30); cv.addSubview(choose);
+  var drop = $.UPDropView.alloc.initWithFrame($.NSMakeRect(20, H - 92, W - 40, 74));
   drop.registerForDraggedTypes($(['NSFilenamesPboardType', 'public.file-url'])); cv.addSubview(drop);
-  // the quality
-  label(20, 172, W - 40, 20, MSG.wQuality, 12, true);
+  // the files: [✕/فتح] [English slides] [name] [mark]   (right to left)
+  var LT = H - 160;
+  label(W - 300, LT, 250, 18, MSG.wFile, 12, true, null, null, 2);
+  label(64, LT, 170, 18, MSG.wEnCol, 12, true);
+  var sv = $.NSScrollView.alloc.initWithFrame($.NSMakeRect(20, 170, W - 40, LT - 176));
+  sv.hasVerticalScroller = true; sv.borderType = 2; sv.drawsBackground = true;
+  var doc = $.UPFlip.alloc.initWithFrame($.NSMakeRect(0, 0, W - 44, 10));
+  sv.documentView = doc; cv.addSubview(sv);
+  var empty = label(30, 170 + (LT - 176) / 2 - 20, W - 60, 40, MSG.wEmpty, 12, false, grey);
+  empty.lineBreakMode = 0; empty.maximumNumberOfLines = 2;
+  var RH = 36, DW = W - 44 - 16;
+  var sync = function () { rows.forEach(function (r) { if (r.field) r.en = ObjC.unwrap(r.field.stringValue) || ''; }); };
+  var markOf = function (r) { return r.state === 'ok' ? '✓' : r.state === 'err' ? '✗' : r.state === 'run' ? '⏳' : '•'; };
+  var render = function () {
+    sync();
+    ObjC.unwrap(doc.subviews).slice().forEach(function (v) { v.removeFromSuperview; });
+    doc.frame = $.NSMakeRect(0, 0, DW, Math.max(10, rows.length * RH + 6));
+    rows.forEach(function (r, i) {
+      var y = 4 + i * RH;
+      r.mark = label(DW - 26, y + 7, 22, 20, markOf(r), 14, true, r.state === 'ok' ? $.NSColor.systemGreenColor : r.state === 'err' ? $.NSColor.systemRedColor : grey, doc);
+      var nm = label(250, y + 8, DW - 280, 18, r.file.replace(/^.*\//, ''), 13, false, null, doc, 2);
+      nm.lineBreakMode = 5; nm.toolTip = r.msg || r.file;   // truncate in the middle
+      var f = $.NSTextField.alloc.initWithFrame($.NSMakeRect(80, y + 5, 160, 24));
+      f.placeholderString = MSG.wEnPh; f.stringValue = r.en || ''; f.alignment = 1; f.enabled = r.state !== 'run' && !st.busy;
+      doc.addSubview(f); r.field = f;
+      var b = $.NSButton.buttonWithTitleTargetAction(r.state === 'ok' ? MSG.open : MSG.wRemove, ctl, 'rowBtn:');
+      b.frame = $.NSMakeRect(4, y + 3, 70, 28); b.tag = i; b.enabled = !(st.busy && r.state !== 'ok'); doc.addSubview(b); r.btn = b;
+    });
+    empty.hidden = rows.length > 0;
+    conv.enabled = !st.busy && rows.some(function (r) { return r.state !== 'ok'; });
+  };
+  // the quality, the convert button, the progress
+  label(W - 140, 132, 120, 20, MSG.wQuality, 12, true, null, null, 2);
   var seg = $.NSSegmentedControl.segmentedControlWithLabelsTrackingModeTargetAction($([MSG.qH + ' 300', MSG.qM + ' 200', MSG.qS + ' 150']), 0, $(), $());
-  seg.frame = $.NSMakeRect(20, 142, W - 40, 28);
+  seg.frame = $.NSMakeRect(20, 130, W - 170, 26);
   seg.selectedSegment = Math.max(0, ppiList.indexOf(pref)); cv.addSubview(seg);
-  // slides kept in English digits (besides the cover, the page number and the footer)
-  var enLab = label(W - 200, 106, 180, 20, MSG.wEn, 12, true); enLab.alignment = 2;
-  var enBox = $.NSTextField.alloc.initWithFrame($.NSMakeRect(20, 104, W - 230, 24));
-  enBox.placeholderString = MSG.wEnPh; enBox.stringValue = String(macPrefs().en || ''); enBox.alignment = 1; cv.addSubview(enBox);
-  // the progress and the result
-  var bar = $.NSProgressIndicator.alloc.initWithFrame($.NSMakeRect(20, 56, W - 40, 16));
+  var conv = $.NSButton.buttonWithTitleTargetAction(MSG.wConvert, ctl, 'convert:');
+  conv.frame = $.NSMakeRect(W / 2 - 90, 82, 180, 36); conv.keyEquivalent = '\r'; conv.font = $.NSFont.boldSystemFontOfSize(14);
+  try { conv.bezelColor = blue; } catch (e) {}
+  cv.addSubview(conv);
+  var bar = $.NSProgressIndicator.alloc.initWithFrame($.NSMakeRect(20, 62, W - 40, 14));
   bar.indeterminate = false; bar.minValue = 0; bar.maxValue = 100; bar.hidden = true; cv.addSubview(bar);
-  var stat = label(20, 18, W - 40, 36, MSG.wHint, 12, false, $.NSColor.secondaryLabelColor);
+  var stat = label(20, 14, W - 40, 42, MSG.wHint, 12, false, grey);
   stat.lineBreakMode = 0; stat.maximumNumberOfLines = 2;
-  var bOpen = $.NSButton.buttonWithTitleTargetAction(MSG.open, ctl, 'openPdf:'), bShow = $.NSButton.buttonWithTitleTargetAction(MSG.show, ctl, 'showPdf:');
-  bOpen.frame = $.NSMakeRect(W / 2 + 5, 16, 120, 30); bShow.frame = $.NSMakeRect(W / 2 - 125, 16, 120, 30);
-  bOpen.hidden = true; bShow.hidden = true; cv.addSubview(bOpen); cv.addSubview(bShow);
   win.makeKeyAndOrderFront(null); NSApp.activateIgnoringOtherApps(true);
 
   var pump = function () {
@@ -673,28 +697,53 @@ function macWindow() {
     }
     win.display;
   };
-  var busy = function (on) { choose.enabled = !on; seg.enabled = !on; enBox.enabled = !on; bar.hidden = !on; if (on) { bOpen.hidden = true; bShow.hidden = true; } };
-  var ui = {
-    set: function (pct, text) { bar.doubleValue = pct; stat.textColor = $.NSColor.labelColor; stat.stringValue = text; pump(); },
-    done: function (text, dest) {
-      st.dest = dest; busy(false); bar.hidden = true;
-      stat.textColor = $.NSColor.systemGreenColor; stat.stringValue = text.replace(/\n\n/g, '\n').split('\n').slice(0, 2).join('   ');
-      var extra = text.split('\n\n').slice(2).join('\n');
-      if (extra) stat.toolTip = extra;
-      stat.frame = $.NSMakeRect(20, 50, W - 40, 26); bOpen.hidden = false; bShow.hidden = false; pump();
-      if (extra) macDialog(extra, [MSG.ok], true);
-    },
-    error: function (text) { busy(false); stat.frame = $.NSMakeRect(20, 18, W - 40, 36); stat.textColor = $.NSColor.systemRedColor; stat.stringValue = text; pump(); }
+  var addFiles = function (list) {
+    var n = 0;
+    (list || []).forEach(function (f) {
+      f = String(f || '').replace(/\/$/, '');
+      if (!/\.pptx$/i.test(f) || rows.some(function (r) { return r.file === f; })) return;
+      rows.push({ file: f, en: enMap[f] || '', state: '' }); n++;
+    });
+    if (n) render();
   };
+  var setRow = function (r) { if (r.mark) { r.mark.stringValue = markOf(r); r.mark.textColor = r.state === 'ok' ? $.NSColor.systemGreenColor : r.state === 'err' ? $.NSColor.systemRedColor : r.state === 'run' ? blue : grey; } };
+  addFiles(files); render();
   while (st.open && win.isVisible) {
     pump();
-    if (st.pending) {
-      var f = st.pending; st.pending = null;
-      var ppi = ppiList[seg.selectedSegment] || 200; macPrefs({ ppi: ppi, en: ObjC.unwrap(enBox.stringValue) || '' });
-      stat.frame = $.NSMakeRect(20, 18, W - 40, 36);
-      busy(true); ui.set(2, MSG.p1);
-      try { macExport(f + '', ui); } catch (e) { ui.error(MSG.failed + ' ' + e.message); }
-      busy(false);
+    if (st.add.length) { var ad = st.add; st.add = []; addFiles(ad); }
+    if (st.rowAct >= 0) {
+      var ri = st.rowAct, rr = rows[ri]; st.rowAct = -1;
+      if (rr && rr.state === 'ok' && rr.dest) macApp().doShellScript('open ' + q(rr.dest));
+      else if (rr && !st.busy) { sync(); rows.splice(ri, 1); render(); }
+    }
+    if (st.convert) {
+      st.convert = false; sync();
+      var ppi = ppiList[seg.selectedSegment] || 200;
+      rows.forEach(function (r) { enMap[r.file] = r.en; });
+      macPrefs({ ppi: ppi, enMap: enMap });
+      st.busy = true; render(); bar.hidden = false; bar.doubleValue = 0;
+      var todo = rows.filter(function (r) { return r.state !== 'ok'; }), n = todo.length, okN = 0, bad = [], extras = [], last = '';
+      todo.forEach(function (r) { r.state = ''; r.msg = ''; setRow(r); });
+      for (var k = 0; k < todo.length && st.open; k++) {
+        var r = todo[k], nm = r.file.replace(/^.*\//, '');
+        r.state = 'run'; setRow(r); if (r.field) r.field.enabled = false;
+        var head = (n > 1 ? MSG.wNext + ' ' + (k + 1) + '/' + n + ' · ' : '') + nm + '\n';
+        var ui = {
+          set: function (pct, text) { bar.doubleValue = (k + pct / 100) / n * 100; stat.textColor = $.NSColor.labelColor; stat.stringValue = head + text; pump(); },
+          done: function (text, dest) { r.state = 'ok'; r.dest = dest; r.msg = text.split('\n\n').slice(0, 2).join('\n'); var ex = text.split('\n\n').slice(2).join('\n'); if (ex) extras.push(nm + ':\n' + ex); },
+          error: function (text) { r.state = 'err'; r.msg = text; }
+        };
+        try { macExport('uulapdf://export?file=' + encodeURIComponent(r.file) + '&ppi=' + ppi, ui, r.en); } catch (e) { r.state = 'err'; r.msg = MSG.failed + ' ' + e.message; }
+        if (r.state === 'ok') { okN++; last = r.dest; } else { if (r.state !== 'err') { r.state = 'err'; } bad.push(nm); }
+        setRow(r); pump();
+      }
+      st.busy = false; bar.hidden = true; render();
+      stat.textColor = bad.length ? $.NSColor.systemRedColor : $.NSColor.systemGreenColor;
+      stat.stringValue = MSG.wDoneN.replace('%1', okN).replace('%2', n) + (bad.length ? '\n' + MSG.wFailN.replace('%1', bad.join('، ')) : '');
+      if (bad.length === 1 && n === 1) { var er = todo[0].msg || ''; stat.stringValue = er.split('\n').slice(0, 2).join('  '); }
+      if (okN === 1 && n === 1 && last) stat.stringValue = MSG.done + '\n' + (todo[0].msg || '').split('\n').slice(1).join('  ·  ');
+      pump();
+      if (extras.length) macDialog(extras.join('\n\n'), [MSG.ok], true);
     }
   }
   return '';
@@ -705,8 +754,9 @@ function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
-  if (c === 'ready') return macWindow();
-  if (c === 'export') return macExport(argv[1]);
+  if (c === 'ready') return macWindow([]);
+  if (c === 'add') return macWindow(String(argv[1] || '').split('\n'));   // files dropped on the app's icon: listed, converted with the button
+  if (c === 'export') return /^uulapdf:/i.test(argv[1] || '') ? macExport(argv[1]) : macWindow([argv[1]]);
   if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id + '\n' + (p.en || ''); }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
   if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200, argv[3], argv[4]);

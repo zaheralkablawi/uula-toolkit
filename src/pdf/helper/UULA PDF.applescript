@@ -9,9 +9,11 @@ on run
 end run
 
 on open theItems
+	set L to ""
 	repeat with f in theItems
-		my go({"export", POSIX path of f})
+		set L to L & (POSIX path of f) & linefeed
 	end repeat
+	my go({"add", L})
 end open
 
 on open location theURL
