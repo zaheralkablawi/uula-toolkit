@@ -120,6 +120,8 @@ git add -A && git commit -m "…" && git pull --rebase && git push
 - **حُذفت أداة PDF من Toolkit نهائيًا بطلب زاهر** (لا داعي لها): التصدير كله من نافذة تطبيق UULA PDF (سحب الملف إليها).
   المستودع يستضيف فقط ملفات التطبيق: `pdf/helper/core.js` (يتحدّث منه التطبيق) و`pdf/UULA-PDF-Mac.zip` و`pdf/UULA-PDF-Windows.zip` و`go.html`.
   روابط التنزيل: https://zaheralkablawi.github.io/uula-toolkit/pdf/UULA-PDF-Mac.zip و…/UULA-PDF-Windows.zip.
+  أيقونة التطبيق (اعتمدها زاهر): صفحة PPT ← صفحة PDF بخطوط بيضاء وسهم على أزرق علا — `helper/icon.svg` ← `icon.png`
+  (المثبّت يحوّلها `applet.icns` بـ sips) و`win/icon.ico`.
   ما يلي تاريخ البناء (صفحة الأداة `app.html` حُذفت):
 - الهدف: تصدير الباوربوينت إلى PDF مثل مذكرات علا: **أرقام هندية** في محتوى الشرائح (النص والمعادلات OMML، حتى لو كُتبت إنجليزية)،
   و**أرقام إنجليزية** في الغلاف ورقم الصفحة (مربع وسمه `MYNUMBER`) والخلفية (القوالب/الماستر لا تُلمس)، **روابط قابلة للضغط** (QR)،
