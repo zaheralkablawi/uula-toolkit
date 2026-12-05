@@ -18,8 +18,10 @@
   var RULES = {
     home: [
       ['#menuBtn', E('تحرير الأدوات، والتحقق من التحديثات، وتغيير اللغة.', 'Edit tools, check for updates and change the language.')],
-      ['#toolsItem', E('أظهر أو أخفِ الأدوات، واسحبها لترتيبها في القائمة.', 'Show or hide tools, and drag them to order the list.')],
-      ['.mrow .sw', E('يُظهر الأداة في القائمة أو يخفيها. الإخفاء لا يحذف الأداة.', 'Shows or hides the tool in the list. Hiding does not remove it.')],
+      ['#toolsItem', E('🗑 أزل أداة، ➕ أضف أداة، ↕️ اسحب للترتيب.', '🗑 Remove a tool, ➕ add a tool, ↕️ drag to order.')],
+      ['.tkb.rm', E('🗑 يزيل الأداة من قائمتك. تستطيع إضافتها مرة أخرى.', '🗑 Removes the tool from your list. You can add it again.')],
+      ['.tkb.add', E('➕ يضيف الأداة إلى قائمتك.', '➕ Adds the tool to your list.')],
+      ['#addTool', E('➕ يعرض الأدوات التي تستطيع إضافتها.', '➕ Shows the tools you can add.')],
       ['.mrow', E('اسحب الأداة لأعلى أو لأسفل لتغيير مكانها في القائمة.', 'Drag the tool up or down to change its place in the list.')],
       ['.tool', function (el) { return E('اضغط لفتح الأداة. وللرجوع إلى هذه القائمة اضغط «كل الأدوات» في أعلاها.', 'Click to open the tool. To come back here, click "All tools" at its top.', el.querySelector('b').textContent); }]
     ],

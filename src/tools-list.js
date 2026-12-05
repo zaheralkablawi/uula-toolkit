@@ -4,6 +4,8 @@ var TK_C = '<circle cx="16" cy="16" r="12.5" fill="none" stroke="#1f71de" stroke
 // ---- the tools list: to add a new tool, add one line here and put its page in tools/<id>/app.html ----
 // A new tool with  ribbon: false  has no ribbon button of its own (no new install file needed):
 // it shows at once in the "أدوات أخرى" ribbon button (and in the full tools list).
+// A tool with  default: false  is not in the user's list until they add it (☰ ← تحرير الأدوات ← إضافة أداة).
+// Users can remove any tool from their list and add it again; saved on their device (tk-hidden, tk-added).
 var TK_TOOLS = [
   { id: 'restyle', name: 'Design', hosts: ['ppt', 'word'],
     desc: { ppt: 'تحويل الشرائح لستايل علا وقوالب المذكرة', word: 'تمييز أجزاء المذكرة لنقلها إلى الباوربوينت', ppt_en: 'Convert slides to UULA style and booklet templates', word_en: 'Tag booklet parts to move them to PowerPoint' },
