@@ -130,10 +130,13 @@ git add -A && git commit -m "…" && git pull --rebase && git push
     **شريط التقدم**: الصفحة تسأل `http://127.0.0.1:47615` كل 0.7 ث؛ التطبيق المساعد يشغّل خادمًا صغيرًا أثناء التصدير فقط
     (ماك: `srv.sh` بـ nc؛ ويندوز: TcpListener في uula-pdf.ps1) يعيد `progress.json`: `{id, step}` (1 حفظ، 2 أرقام، 3 صور، 4 PDF، 5 روابط وحفظ، 6 تم + size/name، -1 error).
     بلا رد خلال 15 ث ← «لم يبدأ التصدير — تأكد من التنصيب». (لم يُجرَّب: هل يسمح WKWebView في الماك بطلب http://127.0.0.1 من صفحة https.)
-  - `helper/UULA PDF.applescript` — التطبيق المساعد (ASCII فقط): يحفظ العرض المفتوح، يفك الملف في
-    `~/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/<stamp>` (داخل حاوية باوربوينت فلا يطلب منح وصول)،
-    يشغّل `core.js prepare`، يضغط النسخة، يفتحها باوربوينت ويحفظها PDF (`save as PDF`)، ثم `core.js finish` (روابط بـ PDFKit)،
-    ويحفظ PDF بجانب الملف بنفس الاسم (يستبدل PDF سابقًا صنعه UULA PDF فقط؛ غير ذلك يحفظ «… - UULA.pdf»).
+  - `helper/UULA PDF.applescript` — التطبيق المساعد، **غلاف رفيع** (ASCII): ينزّل أحدث core.js ثم `run script core.js in "JavaScript"`
+    بـ `{"export", <الرابط أو المسار>}` أو `{"ready"}`. كل العمل في `macExport` داخل core.js (يتحدّث وحده): يحفظ العرض المفتوح،
+    يفك الملف في `~/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/<stamp>`، يحوّل ويصغّر،
+    يفتح النسخة في باوربوينت ويحفظها PDF (AppleScript عبر `app.runScript`)، يضيف الروابط (PDFKit)، يحفظ بجانب الملف
+    (يستبدل PDF سابقًا صنعه UULA PDF فقط؛ غير ذلك «… - UULA.pdf»). الخطأ يظهر مع المرحلة `[save|unzip|prepare|zip|open|pdf|links]`،
+    وسجل في `~/Library/Application Support/UULA PDF/log.txt`. خادم التقدم `srv.sh` يكتبه core.js هناك.
+    (أول تجربة على ماك زاهر بالنسخة القديمة: خطأ PowerPoint -2763 «object does not exist» — لهذا أُعيد البناء بمراحل.)
   - `helper/core.js` — العمل كله (JXA + node). التطبيق ينزّل أحدث نسخة منه من `pdf/helper/core.js` عند كل تصدير،
     فـ**تعديل core.js يصل للجميع بلا تنصيب**؛ تعديل الـ applescript يحتاج تنصيب التطبيق من جديد. البناء يحوّله ASCII (`\uXXXX`).
     القواعد: الغلاف = وسم الشريحة، أو تخطيط اسمه cover/غلاف، أو الشريحة الأولى بلا `MYNUMBER`. تُترك: أشكال `MYNUMBER`/`UULA_PDF_EN`،

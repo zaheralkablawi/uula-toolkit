@@ -132,7 +132,7 @@ core = ascii_js(read(SRC / 'pdf' / 'helper' / 'core.js'))
 import zipfile
 H = SRC / 'pdf' / 'helper'
 for zname, files in (('UULA-PDF-Mac.zip', [('install-mac.command', H), ('uninstall-mac.command', H), ('UULA PDF.applescript', H),
-                                          ('srv.sh', H), ('core.js', None), ('README.txt', H)]),
+                                          ('core.js', None), ('README.txt', H)]),
                      ('UULA-PDF-Windows.zip', [('Install-UULA-PDF.cmd', H / 'win'), ('Uninstall-UULA-PDF.cmd', H / 'win'), ('install.ps1', H / 'win'),
                                               ('uula-pdf.ps1', H / 'win'), ('launch.vbs', H / 'win'), ('core.js', None), ('README.txt', H / 'win')])):
     with zipfile.ZipFile(PDF / zname, 'w', zipfile.ZIP_DEFLATED) as z:

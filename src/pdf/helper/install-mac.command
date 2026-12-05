@@ -8,7 +8,7 @@ rm -rf "$APP"
 if ! /usr/bin/osacompile -o "$APP" "UULA PDF.applescript"; then
   echo "X  Microsoft PowerPoint must be installed."; exit 1
 fi
-cp -f core.js srv.sh "$APP/Contents/Resources/"
+cp -f core.js "$APP/Contents/Resources/"
 P="$APP/Contents/Info.plist"
 PB=/usr/libexec/PlistBuddy
 $PB -c "Set :CFBundleIdentifier com.uula.pdf" "$P" 2>/dev/null || $PB -c "Add :CFBundleIdentifier string com.uula.pdf" "$P"

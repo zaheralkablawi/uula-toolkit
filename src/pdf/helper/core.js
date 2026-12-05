@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.0';
+var CORE_VERSION = '1.1';
 
 // ======================= pure part =======================
 var HD = '٠١٢٣٤٥٦٧٨٩';
@@ -419,11 +419,109 @@ function winMain() {
   winWrite(out, r);
 }
 
+// ---------- the whole export on the Mac (UULA PDF.app only passes the link or file here; this file updates itself) ----------
+var SRV_SH = '#!/bin/sh\n' +
+  '# UULA PDF - progress server for the PDF tool (127.0.0.1:47615), only while serve.on exists\n' +
+  'D="$HOME/Library/Application Support/UULA PDF"\n' +
+  'while [ -f "$D/serve.on" ]; do\n' +
+  '  B=$(cat "$D/progress.json" 2>/dev/null); [ -n "$B" ] || B=\'{}\'\n' +
+  '  printf \'HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nAccess-Control-Allow-Origin: *\\r\\nAccess-Control-Allow-Private-Network: true\\r\\nCache-Control: no-store\\r\\nContent-Length: %s\\r\\nConnection: close\\r\\n\\r\\n%s\' "${#B}" "$B" | /usr/bin/nc -l 127.0.0.1 47615 >/dev/null 2>&1 || sleep 0.3\n' +
+  'done\n';
+function asq(s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }   // an AppleScript string
+function macDialog(text, buttons, warn) {
+  var app = macApp(); app.activate();
+  var o = { buttons: buttons, defaultButton: buttons[buttons.length - 1], withTitle: 'UULA PDF' };
+  if (warn) o.withIcon = 'caution';
+  try { return app.displayDialog(text, o).buttonReturned; } catch (e) { return ''; }
+}
+function macExport(arg) {
+  var app = macApp(), home = ObjC.unwrap($.NSHomeDirectory());
+  var a = parseArg(arg), file = a.file;
+  if (!file) { macDialog(MSG.notSaved, [MSG.ok], true); return ''; }
+  if (/^https?:/i.test(file)) { macDialog(MSG.cloud, [MSG.ok], true); return ''; }
+  if (!/\.pptx$/i.test(file)) { macDialog(MSG.notPptx + '\n' + file, [MSG.ok], true); return ''; }
+  var sup = home + '/Library/Application Support/UULA PDF/', prog = sup + 'progress.json';
+  var stamp = app.doShellScript('date +%Y%m%d%H%M%S'), nm = 'UULA-PDF-' + stamp;
+  var w = home + '/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/' + stamp + '/';
+  var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
+  var setProg = function (st, x, y) { try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {} };
+  var stopServer = function () { try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
+  var log = function (m) { try { app.doShellScript('echo "$(date +%T) ' + m.replace(/"/g, "'") + '" >> ' + q(sup + 'log.txt')); } catch (e) {} };
+  try {
+    app.doShellScript('mkdir -p ' + q(sup) + ' ' + q(w + 'x') + ' ; : > ' + q(sup + 'log.txt'));
+    log('export ' + file);
+    // the progress server for the PDF tool
+    setProg(1);
+    writeFile(sup + 'srv.sh', SRV_SH);
+    app.doShellScript('pkill -f "UULA PDF/srv.sh" ; pkill -f "nc -l 127.0.0.1 47615" ; touch ' + q(sup + 'serve.on') + ' ; /bin/sh ' + q(sup + 'srv.sh') + ' >/dev/null 2>&1 & true');
+    // 1) the open presentation is saved first (the export reads the file on disk)
+    stage = 'save';
+    var base = file.replace(/^.*\//, ''), folder = file.replace(/\/[^\/]*$/, '').replace(/^.*\//, '');
+    app.runScript('if application "Microsoft PowerPoint" is running then\n' +
+      ' tell application "Microsoft PowerPoint"\n' +
+      '  repeat with i from 1 to (count of presentations)\n' +
+      '   try\n' +
+      '    set fn to (full name of presentation i) as text\n' +
+      '    if fn ends with ' + asq(base) + ' and fn contains ' + asq(folder) + ' then save presentation i\n' +
+      '   end try\n' +
+      '  end repeat\n' +
+      ' end tell\n' +
+      'end if', { in: 'AppleScript' });
+    // 2) a copy: Hindi digits, smaller pictures
+    stage = 'unzip'; setProg(2); log(stage);
+    app.doShellScript('/usr/bin/unzip -q -o ' + q(file) + ' -d ' + q(w + 'x'));
+    stage = 'prepare'; log(stage);
+    var info = macPrepare(w + 'x', a.ppi, prog, a.id);
+    stage = 'zip'; log(stage);
+    app.doShellScript('cd ' + q(w + 'x') + ' && /usr/bin/zip -q -X ' + q(conv) + " '[Content_Types].xml' && /usr/bin/zip -q -X -r " + q(conv) + " . -x '[Content_Types].xml'");
+    // 3) PowerPoint makes the PDF from the copy
+    stage = 'open'; setProg(4); log(stage);
+    app.runScript('with timeout of 600 seconds\n tell application "Microsoft PowerPoint" to open (POSIX file ' + asq(conv) + ')\nend timeout', { in: 'AppleScript' });
+    var found = false;
+    for (var i = 0; i < 240 && !found; i++) {
+      found = app.runScript('tell application "Microsoft PowerPoint"\n repeat with i from 1 to (count of presentations)\n  if (name of presentation i) as text is ' + asq(nm + '.pptx') + ' then return true\n end repeat\n return false\nend tell', { in: 'AppleScript' });
+      if (!found) delay(0.5);
+    }
+    if (!found) throw new Error('PowerPoint did not open the copy');
+    stage = 'pdf'; log(stage);
+    var saveErr = '';
+    try {
+      app.runScript('with timeout of 900 seconds\n tell application "Microsoft PowerPoint" to save presentation ' + asq(nm + '.pptx') + ' in (POSIX file ' + asq(pdf) + ') as save as PDF\nend timeout', { in: 'AppleScript' });
+    } catch (e1) {
+      saveErr = e1.message; log('save1 ' + saveErr);
+      app.runScript('set f to (POSIX file ' + asq(pdf) + ') as text\nwith timeout of 900 seconds\n tell application "Microsoft PowerPoint" to save presentation ' + asq(nm + '.pptx') + ' in f as save as PDF\nend timeout', { in: 'AppleScript' });
+    }
+    // the file is complete when its size stops changing
+    var last = -1;
+    for (i = 0; i < 600; i++) { var sz = fileSize(pdf); if (sz > 0 && sz === last) break; last = sz; delay(0.5); }
+    try { app.runScript('tell application "Microsoft PowerPoint" to close presentation ' + asq(nm + '.pptx') + ' saving no', { in: 'AppleScript' }); } catch (e2) {}
+    if (!(fileSize(pdf) > 0)) throw new Error('PowerPoint did not make the PDF');
+    // 4) the links, then the PDF goes next to the .pptx
+    stage = 'links'; setProg(5); log(stage);
+    var r = macFinish(pdf, info, file).split('\n'), dest = r.shift();
+    app.doShellScript('rm -rf ' + q(w));
+    setProg(6, String(fileSize(dest)), dest.replace(/^.*\//, '')); stopServer(); log('done ' + dest);
+    var b = macDialog(r.join('\n'), [MSG.show, MSG.open, MSG.ok]);
+    if (b === MSG.open) app.doShellScript('open ' + q(dest));
+    if (b === MSG.show) app.doShellScript('open -R ' + q(dest));
+  } catch (e) {
+    var m = '[' + stage + '] ' + (e.message || e);
+    log('error ' + m);
+    try { app.runScript('tell application "Microsoft PowerPoint" to close presentation ' + asq(nm + '.pptx') + ' saving no', { in: 'AppleScript' }); } catch (e3) {}
+    try { app.doShellScript('rm -rf ' + q(w)); } catch (e4) {}
+    setProg(-1, m); stopServer();
+    macDialog(MSG.failed + '\n' + m, [MSG.ok], true);
+  }
+  return '';
+}
+
 // entry: run script … with parameters {command, …}
 function run(argv) {
   var c = argv[0];
   if (c === 'version') return CORE_VERSION;
   if (c === 'msg') return MSG[argv[1]] || '';
+  if (c === 'ready') { macDialog(MSG.ready, [MSG.ok]); return ''; }
+  if (c === 'export') return macExport(argv[1]);
   if (c === 'parse') { var p = parseArg(argv[1]); return p.file + '\n' + p.ppi + '\n' + p.id; }
   if (c === 'progress') { writeFile(argv[1], progressJson(argv[2], +argv[3], argv[4], argv[5])); return ''; }
   if (c === 'prepare') return macPrepare(argv[1], +argv[2] || 200, argv[3], argv[4]);
