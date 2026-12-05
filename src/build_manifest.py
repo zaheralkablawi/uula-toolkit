@@ -9,7 +9,7 @@ SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent / 'build'
 U = 'https://zaheralkablawi.github.io/uula-toolkit/'
 ID = '36f5f959-c945-487a-b5d3-c33d6c76f199'
-VERSION = '1.6.0.0'
+VERSION = '1.7.0.0'
 # the tool buttons, in ribbon order: id, label, Arabic tip, hosts (from src/tools-list.js)
 tools = json.loads(subprocess.check_output(['node', '-e', '''
 global.window = {}; eval(require('fs').readFileSync('tools-list.js', 'utf8').replace(/var /g, 'global.'));

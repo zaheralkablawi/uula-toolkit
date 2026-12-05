@@ -134,7 +134,7 @@ for f in (SRC / 'assets').iterdir():
     if f.is_file(): shutil.copy(f, OUT / f.name)
 shutil.copytree(SRC / 'assets' / 'icons', OUT / 'icons')
 (OUT / 'mac').mkdir()
-for f in ('README.txt', 'install-mac.command'):
+for f in ('README.txt', 'install-mac.command', 'uninstall-mac.command', 'update-mac.sh'):
     shutil.copy(SRC / 'mac' / f, OUT / 'mac' / f)
 
 # ---------- the install file (ribbon buttons) ----------
@@ -145,9 +145,9 @@ if '--installers' in sys.argv:
     import zipfile
     zp = OUT / 'mac' / 'UULA-Toolkit-Mac.zip'
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
-        for f in ('UULA-Toolkit.xml', 'install-mac.command', 'README.txt'):
+        for f in ('UULA-Toolkit.xml', 'install-mac.command', 'uninstall-mac.command', 'update-mac.sh', 'README.txt'):
             info = zipfile.ZipInfo('UULA-Toolkit/' + f, (2026, 1, 1, 0, 0, 0))
-            info.external_attr = (0o755 if f.endswith('.command') else 0o644) << 16
+            info.external_attr = (0o755 if f.endswith(('.command', '.sh')) else 0o644) << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, (OUT / 'mac' / f).read_bytes())
     print('mac/UULA-Toolkit-Mac.zip')

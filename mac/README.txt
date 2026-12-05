@@ -1,6 +1,6 @@
 ﻿أداة UULA Toolkit لبرنامجي PowerPoint وWord (ماك)
 =====================================================
-كل أدوات علا في إضافة واحدة: Design وArabic Math وGraph وGeometry وDark وPPT Video Template.
+كل أدوات علا في إضافة واحدة: Design وArabic Math وGraph وDark وPPT Video Template وShapes.
 
 التثبيت:
 1) فك ضغط هذا الملف (دبل كلك عليه).
@@ -15,8 +15,9 @@
   ~/Library/Containers/com.microsoft.Word/Data/Documents/wef/
 (في Finder: Go ← Go to Folder، والصق المسار. أنشئ مجلد wef إن لم يكن موجودًا.)
 
-التحديثات والأدوات الجديدة تصل تلقائيًا، لا حاجة لإعادة التثبيت.
-للإزالة: احذف UULA-Toolkit.xml من المجلدين.
+التحديثات والأدوات الجديدة تصل تلقائيًا، وكذلك أزرار الشريط: تتحدث وحدها عند تشغيل الجهاز وكل 6 ساعات،
+وتظهر بعد إغلاق PowerPoint وWord وفتحهما. لا حاجة لإعادة التثبيت.
+للإزالة: افتح uninstall-mac.command بنفس الطريقة.
 
 المتطلبات: Microsoft 365 محدّث، وخط UULA Sans، واتصال بالإنترنت.
 
@@ -24,6 +25,6 @@
 UULA Toolkit for PowerPoint and Word (Mac)
 1) Unzip.  2) Right-click install-mac.command > Open > Open (first time only).
 3) Quit PowerPoint and Word (Cmd+Q) and open them again. The button is on the UULA Toolkit tab.
-Updates and new tools arrive automatically.
+Updates, new tools and ribbon buttons arrive automatically (ribbon: after restarting PowerPoint and Word).
 
 By Zaher Alkablawi
