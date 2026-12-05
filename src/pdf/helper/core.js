@@ -3,7 +3,7 @@
 // The helper downloads the newest copy of this file from the Toolkit site at every export (falls back to its own copy).
 // The pure part (XML → Hindi digits, image sizes, links) also runs in node for the tests (module.exports at the end).
 // Note: the build escapes every non-ASCII character of this file to \uXXXX (so the file is pure ASCII on the Mac).
-var CORE_VERSION = '1.1';
+var CORE_VERSION = '1.2';
 
 // ======================= pure part =======================
 var HD = '٠١٢٣٤٥٦٧٨٩';
@@ -442,13 +442,14 @@ function macExport(arg) {
   if (!/\.pptx$/i.test(file)) { macDialog(MSG.notPptx + '\n' + file, [MSG.ok], true); return ''; }
   var sup = home + '/Library/Application Support/UULA PDF/', prog = sup + 'progress.json';
   var stamp = app.doShellScript('date +%Y%m%d%H%M%S'), nm = 'UULA-PDF-' + stamp;
-  var w = home + '/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/' + stamp + '/';
+  // the work folder: other apps' containers are closed to the helper, so it is ours; PowerPoint asks once for access to it (Grant Access)
+  var w = sup + 'work/' + stamp + '/';
   var conv = w + nm + '.pptx', pdf = w + nm + '.pdf', stage = 'start';
   var setProg = function (st, x, y) { try { writeFile(prog, progressJson(a.id, st, x, y)); } catch (e) {} };
   var stopServer = function () { try { app.doShellScript('rm -f ' + q(sup + 'serve.on') + ' ; (sleep 6; pkill -f "nc -l 127.0.0.1 47615") >/dev/null 2>&1 &'); } catch (e) {} };
   var log = function (m) { try { app.doShellScript('echo "$(date +%T) ' + m.replace(/"/g, "'") + '" >> ' + q(sup + 'log.txt')); } catch (e) {} };
   try {
-    app.doShellScript('mkdir -p ' + q(sup) + ' ' + q(w + 'x') + ' ; : > ' + q(sup + 'log.txt'));
+    app.doShellScript('mkdir -p ' + q(sup) + ' && : > ' + q(sup + 'log.txt') + ' && rm -rf ' + q(sup + 'work') + ' && mkdir -p ' + q(w + 'x'));
     log('export ' + file);
     // the progress server for the PDF tool
     setProg(1);

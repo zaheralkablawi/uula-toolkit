@@ -132,7 +132,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
     بلا رد خلال 15 ث ← «لم يبدأ التصدير — تأكد من التنصيب». (لم يُجرَّب: هل يسمح WKWebView في الماك بطلب http://127.0.0.1 من صفحة https.)
   - `helper/UULA PDF.applescript` — التطبيق المساعد، **غلاف رفيع** (ASCII): ينزّل أحدث core.js ثم `run script core.js in "JavaScript"`
     بـ `{"export", <الرابط أو المسار>}` أو `{"ready"}`. كل العمل في `macExport` داخل core.js (يتحدّث وحده): يحفظ العرض المفتوح،
-    يفك الملف في `~/Library/Containers/com.microsoft.Powerpoint/Data/Library/Caches/UULA-PDF/<stamp>`، يحوّل ويصغّر،
+    يفك الملف في `~/Library/Application Support/UULA PDF/work/<stamp>` (جُرِّب: حاوية باوربوينت مغلقة أمام التطبيق المساعد؛ باوربوينت يطلب «Grant Access» لمجلد work مرة واحدة)، يحوّل ويصغّر،
     يفتح النسخة في باوربوينت ويحفظها PDF (AppleScript عبر `app.runScript`)، يضيف الروابط (PDFKit)، يحفظ بجانب الملف
     (يستبدل PDF سابقًا صنعه UULA PDF فقط؛ غير ذلك «… - UULA.pdf»). الخطأ يظهر مع المرحلة `[save|unzip|prepare|zip|open|pdf|links]`،
     وسجل في `~/Library/Application Support/UULA PDF/log.txt`. خادم التقدم `srv.sh` يكتبه core.js هناك.
