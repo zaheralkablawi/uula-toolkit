@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>UULA PDF</title>
 <style>body{margin:0;height:100vh;display:grid;place-items:center;background:#f3f5f8;color:#18212e;font:15px -apple-system,"Segoe UI",sans-serif;text-align:center}
 a{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:9px;background:#1f71de;color:#fff;text-decoration:none;font-weight:600}
-p{color:#5d6878;font-size:13px}</style></head><body>
-<div><b>UULA PDF</b><br><a id="go" href="#">تصدير PDF ←</a>
-<p>إذا سألك المتصفح: اسمح بفتح «UULA PDF».<br>لم يحدث شيء؟ ثبّت UULA PDF من أداة PDF ← القائمة.</p></div>
+p{color:#5d6878;font-size:13px;line-height:1.8}b.k{color:#1f71de}</style></head><body>
+<div><b style="font-size:18px">UULA PDF</b><br><a id="go" href="#">تصدير PDF ←</a>
+<p>إذا سألك المتصفح: فعّل <b class="k">Always allow</b> ثم اضغط <b class="k">Open UULA PDF</b>.<br>
+بعدها يبدأ التصدير، ويمكنك إغلاق هذه الصفحة. التقدم يظهر في أداة PDF.</p></div>
 <script>
-// opens the uulapdf:// link the PDF tool passed in the address (#…), for when PowerPoint does not open it itself
+// opens the uulapdf:// link that the PDF tool passed in the address (#…): PowerPoint does not open such links itself
 var u = decodeURIComponent(location.hash.slice(1));
-if (/^uulapdf:\/\//.test(u)) { document.getElementById('go').href = u; location.href = u; }
+if (/^uulapdf:\/\//.test(u)) { document.getElementById('go').href = u; location.href = u; setTimeout(function () { try { window.close(); } catch (e) {} }, 4000); }
 </script></body></html>
