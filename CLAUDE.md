@@ -121,7 +121,7 @@ git add -A && git commit -m "…" && git pull --rebase && git push
   المستودع يستضيف فقط ملفات التطبيق: `pdf/helper/core.js` (يتحدّث منه التطبيق) و`pdf/UULA-PDF-Mac.zip` و`pdf/UULA-PDF-Windows.zip` و`go.html`.
   روابط التنزيل: https://zaheralkablawi.github.io/uula-toolkit/pdf/UULA-PDF-Mac.zip و…/UULA-PDF-Windows.zip.
   أيقونة التطبيق (اعتمدها زاهر): صفحة PPT ← صفحة PDF بخطوط بيضاء وسهم على أزرق علا — `helper/icon.svg` ← `icon.png`
-  (المثبّت يحوّلها `applet.icns` بـ sips) و`win/icon.ico`.
+  (المثبّت يصنع `uula.icns` بـ sips+iconutil وينسخه أيضًا `applet.icns`/`droplet.icns` — التطبيق droplet بسبب `on open` — ويحذف Assets.car ويعيد تشغيل Dock/Finder؛ وcore.js يضع الأيقونة للتطبيق أثناء التشغيل من `pdf/helper/icon.png`) و`win/icon.ico`.
   ما يلي تاريخ البناء (صفحة الأداة `app.html` حُذفت):
 - الهدف: تصدير الباوربوينت إلى PDF مثل مذكرات علا: **أرقام هندية** في محتوى الشرائح (النص والمعادلات OMML، حتى لو كُتبت إنجليزية)،
   و**أرقام إنجليزية** في الغلاف ورقم الصفحة (مربع وسمه `MYNUMBER`) والخلفية (القوالب/الماستر لا تُلمس)، **روابط قابلة للضغط** (QR)،
@@ -158,6 +158,10 @@ git add -A && git commit -m "…" && git pull --rebase && git push
     `launch.vbs` (بلا نافذة سوداء)، `install.ps1`/`Install-UULA-PDF.cmd` (ينسخ إلى `%LOCALAPPDATA%\UULA PDF`، يسجّل `uulapdf` في HKCU، واختصار Send to).
     علامة PDF الويندوز: core.js يضع `cp:keywords = UULA PDF` في النسخة. الحزمة `pdf/UULA-PDF-Windows.zip`.
   - `helper/test-node.js` — اختبار node لخطوة prepare على ملف مفكوك.
+- **الحالة (6 ديسمبر 2026): زاهر اعتمد الأداة («ممتازة»)، core.js 2.1.** جُرِّب على ماكه: النافذة الجديدة، وتحويل ٤ ملفات متتالية بنجاح.
+  لم يُجرَّب بعد: مكان الحفظ «تغيير…» (2.1)، سحب عدة ملفات على أيقونة التطبيق (يحتاج تنصيب «UULA PDF Installer 4»)، ونسخة الويندوز كلها.
+  على ماكه: `~/Desktop/ppt to pdf/` فيه MA9S2.pptx/pdf (المرجع) وملفات التنصيب. الاختبار: `test-node.js <مجلد مفكوك> <ppi> "<شرائح إنجليزية>"`.
+  نوافذ اختيار الملفات (NSOpenPanel) لا يستطيع Claude الكتابة فيها بالتحكم الخلفي؛ زاهر يضيف الملفات بنفسه.
 - اختُبر: التحويل والروابط وحساب الصور على MA9S2.pptx (node + PIL بدل sips). يحتاج تجربة على الماك (AppleScript/JXA/PDFKit/nc) وعلى الويندوز (PowerShell/Chakra/COM).
 
 ## ما حُذف عمدًا (لا تُرجعه دون طلب)
