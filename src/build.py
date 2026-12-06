@@ -161,7 +161,7 @@ for f in (SRC / 'assets').iterdir():
     if f.is_file(): shutil.copy(f, OUT / f.name)
 shutil.copytree(SRC / 'assets' / 'icons', OUT / 'icons')
 (OUT / 'mac').mkdir()
-for f in ('README.txt', 'install-mac.command', 'uninstall-mac.command', 'update-mac.sh'):
+for f in ('README.txt', 'install-mac.command', 'uninstall-mac.command', 'update-mac.sh', 'install.sh'):
     shutil.copy(SRC / 'mac' / f, OUT / 'mac' / f)
 
 # ---------- the install file (ribbon buttons) ----------

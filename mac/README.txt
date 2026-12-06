@@ -10,6 +10,9 @@
 4) في تبويب UULA Toolkit: زر UULA Toolkit (قائمة الأدوات) وزر لكل أداة يفتحها في نافذة خاصة بها، فتفتح أكثر من أداة معًا.
    إذا لم يظهر: إدراج (Insert) ← الوظائف الإضافية (Add-ins) ← My Add-ins.
 
+أسهل طريقة (بلا فك ضغط ولا سماح من الإعدادات): افتح Terminal والصق هذا السطر ثم Enter:
+  curl -fsSL https://zaheralkablawi.github.io/uula-toolkit/mac/install.sh | sh
+
 بدون الملف التنفيذي: انسخ UULA-Toolkit.xml إلى المجلدين:
   ~/Library/Containers/com.microsoft.Powerpoint/Data/Documents/wef/
   ~/Library/Containers/com.microsoft.Word/Data/Documents/wef/
