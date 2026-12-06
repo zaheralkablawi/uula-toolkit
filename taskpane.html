@@ -7,6 +7,9 @@
 <script>
 // always open the newest version (no waiting for cached copies after an update):
 // a tool's own ribbon button (?tool=<id>) opens that tool, the UULA Toolkit button opens the tools list, "أدوات أخرى" (?more=1) the tools without a ribbon button
+// the install file's version (mv) is kept for this pane: update-notice.js asks for a new install when it is older than version.json
+// (install files before 1.8.0.0 send no mv → "0")
+try { var mv=(location.search.match(/[?&]mv=([0-9.]+)/)||[])[1]; sessionStorage.setItem('tk-mv', mv||'0'); } catch(e){}
 (function(){ var done=false, t=(location.search.match(/[?&]tool=([a-z0-9-]+)/)||[])[1], more=/[?&]more=1/.test(location.search);
   var go=function(){ if(done) return; done=true; location.replace((t ? 'tools/'+t+'/app.html?' : more ? 'index.html?more=1&' : 'index.html?')+'v='+Date.now()); };
   try { if (window.Office && Office.onReady) Office.onReady(go); else go(); } catch(e){ go(); }

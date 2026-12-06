@@ -52,7 +52,8 @@ TOOL_CSS = {
 }
 read = lambda p: p.read_text(encoding='utf8')
 TIPS = read(SRC / 'tips.js')
-SCRIPTS = (read(SRC / 'menu-icons.js') + read(SRC / 'home-bar.js') + TIPS).replace('</script', '<\\/script')
+NOTICE = read(SRC / 'update-notice.js')
+SCRIPTS = (read(SRC / 'menu-icons.js') + read(SRC / 'home-bar.js') + TIPS + NOTICE).replace('</script', '<\\/script')
 PARTS = {'THEME': read(SRC / 'theme.css'), 'TOOL_CSS': TOOL_CSS, 'SCRIPTS': SCRIPTS,
          'MATH_LOGO': MATH_LOGO, 'GRAPH_LOGO': GRAPH_LOGO, 'COVER_LOGO': COVER_LOGO, 'DARK_HALF': DARK_HALF,
          'RESTYLE_OLD': RESTYLE_OLD, 'RESTYLE_LOGO': RESTYLE_LOGO}
@@ -148,7 +149,7 @@ mi = '/*MI*/\n' + read(SRC / 'menu-icons.js') + '/*MI-END*/\n'
 h = re.sub(r'/\*MI\*/\n(?:.*?/\*MI-END\*/\n)?', lambda m: mi, h, count=1, flags=re.S)
 tl = '/*TL*/\n' + read(SRC / 'tools-list.js') + '/*TL-END*/\n'
 h = re.sub(r'/\*TL\*/\n(?:.*?/\*TL-END\*/\n)?', lambda m: tl, h, count=1, flags=re.S)
-tips = "/*TIPS*/\nwindow.TK_TOOL = 'home';\n" + TIPS.replace('</script', '<\\/script') + '/*TIPS-END*/\n'
+tips = "/*TIPS*/\nwindow.TK_TOOL = 'home';\n" + (TIPS + NOTICE).replace('</script', '<\\/script') + '/*TIPS-END*/\n'
 h = re.sub(r'/\*TIPS\*/\n(?:.*?/\*TIPS-END\*/\n)?', lambda m: tips, h, count=1, flags=re.S)
 (OUT / 'index.html').write_text(h, encoding='utf8')
 print('index.html: menu icons and tooltips updated')
@@ -165,6 +166,21 @@ for f in ('README.txt', 'install-mac.command', 'uninstall-mac.command', 'update-
 
 # ---------- the install file (ribbon buttons) ----------
 subprocess.run([sys.executable, str(SRC / 'build_manifest.py')], check=True)
+
+# ---------- version.json: the newest install file, for the "install again" notice (update-notice.js) ----------
+# notify_after: a new VERSION waits NOTIFY_DAYS before the notice shows, so the automatic update (1.7.0.0+) can bring it first.
+# It is kept from the published version.json while VERSION stays the same.
+import datetime
+NOTIFY_DAYS = 3
+VERSION = re.search(r"VERSION = '([0-9.]+)'", read(SRC / 'build_manifest.py')).group(1)
+old = {}
+try: old = json.loads(read(ROOT / 'version.json'))
+except Exception: pass
+after = old.get('notify_after') if old.get('version') == VERSION else (
+    datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=NOTIFY_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
+(OUT / 'version.json').write_text(json.dumps({'version': VERSION, 'notify_after': after,
+    'mac': PAGES + 'uula-toolkit/mac/UULA-Toolkit-Mac.zip', 'windows': PAGES + 'uula-toolkit/windows/UULA-Toolkit-Windows.zip'}, indent=1) + '\n', encoding='utf8')
+print('version.json', VERSION, 'notice after', after)
 
 # ---------- the install zips (only with --installers: needed when the install file changed) ----------
 if '--installers' in sys.argv:

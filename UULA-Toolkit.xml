@@ -5,11 +5,11 @@
   xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
   xsi:type="TaskPaneApp">
   <Id>36f5f959-c945-487a-b5d3-c33d6c76f199</Id>
-  <Version>1.7.0.0</Version>
+  <Version>1.8.0.0</Version>
   <ProviderName>Zaher Alkablawi</ProviderName>
   <DefaultLocale>ar-SA</DefaultLocale>
   <DisplayName DefaultValue="UULA Toolkit"/>
-  <Description DefaultValue="كل أدوات علا للباوربوينت والوورد في إضافة واحدة: Design وArabic Math وGraph وDark وPPT Video Template."/>
+  <Description DefaultValue="كل أدوات علا للباوربوينت والوورد في إضافة واحدة: Design وArabic Math وGraph وDark وPPT Video Template وShapes."/>
   <IconUrl DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icon-64.png"/>
   <SupportUrl DefaultValue="https://github.com/zaheralkablawi/uula-toolkit"/>
@@ -21,7 +21,7 @@
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html"/>
+    <SourceLocation DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?mv=1.8.0.0"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -90,6 +90,16 @@
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>UULA_cover</TaskpaneId><SourceLocation resid="T.cover.u"/></Action>
                 </Control>
               </Group>
+              <Group id="UULATK.G_shapesP">
+                <Label resid="T.shapes"/>
+                <Icon><bt:Image size="16" resid="T.shapes.i16"/><bt:Image size="32" resid="T.shapes.i32"/><bt:Image size="80" resid="T.shapes.i80"/></Icon>
+                <Control xsi:type="Button" id="UULATK.T_shapesP">
+                  <Label resid="T.shapes"/>
+                  <Supertip><Title resid="T.shapes"/><Description resid="T.shapes.tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="T.shapes.i16"/><bt:Image size="32" resid="T.shapes.i32"/><bt:Image size="80" resid="T.shapes.i80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>UULA_shapes</TaskpaneId><SourceLocation resid="T.shapes.u"/></Action>
+                </Control>
+              </Group>
               <Group id="UULATK.GMoreP">
                 <Label resid="TK.More"/>
                 <Icon><bt:Image size="16" resid="TK.MoreI16"/><bt:Image size="32" resid="TK.MoreI32"/><bt:Image size="80" resid="TK.MoreI80"/></Icon>
@@ -149,6 +159,16 @@
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>UULA_graph</TaskpaneId><SourceLocation resid="T.graph.u"/></Action>
                 </Control>
               </Group>
+              <Group id="UULATK.G_shapesD">
+                <Label resid="T.shapes"/>
+                <Icon><bt:Image size="16" resid="T.shapes.i16"/><bt:Image size="32" resid="T.shapes.i32"/><bt:Image size="80" resid="T.shapes.i80"/></Icon>
+                <Control xsi:type="Button" id="UULATK.T_shapesD">
+                  <Label resid="T.shapes"/>
+                  <Supertip><Title resid="T.shapes"/><Description resid="T.shapes.tip"/></Supertip>
+                  <Icon><bt:Image size="16" resid="T.shapes.i16"/><bt:Image size="32" resid="T.shapes.i32"/><bt:Image size="80" resid="T.shapes.i80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>UULA_shapes</TaskpaneId><SourceLocation resid="T.shapes.u"/></Action>
+                </Control>
+              </Group>
               <Group id="UULATK.GMoreD">
                 <Label resid="TK.More"/>
                 <Icon><bt:Image size="16" resid="TK.MoreI16"/><bt:Image size="32" resid="TK.MoreI32"/><bt:Image size="80" resid="TK.MoreI80"/></Icon>
@@ -188,15 +208,19 @@
         <bt:Image id="T.cover.i16" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/cover-16.png"/>
         <bt:Image id="T.cover.i32" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/cover-32.png"/>
         <bt:Image id="T.cover.i80" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/cover-80.png"/>
+        <bt:Image id="T.shapes.i16" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/shapes-16.png"/>
+        <bt:Image id="T.shapes.i32" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/shapes-32.png"/>
+        <bt:Image id="T.shapes.i80" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/icons/shapes-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="TK.Url" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html"/>
-        <bt:Url id="TK.MoreU" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?more=1"/>
-        <bt:Url id="T.restyle.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=restyle"/>
-        <bt:Url id="T.math.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=math"/>
-        <bt:Url id="T.graph.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=graph"/>
-        <bt:Url id="T.dark.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=dark"/>
-        <bt:Url id="T.cover.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=cover"/>
+        <bt:Url id="TK.Url" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?mv=1.8.0.0"/>
+        <bt:Url id="TK.MoreU" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?more=1&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.restyle.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=restyle&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.math.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=math&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.graph.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=graph&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.dark.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=dark&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.cover.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=cover&amp;mv=1.8.0.0"/>
+        <bt:Url id="T.shapes.u" DefaultValue="https://zaheralkablawi.github.io/uula-toolkit/taskpane.html?tool=shapes&amp;mv=1.8.0.0"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="TK.Tab" DefaultValue="UULA Toolkit"/>
@@ -208,6 +232,7 @@
         <bt:String id="T.graph" DefaultValue="Graph"/>
         <bt:String id="T.dark" DefaultValue="Dark"/>
         <bt:String id="T.cover" DefaultValue="PPT Video Template"/>
+        <bt:String id="T.shapes" DefaultValue="Shapes"/>
       </bt:ShortStrings>
       <bt:LongStrings>
         <bt:String id="TK.Tip" DefaultValue="كل أدوات علا في مكان واحد"/>
@@ -217,6 +242,7 @@
         <bt:String id="T.graph.tip" DefaultValue="رسم الدوال وإدراجها صورةً. تفتح في نافذة خاصة بها."/>
         <bt:String id="T.dark.tip" DefaultValue="تقسيم أوراق العمل وتحويلها إلى الوضع الداكن. تفتح في نافذة خاصة بها."/>
         <bt:String id="T.cover.tip" DefaultValue="شريحة الغلاف والشرائح الداخلية من قالب فيديو علا. تفتح في نافذة خاصة بها."/>
+        <bt:String id="T.shapes.tip" DefaultValue="رسم شكل هندسي من صورة بالذكاء الاصطناعي. تفتح في نافذة خاصة بها."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

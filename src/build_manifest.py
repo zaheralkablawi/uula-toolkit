@@ -9,7 +9,9 @@ SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent / 'build'
 U = 'https://zaheralkablawi.github.io/uula-toolkit/'
 ID = '36f5f959-c945-487a-b5d3-c33d6c76f199'
-VERSION = '1.7.0.0'
+VERSION = '1.8.0.0'
+# every ribbon URL carries mv=<VERSION>: the panes compare it with version.json and ask for a new install if older (update-notice.js)
+MV = 'mv=' + VERSION
 # the tool buttons, in ribbon order: id, label, Arabic tip, hosts (from src/tools-list.js)
 tools = json.loads(subprocess.check_output(['node', '-e', '''
 global.window = {}; eval(require('fs').readFileSync('tools-list.js', 'utf8').replace(/var /g, 'global.'));
@@ -61,8 +63,8 @@ def host(name):
 images = ''.join(f'        <bt:Image id="TK.Icon{s}" DefaultValue="{U}icon-{s}.png"/>\n' for s in (16, 32, 80))
 images += ''.join(f'        <bt:Image id="TK.MoreI{s}" DefaultValue="{U}icons/more-{s}.png"/>\n' for s in (16, 32, 80))
 images += ''.join(f'        <bt:Image id="T.{t["id"]}.i{s}" DefaultValue="{U}icons/{t["id"]}-{s}.png"/>\n' for t in tools for s in (16, 32, 80))
-urls = f'        <bt:Url id="TK.Url" DefaultValue="{U}taskpane.html"/>\n        <bt:Url id="TK.MoreU" DefaultValue="{U}taskpane.html?more=1"/>\n'
-urls += ''.join(f'        <bt:Url id="T.{t["id"]}.u" DefaultValue="{U}taskpane.html?tool={t["id"]}"/>\n' for t in tools)
+urls = f'        <bt:Url id="TK.Url" DefaultValue="{U}taskpane.html?{MV}"/>\n        <bt:Url id="TK.MoreU" DefaultValue="{U}taskpane.html?more=1&amp;{MV}"/>\n'
+urls += ''.join(f'        <bt:Url id="T.{t["id"]}.u" DefaultValue="{U}taskpane.html?tool={t["id"]}&amp;{MV}"/>\n' for t in tools)
 short = '        <bt:String id="TK.Tab" DefaultValue="UULA Toolkit"/>\n        <bt:String id="TK.Group" DefaultValue="UULA"/>\n        <bt:String id="TK.Button" DefaultValue="UULA Toolkit"/>\n        <bt:String id="TK.More" DefaultValue="أدوات أخرى"/>\n'
 short += ''.join(f'        <bt:String id="T.{t["id"]}" DefaultValue="{escape(t["name"])}"/>\n' for t in tools)
 long_ = '        <bt:String id="TK.Tip" DefaultValue="كل أدوات علا في مكان واحد"/>\n        <bt:String id="TK.MoreTip" DefaultValue="الأدوات الجديدة: تظهر هنا تلقائيًا دون تثبيت جديد."/>\n'
@@ -92,7 +94,7 @@ xml = f'''<?xml version="1.0" encoding="UTF-8"?>
     <Host Name="Document"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="{U}taskpane.html"/>
+    <SourceLocation DefaultValue="{U}taskpane.html?{MV}"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
