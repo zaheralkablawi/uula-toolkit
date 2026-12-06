@@ -201,9 +201,14 @@ try { if (MORE) sessionStorage.setItem('tk-more', '1'); else MORE = sessionStora
 const row = t => '<button type="button" class="tool" data-id="' + t.id + '"><svg class="ic" viewBox="0 0 32 32" aria-hidden="true">' + t.icon + '</svg>' +
   '<span class="tx"><b>' + t.name + '</b><small>' + desc(t) + '</small></span>' +
   '<svg class="go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></button>';
+// a tool with  ribbon: '<VERSION>'  got its button in that install file: older install files (tk-mv) still show it in "أدوات أخرى"
+const tkOlder = (a, b) => { a = String(a).split('.'); b = String(b).split('.');
+  for (let i = 0; i < 4; i++) { const x = +a[i] || 0, y = +b[i] || 0; if (x !== y) return x < y; } return false; };
+let MV = null; try { MV = sessionStorage.getItem('tk-mv'); } catch (e) {}
+const noButton = t => t.ribbon === false || (typeof t.ribbon === 'string' && MV !== null && tkOlder(MV, t.ribbon));
 function draw() {
   const avail = ordered().filter(t => !host || t.hosts.includes(host));
-  const pool = MORE ? avail.filter(t => t.ribbon === false) : avail;   // "أدوات أخرى": only the tools without a ribbon button
+  const pool = MORE ? avail.filter(noButton) : avail;   // "أدوات أخرى": only the tools without a ribbon button on this device
   const list = pool.filter(isOn), canAdd = pool.some(t => !isOn(t));
   const addBtn = canAdd ? '<button type="button" class="addTool" id="addTool">' + IC_ADD + T('addTitle') + '</button>' : '';
   if (!list.length) {

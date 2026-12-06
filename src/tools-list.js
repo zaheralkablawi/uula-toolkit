@@ -4,6 +4,7 @@ var TK_C = '<circle cx="16" cy="16" r="12.5" fill="none" stroke="#1f71de" stroke
 // ---- the tools list: to add a new tool, add one line here and put its page in tools/<id>/app.html ----
 // A new tool with  ribbon: false  has no ribbon button of its own (no new install file needed):
 // it shows at once in the "أدوات أخرى" ribbon button (and in the full tools list).
+// When it gets a button, write  ribbon: '<new VERSION>'  so devices with an older install file still find it in "أدوات أخرى".
 // A tool with  default: false  is not in the user's list until they add it (☰ ← تحرير الأدوات ← إضافة أداة).
 // Users can remove any tool from their list and add it again; saved on their device (tk-hidden, tk-added).
 var TK_TOOLS = [
@@ -22,7 +23,7 @@ var TK_TOOLS = [
   { id: 'cover', name: 'PPT Video Template', hosts: ['ppt'],
     desc: { ppt: 'شريحة الغلاف والشرائح الداخلية من قالب فيديو علا', ppt_en: 'Cover and inner slides from the UULA video template' },
     icon: TK_C + '<rect x="8.6" y="11" width="14.8" height="10" rx="1.6" fill="#1f71de"/><path d="M12 15h8M13.5 18h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>' },
-  { id: 'shapes', name: 'Shapes', hosts: ['ppt', 'word'],
+  { id: 'shapes', name: 'Shapes', hosts: ['ppt', 'word'], ribbon: '1.8.0.0',
     desc: { ppt: 'رسم شكل هندسي من صورة بالذكاء الاصطناعي', ppt_en: 'Redraw a geometry figure from an image with AI' },
     icon: TK_C + '<path d="M9.6 21.6L14.6 11.2L22.4 21.6z" fill="none" stroke="#1f71de" stroke-width="2.1" stroke-linejoin="round"/><path d="M21 7.6l.75 1.95 1.95.75-1.95.75L21 13l-.75-1.95-1.95-.75 1.95-.75z" fill="#1f71de"/>' }
 ];
