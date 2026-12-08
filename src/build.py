@@ -44,7 +44,8 @@ RESTYLE_LOGO = '<rect x="10.5" y="9" width="11" height="14" rx="1.6" fill="#1f71
 # per-tool look fixes (headers line up, one blue, same sizes) — on top of src/theme.css
 TOOL_CSS = {
     'dark': '.dbtn{height:30px!important;font-size:13.5px!important;border-radius:8px!important}.sbody b{font-size:13.5px}',
-    'cover': '#tPos button,#iPos button{font-weight:600!important}',
+    'cover': '#tPos button,#iPos button{font-weight:600!important}'
+             '#tType button{height:auto!important;min-height:26px!important;padding:3px 2px!important;font-size:11.5px!important}',
     'math': 'body{font-size:14px}h1{margin-right:0!important;position:relative;left:2px}',
     'graph': ':root{--bg:#f3f5f8;--line:#d9dfe7;--fg:#18212e;--muted:#5d6878;--accent:#1f71de}'
              'body>footer,#app>footer,footer{font-size:11.5px!important;color:#5d6878!important;text-align:center}.brand{position:relative;right:4px}',
@@ -116,6 +117,12 @@ for tool, src in TOOLS.items():
 tpl = OUT / 'tools' / 'cover' / 'templates'
 shutil.rmtree(tpl, ignore_errors=True)
 shutil.copytree(SRC / 'cover-templates', tpl)
+# + any template UULA Dark has that is missing here (e.g. a new cover type), so its thumbnails/slides never 404
+_dark_tpl = ROOT.parent / 'uula-dark' / 'templates'
+if _dark_tpl.is_dir():
+    for f in _dark_tpl.iterdir():
+        if f.is_file() and not (tpl / f.name).exists():
+            shutil.copy2(f, tpl / f.name); print('cover template from uula-dark:', f.name)
 
 # ---------- PDF (UULA PDF app, not a Toolkit tool since Dec 2026): the helper's files on the site (UULA PDF.app, made on the Mac by install-mac.command) ----------
 # pdf/helper/core.js is downloaded by the helper at every export (newest work, no reinstall); the zip installs the helper.
