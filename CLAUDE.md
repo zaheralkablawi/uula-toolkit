@@ -70,7 +70,7 @@
   - `runtime.js` (← `tk-runtime.js`)، `theme.css`، `tips.js`، `home-bar.js`، `menu-icons.js` — الأجزاء المشتركة التي تُضاف لكل أداة.
   - `taskpane.html` — المحمِّل.
   - `assets/` — `logo.png` و`icon-*.png`، و`assets/icons/<id>-{16,32,80}.png` أيقونات أزرار الشريط.
-  - `cover-templates/` — قوالب PPT Video Template (تُنسخ إلى `tools/cover/templates`).
+  - `cover-templates/` — قوالب PPT Video Template (تُنسخ إلى `tools/cover/templates`، ويُضاف إليها أي قالب موجود في `../uula-dark/templates` وناقص هنا؛ الصفحة تطلب `templates/` نسبةً إلى `tools/cover/`).
   - `mac/` — `install-mac.command` و`uninstall-mac.command` و`update-mac.sh` و`README.txt` (داخل ملف الماك).
   - `windows/` — مثبّت الويندوز (Go: `main.go` فيه وضع `--update`، `go.mod`، `build.sh`، `pkg/` فيه ملفات cmd و`update.ps1`).
   - `math/` `graph/` `restyle/` `dark/` — نسخ احتياطية لصفحات الأدوات (تُستخدم إذا لم توجد المستودعات المجاورة). ليست مكان تعديل الأدوات.
