@@ -71,7 +71,7 @@
       ['#roles .tbtn, #solRoles .tbtn', function (el) { var n = el.textContent.trim(), own = el.getAttribute('title') || el.dataset.tip; if (own && own !== n) return E(own, own, n); return E('● حدّد ثم اضغط ← «' + n + '»', '● Select, then press → "' + n + '"', n); }],
       ['#spV', E('↕ مسافات رأسية على شبكة الصفحة · ● بين المحدد فقط', '↕ Vertical gaps on the page grid · ● selection only')],
       ['#spH', E('↔ محاذاة أفقية حسب الاختيار · الإطار يرجع لعرض الصفحة', '↔ Horizontal alignment as chosen · frames back to page width')],
-      ['#spD', E('يوزّع الفراغ بالتساوي على الشريحة · ● بين المحدد فقط', 'Shares the free space evenly · ● selection only')],
+      ['#spD', E('نفس المسافة تحت كل جزء حتى آخر خط · ● بين المحدد فقط', 'Same space under every part, to the last line · ● selection only')],
       ['#hAlign [data-v="auto"]', E('الأنسب لكل مربع', 'Best for each box')],
       ['#hAlign [data-v="right"]', E('إلى اليمين', 'To the right')],
       ['#hAlign [data-v="left"]', E('إلى اليسار', 'To the left')],
