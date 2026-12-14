@@ -8,6 +8,8 @@
 |---|---|---|---|
 | Design (= UULA Restyle) | `restyle` | `uula-restyle` | باوربوينت + وورد |
 | Arabic Math | `math` | `uula-math` | باوربوينت + وورد |
+
+- Arabic Math 2.0 (2026-12-14): إذا اختار المستخدم «النسخة القديمة 1.1» من قائمته (`localStorage['aeq-classic']='1'`) يفتح `tk-runtime.js` الملف `uula-math/classic/app.html` بدل `app.html` (السطر نفسه في `src/runtime.js`).
 | Graph | `graph` | `uula-graph` | باوربوينت + وورد |
 | Dark | `dark` | `uula-dark` | باوربوينت |
 | PPT Video Template | `cover` | `uula-dark` (صفحة Dark في وضع cover) | باوربوينت |

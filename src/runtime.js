@@ -6,6 +6,8 @@
 (function () {
   'use strict';
   var TOOL = window.TK_TOOL, SRC = window.TK_SRC;
+  // Arabic Math: the old version 1.1 when the user chose it from its menu (Zaher 2026-12-14)
+  if (TOOL === 'math') { try { if (localStorage.getItem('aeq-classic') === '1') SRC = SRC.replace(/app\.html$/, 'classic/app.html'); } catch (e) {} }
   /*TK_PARTS*/
 
   function rx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
