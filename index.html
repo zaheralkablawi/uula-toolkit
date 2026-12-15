@@ -417,7 +417,7 @@ window.TK_TOOL = 'home';
       ['.scopeSeg [data-v="all"]', E('كل الشرائح', 'All slides')],
       ['#goBtn', E('الشريحة كاملة ← خط · ألوان · شبكة', 'Whole slide → font · colours · grid', 'تحويل الشريحة لستايل علا', 'Restyle the slide')],
       ['#roles .tbtn, #solRoles .tbtn', function (el) { var n = el.textContent.trim(), own = el.getAttribute('title') || el.dataset.tip; if (own && own !== n) return E(own, own, n); return E('● حدّد ثم اضغط ← «' + n + '»', '● Select, then press → "' + n + '"', n); }],
-      ['#spV', E('↕ مسافات رأسية على شبكة الصفحة · ● بين المحدد فقط', '↕ Vertical gaps on the page grid · ● selection only')],
+      ['#spV', E('↔ ثم ↕ محاذاة أفقية ثم مسافات رأسية · ● بين المحدد فقط', '↔ then ↕ horizontal, then vertical gaps · ● selection only')],
       ['#spH', E('↔ محاذاة أفقية حسب الاختيار · الإطار يرجع لعرض الصفحة', '↔ Horizontal alignment as chosen · frames back to page width')],
       ['#spD', E('نفس المسافة تحت كل جزء حتى آخر خط · ● بين المحدد فقط', 'Same space under every part, to the last line · ● selection only')],
       ['#hAlign [data-v="auto"]', E('الأنسب لكل مربع', 'Best for each box')],
