@@ -150,8 +150,13 @@ body.vis-lay .p2sec.vis-tools .p2strip{flex:none;margin:0;padding:0;background:n
 body.vis-lay .symhead.tbar>.iconbar>.ibg{order:1;flex:var(--n,3) 1 0;min-width:0;max-width:calc(var(--n,3)*36px + 12px)}
 body.vis-lay .symhead.tbar>.iconbar>.ibg>*{flex:1 1 0;min-width:0;max-width:34px;padding-left:0;padding-right:0}
 body.vis-lay .symhead.tbar .visout{order:2}
-body.vis-lay .symhead.tbar>.airow{order:3;flex:1 1 0;min-width:0;max-width:34px}
+body.vis-lay .symhead.tbar>.airow{order:3;flex:var(--n,1) 1 0;min-width:0;max-width:calc(var(--n,1)*36px);display:flex;gap:3px}
+body.vis-lay .symhead.tbar>.airow>*{flex:1 1 0;min-width:0;max-width:34px}
 body.vis-lay .symhead.tbar>.airow #ocrBtn{width:100%;min-width:0}
+/* in PowerPoint more buttons show (insert, edit, Shapes): a small gap between buttons, and they shrink a little instead of touching (Zaher 2026-12-14) */
+body.vis-lay .symhead.tbar>.iconbar>.ibg{gap:3px}
+body.vis-lay .symhead.tbar>.iconbar>.ibg>*,body.vis-lay .symhead.tbar>.airow>*{overflow:hidden}
+body.vis-lay .symhead.tbar>.iconbar>.ibg>* svg,body.vis-lay .symhead.tbar>.airow>* svg{max-width:100%;flex:none}
 body.vis-lay .symhead.tbar::after{content:'';order:4;flex-basis:100%;height:0}
 body.vis-lay .symhead.tbar .fmtg .field>*{order:5;flex:1 1 0;min-width:0}
 body.vis-lay .symhead.tbar>.label,body.vis-lay .symhead.tbar>#ocrStatus,body.vis-lay .symhead.tbar>input{order:6}
@@ -202,8 +207,8 @@ body.vis-lay .vsel-l{direction:ltr}
 #visGrid .vgdlv{justify-self:stretch;align-self:stretch;border-right:3px solid #e0322b;margin:-3px 0}
 /* ✎ hide tools / symbols (Zaher 2026-12-14) */
 
-.vis-hed{flex:none;align-self:center;min-width:26px;height:24px;margin-inline-start:4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:#2e5f80;cursor:pointer;font:inherit;font-size:12px;padding:0 5px;white-space:nowrap}
-.vis-hed.on{background:#1f71de;color:#fff;border-color:#1f71de}
+/* .vis-hed: now the ✎ buttons up top (class ib, as ☰) */
+header .vis-hed.on{background:#1f71de;color:#fff;border-color:#1f71de}
 body.vis-lay .p2items button.vis-h{display:none!important}
 body.vis-lay .p2sec.vis-editing .p2items button{outline:1px dashed #8fb0d8;outline-offset:-2px}
 body.vis-lay .p2items button.vis-hx{opacity:.3;outline:1.5px dashed #e0322b!important}
@@ -220,7 +225,107 @@ body.vis-lay .p2items button.vis-hx{opacity:.3;outline:1.5px dashed #e0322b!impo
 #visGrid.vg-side>.vgh .vgcl{display:grid;grid-template-columns:repeat(2,16px);gap:4px}
 /* code mode keeps the same layout (Zaher 2026-12-14): the picture box over a short code box, together about the visual box's height */
 body.vis-lay:not(.vis-on) #visBox{min-height:68px;max-height:200px;margin-bottom:4px}
-body.vis-lay:not(.vis-on) #src{height:44px!important;min-height:44px!important;resize:none!important}
+body.vis-lay:not(.vis-on) #src{height:var(--codeh,44px)!important;min-height:var(--codeh,44px)!important;max-height:none!important;resize:none!important}
+body.vis-lay .symhead.tbar>.iconbar>.ibg>span{display:flex}
+body.vis-lay .symhead.tbar>.iconbar>.ibg>span>button{width:100%;min-width:0;padding-left:0;padding-right:0}
+
+/* no «الأدوات» word: the tools use the whole width (Zaher 2026-12-14) */
+body.vis-lay .p2sec.vis-tools .p2strip{display:none!important}
+/* ✎ edit tools / ✎ edit symbols: two buttons up top beside ☰, same look as ☰ */
+header .appmenu:has(.vis-heds){display:flex;gap:6px;align-items:center}
+header .vis-heds{display:inline-flex;gap:6px;align-items:center}
+header .vis-hed{margin:0}
+
+/* insert · ✨ · edit an old picture · copy picture: one row under the writing box, at its bottom left (Zaher 2026-12-14) */
+.visact{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.visact>*{flex:none;width:38px!important;height:32px!important;min-width:0;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.visact>[hidden]{display:none!important}
+.visact #ocrBtn{font-size:0;border:1px solid var(--line);background:var(--panel)}
+.visact #ocrBtn svg{width:16px!important;height:16px!important;min-width:16px}
+.visact>*{margin:0!important}
+.visact #insertDoc{order:99}
+.visact #insertDoc{width:44px!important;padding:0}
+body.vis-lay .symhead.tbar>.airow:not(:has(> :not([hidden]))){display:none}
+.visact #ocrBtn{gap:0}.visact #ocrBtn>:not(svg){display:none}
+/* one toolbar row with small icons (Zaher 2026-12-14): the format controls join the buttons, no arrows, one size */
+body.vis-lay .symhead.tbar::after{display:none!important}
+body.vis-lay .symhead.tbar{flex-wrap:nowrap!important;gap:4px!important;align-items:center}
+body.vis-lay .symhead.tbar .fmtg{order:5!important;flex:0 0 auto!important;display:flex!important;gap:3px!important;margin:0!important;padding:0!important;border:0!important}
+body.vis-lay .symhead.tbar .fmtg .field{display:contents!important}
+body.vis-lay .symhead.tbar .fmtg .field>*,body.vis-lay .symhead.tbar .fmtg .vsel{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:28px!important}
+body.vis-lay .symhead.tbar .fmtg .vsel>select{width:26px!important;height:28px!important;padding:0!important}
+body.vis-lay .symhead.tbar .vsel-a{display:none!important}
+body.vis-lay .symhead.tbar .vsel-l{inset:0!important;font-size:12px!important}
+body.vis-lay .symhead.tbar .fmtg .colorbtn{padding:0!important;justify-content:center}
+body.vis-lay .symhead.tbar .fmtg .colorbtn>:not(.sw):not([class*="sw"]){display:none}
+body.vis-lay .symhead.tbar .fmtg .alwrap #alignBtn{width:26px!important;height:28px!important;padding:0!important}
+body.vis-lay .symhead.tbar>.iconbar>.ibg>*{height:28px!important;max-width:28px!important;min-width:0!important}
+body.vis-lay .symhead.tbar>.iconbar{order:1;flex:1 1 auto;min-width:0}
+body.vis-lay .symhead.tbar .fmtg .colorbtn .sw{width:16px!important;height:16px!important;border-radius:4px}
+body.vis-lay .symhead.tbar .fmtg{padding-inline-start:5px!important;border-inline-start:1px solid var(--line)!important}
+body.vis-lay .symhead.tbar{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+body.vis-lay .symhead.tbar>.iconbar{display:flex;min-width:0;gap:2px}
+body.vis-lay .symhead.tbar>.iconbar>.ibg{min-width:0!important;gap:2px!important}
+body.vis-lay .tblbar #tblW{order:86}body.vis-lay .tblbar #tblVp{order:87}body.vis-lay .tblbar #tblVm{order:88}
+body.vis-lay .tblbar #tblVp,body.vis-lay .tblbar #tblVm{font-size:12px;letter-spacing:-1px;color:#1f71de}
+/* row height ＋/− beside each table row (Zaher 2026-12-14) */
+.vrowsw{position:relative;padding-left:20px}
+.vrowsw>canvas{display:block;width:100%}
+.vrows{position:absolute;left:0;top:0;width:18px;height:100%;pointer-events:none}
+.vrowg{position:absolute;left:0;width:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px}
+.vrowb{pointer-events:auto;width:16px;height:9px;min-height:0;padding:0;border:1px solid #c9d6ea;border-radius:3px;background:#fff;color:#1f71de;font:700 9px/7px system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vrowb:hover{background:#1f71de;color:#fff;border-color:#1f71de}
+/* ✓ تم while hiding tools/symbols (the ☰ items «تعديل الأدوات/الرموز» start it) */
+.p2sec{position:relative}
+body .p2sec.vis-editing{padding-top:34px!important}
+.vis-done{position:absolute;left:4px;top:4px;z-index:5;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border:1px solid #1f71de;border-radius:6px;background:#1f71de;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer}
+.vis-done svg{width:13px;height:13px}
+/* ☰ lines up with the left edge of the panels, in UULA Toolkit too (Zaher 2026-12-14) */
+body.vis-lay header .appmenu{left:0!important;margin-left:0!important;margin-right:0!important}
+/* table height in cm under the table (Zaher 2026-12-14) */
+.vtblfoot{display:flex;direction:ltr;align-items:center;gap:6px}
+.vtblfoot>.tblpm{margin-top:0}
+.vtblh{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:6;direction:ltr;font:600 12px system-ui,sans-serif;color:#fff;background:rgba(31,41,55,.88);border-radius:7px;padding:4px 10px;white-space:pre;pointer-events:none;opacity:0;transition:opacity .25s}
+.vtblh.on{opacity:1}
+/* table width ↔ and all-rows height ↕ (Zaher 2026-12-14) */
+body.vis-lay .tblbar #tblH{order:87}
+body.vis-lay .tblbar #tblW,body.vis-lay .tblbar #tblH{-webkit-appearance:none;appearance:none;direction:ltr;text-align:left;height:30px;min-width:0;width:64px;padding:0 6px 0 24px;border:1px solid #d6dde8;border-radius:8px;background:#fff no-repeat 5px center/15px;font:500 13px system-ui,sans-serif;color:#1f2937;cursor:pointer}
+body.vis-lay .tblbar #tblW{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%231f71de%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010h14M6%207l-3%203%203%203M14%207l3%203-3%203%22/%3E%3C/svg%3E")}
+body.vis-lay .tblbar #tblH{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%231f71de%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%203v14M7%206l3-3%203%203M7%2014l3%203%203-3%22/%3E%3C/svg%3E")}
+body.vis-lay .tblbar #tblEq{order:88}
+/* ↔ and ↕ side by side and smaller (Zaher 2026-12-14) */
+body.vis-lay .tblbar #tblW{margin-left:0!important;margin-right:auto!important}
+body.vis-lay .tblbar #tblH,body.vis-lay .tblbar #tblEq{margin:0!important}
+body.vis-lay .tblbar #tblW,body.vis-lay .tblbar #tblH{height:26px;width:50px;padding:0 4px 0 19px;font-size:12px;border-radius:7px;background-size:12px;background-position:4px center}
+/* bottom row under the box: the same size as the top row's icons (Zaher 2026-12-14) */
+body.vis-lay .visact>*{width:25px!important;min-width:25px!important;max-width:25px!important;height:28px!important;min-height:28px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:7px!important}
+body.vis-lay .visact>* svg{width:17px!important;height:17px!important}
+/* ↔ / ↕ icon only, the size of the row's buttons; the numbers show when it opens (Zaher 2026-12-14) */
+body.vis-lay .tblbar #tblW,body.vis-lay .tblbar #tblH{width:28px!important;min-width:28px;height:28px;padding:0!important;color:transparent!important;text-shadow:none;border-color:rgb(217,223,231);border-radius:7px;background-position:center!important;background-size:16px!important;overflow:hidden}
+body.vis-lay .tblbar #tblW option,body.vis-lay .tblbar #tblH option{color:#111}
+body.vis-lay .tblbar #tblW:hover,body.vis-lay .tblbar #tblH:hover{border-color:#1f71de}
+.vrowg[hidden]{display:none!important} /* only beside the selected row (Zaher 2026-12-14) */
+/* فن: ش on/off and shading chips (Zaher 2026-12-14) */
+#visBlk .vbU{display:inline-flex;align-items:center;gap:4px;font-size:11px;margin-inline-start:auto;cursor:pointer}
+#visBlk .vbU[hidden]{display:none}
+#visBlk .vbshade{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 2px 2px;font-size:11px}
+#visBlk .vbshade[hidden]{display:none}
+#visBlk .vbsl{color:#5d6878;font-weight:600}
+#visBlk .vbsr{border:1px solid var(--line);background:#fff;border-radius:5px;padding:2px 7px;cursor:pointer;font:inherit;font-size:11px}
+#visBlk .vbsr.on{background:#1f71de;color:#fff;border-color:#1f71de}
+#visBlk .vbsc{display:inline-flex;gap:3px;margin-inline-start:auto}
+#visBlk .vbcol{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9d3e0;padding:0;cursor:pointer}
+#visBlk .vbcol.on{box-shadow:0 0 0 2px #1f2937}
+#visBlk .vbshp{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;margin-bottom:4px}
+#visBlk .vbmix{margin-inline-start:auto}
+/* an error that stays: the code shows (red frame) under the picture, the old picture is dimmed */
+body.vis-on.vis-bad #src{position:static!important;opacity:1!important;width:100%!important;height:52px!important;min-height:52px!important;padding:4px 6px!important;border:1.5px solid #e0322b!important;border-radius:8px!important;pointer-events:auto!important;margin-top:4px;box-sizing:border-box;font-size:13px!important}
+body.vis-on.vis-bad #visBox canvas{opacity:.3}
+body.vis-bad #err{visibility:visible!important;color:#c62828}
+/* «⏳ يقرأ … الصورة» floats over the top of the writing box and moves no button (Zaher 2026-12-14) */
+body.vis-lay .symhead{position:relative}
+body.vis-lay #ocrStatus{position:absolute!important;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:30;margin:0!important;white-space:nowrap;background:#1f2937;color:#fff!important;border-radius:8px;padding:4px 10px;font-size:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none;width:auto!important;max-width:none!important;flex:none!important}
+body.vis-lay #ocrStatus:empty{display:none!important}
 </style></head><body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -662,7 +767,7 @@ input[type=color]{ width:var(--ctl-h); padding:3px; cursor:pointer }
 
     <section class="panel" aria-label="المعاينة والنسخ">
             <div class="tblbox" id="tblBox" hidden>
-        <div class="tblbar"><button type="button" class="ib" id="tblFrom" data-tip="⤓ المحدد ← جدول (جدول، نصوص، أو صورة ✨)" aria-label="تحويل المحدد إلى جدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="11" width="15" height="6.5" rx="1.5"/><path d="M10 2.5v6.5M7 6l3 3 3-3M2.5 14.2h15"/></svg></button><button type="button" class="ib" data-kind="tf" data-tip="✓✗ صح وخطأ" aria-label="صح وخطأ"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M2.5 7.7h15M2.5 12.3h15M6 3v14M9.5 3v14"/></svg></button><button type="button" class="ib" data-lay="col" data-tip="☰ اختيارات: خيار في كل صف" aria-label="خيار في كل صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 6.5h14M3 10h14M3 13.5h14"/></svg></button><button type="button" class="ib" data-lay="row" data-tip="▥ اختيارات: كلها في صف" aria-label="كل الخيارات في صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 8h14M6.5 8v9M10 8v9M13.5 8v9"/></svg></button><button type="button" class="ib" data-lay="grid" data-tip="⊞ اختيارات: خياران في كل صف" aria-label="خياران في كل صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 8h14M3 12.5h14M10 8v9"/></svg></button><button type="button" class="ib" data-kind="mcq" hidden data-tip="Ⓐ جدول اختيارات" aria-label="جدول اختيارات"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M2.5 7.5h15" /><circle cx="14" cy="12.3" r="2"/><path d="M6 12.3h4.5"/></svg></button><select id="tblW" data-tip="↔ عرض الجدول (سم)" aria-label="عرض الجدول"><option value="1">16.5 سم</option><option value="0.75">12.4 سم</option><option value="0.5">8.3 سم</option><option value="0.25">4.1 سم</option></select><select id="tblN" data-tip="عدد الخيارات" aria-label="العدد"></select><button type="button" class="ib tbllet" id="tblLet" hidden data-tip="أ ↔ a حروف الخيارات" aria-label="حروف الخيارات">أب</button><button type="button" class="ib" id="tblDir" hidden data-tip="⇄ اتجاه الجدول" aria-label="اتجاه الجدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M12 4l3 3-3 3"/><path d="M16 13H5M8 10l-3 3 3 3"/></svg></button><button type="button" class="ib tblq" id="tblQ" data-tip="Q الحمراء بدل رقم السؤال" aria-label="Q بدل الرقم">Q</button><input id="tblNum" class="tblnum" dir="ltr" inputmode="numeric" data-tip="رقم السؤال" aria-label="رقم السؤال"><span class="tblwhere" id="tblWhere"></span><button type="button" class="ib" id="tblImg" data-tip="🖼 صورة في الخلية (المحددة في الشريحة أو من ملف)" aria-label="صورة في الخلية"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="1.5"/><circle cx="7.5" cy="8" r="1.3"/><path d="M3.5 14.5l4-4 3 3 2-2 4 3.5"/></svg></button><input type="file" id="tblImgFile" accept="image/*" hidden><button type="button" class="ib" id="tblClr" data-tip="🗑 جدول جديد فارغ" aria-label="تنظيف الجدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.8 11a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-11"/></svg></button><button type="button" class="ib" id="tblX" data-tip="✕ رجوع للمعادلة" aria-label="رجوع للمعادلة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+        <div class="tblbar"><button type="button" class="ib" id="tblFrom" data-tip="⤓ المحدد ← جدول (جدول، نصوص، أو صورة ✨)" aria-label="تحويل المحدد إلى جدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="11" width="15" height="6.5" rx="1.5"/><path d="M10 2.5v6.5M7 6l3 3 3-3M2.5 14.2h15"/></svg></button><button type="button" class="ib" data-kind="tf" data-tip="✓✗ صح وخطأ" aria-label="صح وخطأ"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M2.5 7.7h15M2.5 12.3h15M6 3v14M9.5 3v14"/></svg></button><button type="button" class="ib" data-lay="col" data-tip="☰ اختيارات: خيار في كل صف" aria-label="خيار في كل صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 6.5h14M3 10h14M3 13.5h14"/></svg></button><button type="button" class="ib" data-lay="row" data-tip="▥ اختيارات: كلها في صف" aria-label="كل الخيارات في صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 8h14M6.5 8v9M10 8v9M13.5 8v9"/></svg></button><button type="button" class="ib" data-lay="grid" data-tip="⊞ اختيارات: خياران في كل صف" aria-label="خياران في كل صف"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 8h14M3 12.5h14M10 8v9"/></svg></button><button type="button" class="ib" data-kind="mcq" hidden data-tip="Ⓐ جدول اختيارات" aria-label="جدول اختيارات"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M2.5 7.5h15" /><circle cx="14" cy="12.3" r="2"/><path d="M6 12.3h4.5"/></svg></button><select id="tblW" data-tip="↔ عرض الجدول (سم)" aria-label="عرض الجدول"><option value="1.0000">16.5</option><option value="0.8485">14</option><option value="0.7273">12</option><option value="0.6061">10</option><option value="0.4848">8</option><option value="0.3636">6</option><option value="0.2424">4</option></select><select id="tblH" data-tip="↕ ارتفاع كل صف (سم؛ – = حسب الكتابة)" aria-label="ارتفاع كل الصفوف"><option value="0">–</option><option value="0.5">0.5</option><option value="0.75">0.75</option><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="2.5">2.5</option><option value="3">3</option><option value="3.5">3.5</option><option value="4">4</option><option value="4.5">4.5</option><option value="5">5</option></select><select id="tblN" data-tip="عدد الخيارات" aria-label="العدد"></select><button type="button" class="ib tbllet" id="tblLet" hidden data-tip="أ ↔ a حروف الخيارات" aria-label="حروف الخيارات">أب</button><button type="button" class="ib" id="tblDir" hidden data-tip="⇄ اتجاه الجدول" aria-label="اتجاه الجدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M12 4l3 3-3 3"/><path d="M16 13H5M8 10l-3 3 3 3"/></svg></button><button type="button" class="ib tblq" id="tblQ" data-tip="Q الحمراء بدل رقم السؤال" aria-label="Q بدل الرقم">Q</button><input id="tblNum" class="tblnum" dir="ltr" inputmode="numeric" data-tip="رقم السؤال" aria-label="رقم السؤال"><span class="tblwhere" id="tblWhere"></span><button type="button" class="ib" id="tblImg" data-tip="🖼 صورة في الخلية (المحددة في الشريحة أو من ملف)" aria-label="صورة في الخلية"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="1.5"/><circle cx="7.5" cy="8" r="1.3"/><path d="M3.5 14.5l4-4 3 3 2-2 4 3.5"/></svg></button><input type="file" id="tblImgFile" accept="image/*" hidden><button type="button" class="ib" id="tblClr" data-tip="🗑 جدول جديد فارغ" aria-label="تنظيف الجدول"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M5.5 5.5l.8 11a1.5 1.5 0 0 0 1.5 1.4h4.4a1.5 1.5 0 0 0 1.5-1.4l.8-11"/></svg></button><button type="button" class="ib" id="tblX" data-tip="✕ رجوع للمعادلة" aria-label="رجوع للمعادلة"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
         <canvas id="tblCv" data-tip="اضغط خلية ثم اكتبها في المربع (Tab = التالية)"></canvas><div class="tblpm" id="tblPM" dir="ltr"><button type="button" class="ib" id="tblAdd" data-tip="＋ صف جديد" aria-label="صف جديد">＋</button><button type="button" class="ib" id="tblDel" data-tip="− حذف الصف المحدد" aria-label="حذف الصف">−</button></div>
         <div class="tblwarn" id="tblWarn" hidden>⚠ كتابة لا تتسع في خليتها: أضف سطرًا (Enter) أو كبّر العرض</div>
       </div>
@@ -867,15 +972,16 @@ class P {
       const key=t=>toLatinDigits(t).replace(/\s+/g,'').replace(/[−–]/g,'-');
       const untail=w=>w.replace(/[\u{1EE4E}]/gu,'س').replace(/[\u{1EE54}]/gu,'ش').replace(/[\u{1EE51}]/gu,'ص').replace(/[\u{1EE47}]/gu,'ح').replace(/\u{1EE4F}/gu,'ع');
       const mk=()=>({els:[], idx:new Map(), add(e,hintOk){ e=e.trim(); if (!e) return -1; if (HINTW.has(e)){ if (!hintOk) return -1; this.els.push(lab(e)); return this.els.length-1; } const k=key(e); if (!this.idx.has(k)){ this.idx.set(k, this.els.length); this.els.push(lab(e)); } return this.idx.get(k); }});
-      const one=mk(), sets=[], pairs=[];
+      const one=mk(), sets=[], pairs=[]; let rev=false;
       for (const ln of body.split(/[;؛]/).map(x=>x.trim()).filter(Boolean)){ const ci=ln.search(/[:：]/); const nm=untail(ci<0?'':ln.slice(0,ci)).replace(/\s+/g,''), el=ci<0?ln:ln.slice(ci+1);
+        if (/^عكس(ال)?(اسهم|أسهم)?$/.test(ln.replace(/\s+/g,''))){ rev=true; continue; } // عكس الأسهم: the arrows point the other way (Zaher 2026-12-14)
         if (/^(ال)?(نقاط|عناصر|مجموعة)$/.test(nm)){ el.split(/[،,]/).forEach(x=>one.add(x,true)); continue; }
         if (/^(ال)?علاقة$/.test(nm) || !nm){ const re=/\(\s*([^()،,]+?)\s*[،,]\s*([^()،,]+?)\s*\)/g; let m; while ((m=re.exec(el))) pairs.push([m[1],m[2]]); continue; }
         const S=mk(); S.name=nm; el.split(/[،,]/).forEach(x=>S.add(x,true)); sets.push(S); }
       const TAIL={'س':'','ش':'','ص':'','ح':'','ع':'\u{1EE4F}'}, nameLab=q=>TAIL[q] ? [{t:'txt',s:TAIL[q],k:'word'}] : lab(q);
       if (sets.length>=2){ const [A,B]=sets, rel=[]; for (const [a,b] of pairs){ const i=A.add(a), j=B.add(b); if (i>=0 && j>=0) rel.push([i,j]); }
-        return {t:'arrows2', A:{els:A.els, name:nameLab(A.name)}, B:{els:B.els, name:nameLab(B.name)}, rel, rect:isRect}; }
-      const rel=[]; for (const [a,b] of pairs){ const i=one.add(a), j=one.add(b); if (i>=0 && j>=0) rel.push([i,j]); }
+        return {t:'arrows2', A:{els:A.els, name:nameLab(A.name)}, B:{els:B.els, name:nameLab(B.name)}, rel, rect:isRect, rev}; }
+      const rel=[]; for (const [a,b] of pairs){ const i=one.add(a), j=one.add(b); if (i>=0 && j>=0) rel.push(rev?[j,i]:[i,j]); }
       if (!one.els.length) this.err('اكتب النقاط: النقاط : ١، ٢، ٣');
       return {t:'arrows', pts:one.els, rel}; }
     if (s.startsWith('فن{', this.i) || s.startsWith('فن.ثلاثي{', this.i)){ this.i+=s.startsWith('فن{', this.i)?2:8; const body=this.raw(); // Venn: one line per region  أ : ١، ٢ / أ ∩ ب : ٣ / ش : ٧
@@ -883,10 +989,13 @@ class P {
       const sets=[], reg={}, raw={}, inter=[]; let U=null, uRaw=[];
       const untail=w=>w.replace(/[\uE073\u{1EE4E}]/gu,'س').replace(/[\uE074\u{1EE54}]/gu,'ش').replace(/[\uE075\u{1EE51}]/gu,'ص').replace(/[\uE072\u{1EE47}]/gu,'ح').replace(/\u{1EE4F}/gu,'ع');
       const key=t=>HINTW.has(t) ? Symbol() : toLatinDigits(t).replace(/\s+/g,'').replace(/[−–]/g,'-');
-      const shadeSrc=[]; let flip=false;
+      const shadeSrc=[]; let flip=false, forceLay='', subPair=null, mix=0;
       for (const ln of body.split(/[;؛]/).map(x=>x.trim()).filter(Boolean)){ if (/^مقلوبة?$/.test(ln.replace(/\s+/g,''))){ flip=true; continue; } const ci=ln.search(/[:：]/); const nm=untail((ci<0?ln:ln.slice(0,ci)).trim()), el=ci<0?'':ln.slice(ci+1);
         if (/^(ت?ظل[ّ]?ي?ل)$/.test(nm.replace(/\s+/g,''))){ shadeSrc.push(untail(el)); continue; } // ظلل : س ∩ ع & أحمر
-        const els=el.split(/[،,]/).map(x=>x.trim()).filter(Boolean);
+        { const nn=nm.replace(/\s+/g,''); if (nn==='توزيع'){ mix=parseInt(toLatinDigits(el.trim()))||0; continue; } // توزيع : ٣ = another placing of the elements (Zaher 2026-12-14)
+          if (/^منفصل(ة|تان|ان)?$/.test(nn)){ forceLay='apart'; continue; } // the shape without elements (Zaher 2026-12-14): منفصلة = apart, س ⊂ ص = س inside ص
+          const sm=/^(.+?)[⊂⊆](.+)$/.exec(nn); if (sm){ subPair=[sm[1], sm[2]]; continue; } }
+        const els=el.split(/[،,]/).map(x=>x.trim()).filter(x=>x && !HINTW.has(x)); // the grey word العناصر is not drawn: sets without elements (Zaher 2026-12-14)
         if (/^(ش|الشاملة|خارج|U)$/.test(nm.replace(/\s+/g,''))){ U=nm.replace(/\s+/g,'')==='خارج'?'':nm.trim(); uRaw=els; continue; }
         const parts=nm.split(/[∩]/).map(x=>x.replace(/\s+/g,'')).filter(Boolean); if (!parts.length) continue;
         for (const q of parts) if (!sets.includes(q) && sets.length<3) sets.push(q);
@@ -901,7 +1010,9 @@ class P {
         out=uRaw.filter(e=>!seen.has(key(e))).map(lab);
         if (sets.length===2){ const rc={}; for (const kk of order){ const o=seen.get(kk); if (!HINTW.has(o.e)){ const r=[...o.m].sort().join(''); rc[r]=(rc[r]||0)+1; } }
           const a=rc['0']>0, b=rc['1']>0, ab=rc['01']>0; var lay = a && b && !ab ? 'apart' : (ab && !a && b ? 'sub0' : (ab && a && !b ? 'sub1' : '')); } }
-      if (sets.length<2) this.err('اكتب مجموعتين على الأقل: أ : …');
+      if (sets.length===2){ if (forceLay==='apart') lay='apart'; else if (subPair){ const i=sets.indexOf(subPair[0]); if (i>=0 && sets.indexOf(subPair[1])===1-i) lay='sub'+i; } }
+      if (sets.length===2 && subPair && (lay==='sub0' || lay==='sub1')){ const ii=lay[3]; if (reg[ii] && reg[ii].length){ reg['01']=(reg['01']||[]).concat(reg[ii]); delete reg[ii]; } } // inside: the inner set's elements sit inside both circles
+      if (sets.length<1) this.err('اكتب مجموعة واحدة على الأقل: أ : …'); // one set = one circle (Zaher 2026-12-14)
       // shading: ∩ ∪ − (difference), ′ or ' (complement), brackets; each region is a key of set indices ('01'…) or 'out'
       const N=sets.length, ALL=['out']; for (let m=1;m<(1<<N);m++){ let k=''; for (let i=0;i<N;i++) if (m&(1<<i)) k+=i; ALL.push(k); }
       const shade=[]; shadeSrc.forEach((txt,si)=>{ const ai=txt.lastIndexOf('&'), ex=(ai<0?txt:txt.slice(0,ai)), col=ai<0?null:colorOf(txt.slice(ai+1));
@@ -912,7 +1023,7 @@ class P {
         const E=()=>{ let S=T(); while (tk[q]==='∪'||tk[q]==='-'||tk[q]==='−'||tk[q]==='\\'){ const o=tk[q++], B=T(); S=o==='∪' ? new Set([...S,...B]) : new Set([...S].filter(k=>!B.has(k))); } return S; };
         if (tk.length) shade.push({keys:[...E()], color: col || ['#2072e0','#e8533f','#2fa84f','#f0a020'][si%4]}); });
       const TAIL={'س':'','ش':'\uE074','ص':'\uE075','ح':'\uE072','ع':'\u{1EE4F}'}, nameLab=q=>TAIL[q] ? [{t:'txt',s:TAIL[q],k:'word'}] : lab(q); // set names in the tailed letters of the booklet
-      return {t:'venn', sets:sets.map(nameLab), n:sets.length, reg, U:U===null?null:(U?nameLab(U.replace(/\s+/g,'')):[]), out, shade, lay:typeof lay==='string'?lay:'', flip}; }
+      return {t:'venn', sets:sets.map(nameLab), n:sets.length, reg, U:U===null?null:(U?nameLab(U.replace(/\s+/g,'')):[]), out, shade, lay:typeof lay==='string'?lay:'', flip, mix}; }
     if (s.startsWith('شجرة.احتمالات{', this.i)){ this.i+=13; const body=this.raw(); let k=0; // probability tree: each branch  الحدث : الاحتمال (فرع * فرع); first branch on top
       const SEP=/[*×∗·;؛]/, lab=t=>{ t=t.trim(); if (!t) return null; try { return new P(normalizeMap(t).s).seq(null); } catch(e){ return [{t:'txt',s:t,k:'word'}]; } };
       const ws=()=>{ while (k<body.length && /\s/.test(body[k])) k++; };
@@ -1189,7 +1300,7 @@ function txtBox(n, sz, ctx){
     const fs = DF==='maz' ? sz*1.12 : sz*1.02, NF = DF==='naskh' ? `${curW()} ${fs}px "UULA Naskh", "UULA Sans", "UULA Maz1", sans-serif` : fontStr(fs); mc.font=NF; mc.direction='ltr';
     const parts=[...s].map(ch=>{ const mm=mc.measureText(ch); const l=mm.actualBoundingBoxLeft||0, r=mm.actualBoundingBoxRight||mm.width;
       const isComma = ch===String.fromCharCode(0xE02C);
-      if (TABULAR && !isComma){ const cw=cellW(sz); return {ch, l:l+(cw-(r+l))/2, w:cw, a:mm.actualBoundingBoxAscent||fs*.6, d:mm.actualBoundingBoxDescent||0, gap:0}; } // columns line up in vertical sums
+      if (TABULAR){ const cw=cellW(sz); return {ch, l:l+(cw-(r+l))/2, w:cw, a:mm.actualBoundingBoxAscent||fs*.6, d:mm.actualBoundingBoxDescent||0, gap:0}; } // columns line up in vertical sums; the decimal comma is a column of its own too, as in the column editor, so the carries stand over their digits (Zaher 2026-12-15)
       return {ch, l, w:Math.max(r+l, fs*.12), a:mm.actualBoundingBoxAscent||fs*.6, d:mm.actualBoundingBoxDescent||0, gap: isComma? (TABULAR? fs*.03 : fs*.16) : (DF==='maz' ? fs*.07 : fs*.03)}; });
     if (!TABULAR) parts.forEach((p,i)=>{ if (parts[i+1] && parts[i+1].ch===String.fromCharCode(0xE02C)) p.gap=fs*.19; }); // decimal comma set apart like the booklet: ٣ , ٥
     const C=String.fromCharCode(0xE02C), lead = !TABULAR && s[0]===C ? fs*.19 : 0; // a comma touching an over/underlined part keeps its space
@@ -1270,7 +1381,7 @@ function rowBox(list, sz){
   const midOf = (A,i) => i>0 && A[i] && A[i].t!=='txt' && A[i].t!=='space' && dig(A[i-1]) && dig(A[i+1]);
   const hasWrap=list.some(n=>WRAP[n.t]||BLK(n)), hasMid=list.some((n,i)=>midOf(list,i));
   if (hasWrap || hasMid){
-    const L0=hasWrap ? list.map((n,i)=> (n.t==='txt' && n.k==='comma' && isNum(list[i-1]) && isNum(list[i+1])) ? {...n,s:'\uE02C',k:'num'} : n) : list;
+    const L0=hasWrap ? list.map((n,i)=> (n.t==='txt' && (n.k==='comma' || (n.k==='sym' && n.s==='٫')) && isNum(list[i-1]) && isNum(list[i+1])) ? {...n,s:'\uE02C',k:'num'} : n) : list;
     const L=[]; for (const n of L0){ const p=L[L.length-1]; if (p && p.t==='txt' && p.k==='num' && n.t==='txt' && n.k==='num') L[L.length-1]={...p,s:p.s+n.s,o1:n.o1}; else L.push(n); }
     const inNum = i => isNum(L[i]) || midOf(L,i);
     const out=[]; let i=0;
@@ -1430,7 +1541,7 @@ function lineFrom(text, sz){ // one typed line -> {box, lead(spaces), minus}
   const nodes = new P(normalize(body)).seq(null);
   TABULAR=!hint; const b=rowBox(nodes, sz); TABULAR=false;
   // the decimal comma (٦،٢٥٣): width of the part before it, so commas line up in vertical sums
-  let k=-1; for (let i=0, dep=0; i<body.length; i++){ const c=body[i]; if (c==='{') dep++; else if (c==='}') dep--; else if (!dep && /[،,.٫]/.test(c) && /[0-9٠-٩]/.test(body[i+1]||'')){ k=i; break; } }
+  let k=-1; for (let i=0, dep=0; i<body.length; i++){ const c=body[i]; if (c==='{') dep++; else if (c==='}') dep--; else if (!dep && /[،,.٫]/.test(c) && /^(?:(?:شطب(?:\.تحت)?|لون\{[^{}]*\}|خط|تسطير)\{)*[0-9٠-٩\u2800]/.test(body.slice(i+1))){ k=i; break; } } // also before a struck, coloured or empty digit
   let intW=b.w; if (k>=0){ TABULAR=true; intW=rowBox(new P(normalize(body.slice(0,k))).seq(null), sz).w; TABULAR=false; }
   return { b, lead, op, intW, comma:k>=0, hint:HINTW.has(body.trim()) };
 }
@@ -1698,7 +1809,7 @@ function arrows2Box(n, sz){ // arrows from the elements of the first set (right)
     const ny=n.rect ? top-sz*.12 : cy+H0/2+sz*.1+A.nm.a; // names above rectangles, under ovals
     A.nm.draw(g, xa-A.nm.w/2, n.rect? ny-A.nm.d : ny); Bc.nm.draw(g, xb-Bc.nm.w/2, n.rect? ny-Bc.nm.d : ny);
     for (const [i,j] of n.rel){ const ba=A.B[i], bb=Bc.B[j]; if (!ba || !bb) continue;
-      const x1=xa-ba.w/2-sz*.15, y1=yOf(A,i)-sz*.05, x2=xb+bb.w/2+sz*.15, y2=yOf(Bc,j)-sz*.05, mx=(x1+x2)/2, my=(y1+y2)/2-Math.abs(x1-x2)*.06;
+      let x1=xa-ba.w/2-sz*.15, y1=yOf(A,i)-sz*.05, x2=xb+bb.w/2+sz*.15, y2=yOf(Bc,j)-sz*.05; if (n.rev) [x1,y1,x2,y2]=[x2,y2,x1,y1]; const mx=(x1+x2)/2, my=(y1+y2)/2-Math.abs(x1-x2)*.06;
       stroke(g,t,()=>{ g.moveTo(x1,y1); g.quadraticCurveTo(mx,my,x2,y2); });
       const u=.45, qx=(1-u)*(1-u)*x1+2*(1-u)*u*mx+u*u*x2, qy=(1-u)*(1-u)*y1+2*(1-u)*u*my+u*u*y2, tx=2*(1-u)*(mx-x1)+2*u*(x2-mx), ty=2*(1-u)*(my-y1)+2*u*(y2-my), tl=Math.hypot(tx,ty)||1, ux=tx/tl, uy=ty/tl;
       stroke(g,t,()=>{ g.moveTo(qx-ux*ah+uy*ah*.6, qy-uy*ah-ux*ah*.6); g.lineTo(qx,qy); g.lineTo(qx-ux*ah-uy*ah*.6, qy-uy*ah+ux*ah*.6); }); } } };
@@ -1741,7 +1852,7 @@ function vennBox(n, sz){ // two or three overlapping circles; the elements are s
   const room=k=>{ const c=EB[k].length; return c ? Math.sqrt(c)*maxE*1.9 : 0; }; // a region needs about this much width
   const R = three ? Math.max(sz*2.3, ...keys.map(k=>room(k)*(k.length===1?1.15:1.6))) : Math.max(sz*2.1, room('0')*1.05, room('1')*1.05, room('01')/.75);
   const names=n.sets.map(l=>rowBox(l, sz)), lay=three?'':n.lay, d=three?R:(lay==='apart'?2*R+sz*.9:R*1.1), r0=d/Math.sqrt(3);
-  const dir=three?[[.866,-.5],[-.866,-.5],[0,1]]:[[1,0],[-1,0]]; const fl=three&&n.flip?-1:1; let C=dir.map(v=>three?[v[0]*r0,v[1]*r0*fl]:[v[0]*d/2,0]), RS=C.map(()=>R); // مقلوب: first bottom-right, second bottom-left, third on top
+  const dir=three?[[.866,-.5],[-.866,-.5],[0,1]]:n.n===1?[[0,0]]:[[1,0],[-1,0]]; const fl=three&&n.flip?-1:1; let C=dir.map(v=>three?[v[0]*r0,v[1]*r0*fl]:[v[0]*d/2,0]), RS=C.map(()=>R); // مقلوب: first bottom-right, second bottom-left, third on top
   if (lay==='sub0' || lay==='sub1'){ const inn=lay==='sub0'?0:1, outr=1-inn, ri=Math.max(sz*1.4, room('01')*.95+sz*.3), ro=Math.max(ri*1.8, ri+room(String(outr))*.95+sz*.7);
     RS=[0,0]; RS[inn]=ri; RS[outr]=ro; C=[[0,0],[0,0]]; C[inn]=[ro-ri-sz*.35,0]; } // the smaller set sits inside the bigger one, on its right
   let L=Infinity, Rt=-Infinity, T=Infinity, B=-Infinity; C.forEach((c,i)=>{ const r=RS[i]; L=Math.min(L,c[0]-r); Rt=Math.max(Rt,c[0]+r); T=Math.min(T,c[1]-r); B=Math.max(B,c[1]+r); });
@@ -1754,6 +1865,7 @@ function vennBox(n, sz){ // two or three overlapping circles; the elements are s
   if (Ub) obst.push([Rt-sz*.2-Ub.w-sz*.1, T, Rt, T+Ub.a+Ub.d+sz*.4]);
   // seeded random: the same diagram always comes out the same
   let seed=2166136261; for (const k of keys) for (const e of (n.reg[k]||[])) for (const ch of JSON.stringify(e)) seed=Math.imul(seed^ch.charCodeAt(0),16777619);
+  if (n.mix) seed=Math.imul(seed^(n.mix*7919),16777619);
   const rnd=()=>{ seed=(seed+0x6D2B79F5)|0; let x=seed; x=Math.imul(x^(x>>>15),x|1); x^=x+Math.imul(x^(x>>>7),x|61); return ((x^(x>>>14))>>>0)/4294967296; };
   const placed=[];
   const fits=(cx,cy,b,inSet,exSet,outside)=>{ const hw=b.w/2+sz*.12, hh=(b.a+b.d)/2+sz*.1, rr=Math.hypot(hw,hh);
@@ -1767,7 +1879,7 @@ function vennBox(n, sz){ // two or three overlapping circles; the elements are s
       let md=Infinity; for (const p of placed) md=Math.min(md, Math.hypot(cx-p.x, cy-p.y)); for (const i of inSet) md=Math.min(md, (RS[i]-Math.hypot(cx-C[i][0],cy-C[i][1]))*1.6);
       if (md>bd){ bd=md; best=[cx,cy]; } }
     return best; };
-  const at=lay ? {'0':C[0],'1':C[1],'01':C[lay==='sub1'?1:0]} : three ? {'0':[.866*1.08*R,-.5*1.08*R*fl],'1':[-.866*1.08*R,-.5*1.08*R*fl],'2':[0,1.08*R*fl],'01':[0,-.8*R*fl],'02':[.866*.8*R,.5*.8*R*fl],'12':[-.866*.8*R,.5*.8*R*fl],'012':[0,0]} : {'0':[R,0],'1':[-R,0],'01':[0,0]};
+  const at=lay ? {'0':C[0],'1':C[1],'01':C[lay==='sub1'?1:0]} : three ? {'0':[.866*1.08*R,-.5*1.08*R*fl],'1':[-.866*1.08*R,-.5*1.08*R*fl],'2':[0,1.08*R*fl],'01':[0,-.8*R*fl],'02':[.866*.8*R,.5*.8*R*fl],'12':[-.866*.8*R,.5*.8*R*fl],'012':[0,0]} : {'0':[n.n===1?0:R,0],'1':[-R,0],'01':[0,0]};
   const pos=[]; // [box, x, y] with x,y the centre
   for (const k of keys){ const inSet=k.split('').map(Number); EB[k].forEach((b,j)=>{ let p=spot(b,inSet,false); if (!p){ const c=at[k]; p=[c[0]+(j%3-1)*(maxE+sz*.2), c[1]+(Math.floor(j/3)-.5)*(maxE*.9)]; }
     placed.push({x:p[0], y:p[1], hw:b.w/2+sz*.12, hh:(b.a+b.d)/2+sz*.1}); pos.push([b,p[0],p[1]]); }); }
@@ -3685,7 +3797,8 @@ const TBL = (() => {
   const E = v => v/9525;
   const TFULL = E(5943600), ROWH = E(255600), BW = E(6350), CM = E(91440), QIND = E(183600), CIND = E(180000), CIRD = E(129600), CIRR = E(72000);
   const TFL = E(609813), TFM = E(72000); // «صح وخطأ»: each letter column, and its cells' left/right margin
-  const FS = 11*4/3, LFS = 8*4/3; // 11 pt text, 8 pt letter in its circle
+  const FS = 11*4/3, LFS = 8*4/3, NFS = 12*4/3; // NFS: the red number, 12 pt regular (Zaher 2026-12-14)
+  // 11 pt text, 8 pt letter in its circle
   const QFILL = '#CBD0D7', LINE = '#D9D9D9', RED = '#FF0000';
   const NUMF = 'Calibri, Carlito, "UULA Sans", sans-serif'; // bold red number (طلب زاهر 2026-12-14)
   const LET = { ar: ['أ','ب','ج','د','هـ','و'], en: ['a','b','c','d','e','f'] };
@@ -3694,6 +3807,7 @@ const TBL = (() => {
   const fix = d => { const t = Object.assign(def(), d || {}); t.ar = true; t.rtl = true; /* Arabic Math: always right to left, always أ ب ج د (طلب زاهر) */ t.ch = (t.ch || []).concat(blank(6)).slice(0, 6); t.tf = (t.tf || []).concat(blank(MAXTF)).slice(0, MAXTF); t.img = t.img && typeof t.img === 'object' ? t.img : {}; return t; };
   let T = fix(load('aeq-tbl', {})), on = false, cur = 'q', stash = '', S = null;
   const keep = () => save('aeq-tbl', T);
+  const TWS = [...document.querySelectorAll('#tblW option')].map(o => o.value);
   const numOf = s => { const n = parseInt(String(s||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), 10); return isFinite(n) ? n : null; };
   const mc = document.createElement('canvas').getContext('2d');
   const base = (font, px) => { mc.font = font; const m = mc.measureText('أ1'); return { a: m.fontBoundingBoxAscent || px*.8, d: m.fontBoundingBoxDescent || px*.3 }; };
@@ -3725,41 +3839,46 @@ const TBL = (() => {
   }
   // the drawing as a list of plain parts, used both for the canvas and for the SVG
   function scene(){
-    const o = { fills: [], edges: new Map(), texts: [], circles: [], boxes: [], hits: [], images: [] }, al = T.rtl ? 'right' : 'left';
+    const o = { fills: [], edges: new Map(), texts: [], circles: [], boxes: [], hits: [], images: [], rows: [] }, al = T.rtl ? 'right' : 'left';
     const TW = TFULL * (+T.wf > .2 && +T.wf <= 1 ? +T.wf : 1); // a narrower table (room for a picture beside it): the cells get narrower, the writing keeps its size
     const edge = (x1,y1,x2,y2) => o.edges.set([x1,y1,x2,y2].map(v => v.toFixed(2)).join(), [x1,y1,x2,y2]);
     const cellBox = (x,y,w,h,fill) => { o.fills.push({ x, y, w, h, c: fill }); edge(x,y,x+w,y); edge(x,y+h,x+w,y+h); edge(x,y,x,y+h); edge(x+w,y,x+w,y+h); };
-    const hgt = b => Math.max(ROWH, b.H + E(36000)); // the whole writing inside its row, with a little room above and below (طلب زاهر)
+    const VP = k => Math.max(-12, Math.min(60, (+T.vp || 0) + (+(T.rv || {})[k] || 0))); // ＋/− beside each row: room above and below its writing (Zaher 2026-12-14), never cutting the writing
+    const RH = k => +T.rh > 0 ? +T.rh + 2 * (+(T.rv || {})[k] || 0) : 0; // ↕ every row this tall (cm presets, Zaher 2026-12-14), never cutting the writing
+    const hgt = (b, k) => Math.max(b.H, ROWH + 2*VP(k), b.H + E(36000) + 2*VP(k), RH(k)); // the whole writing inside its row, with a little room above and below (طلب زاهر)
     const L1 = (() => { const c = cell('س', al); return c.H - 2*c.pad; })(); // one line of writing
     // content box placed so its writing starts `ind` from the cell's start edge (right in rtl), centred in the row
     const place = (b, x, w, y, h, ind) => o.boxes.push({ b, x: T.rtl ? x + w - ind - (b.W - b.pad) : x + ind - b.pad, y: y + (h - b.H)/2 });
-    const num = (t, x, w, y, h, m, b) => { if (t && T.rtl) t = t.replace(/^(.*)\.$/, '.$1'); /* Arabic: read from the right, 9 then the dot (as in the booklet) */ if (t) o.texts.push({ t, x: T.rtl ? x + w - m : x + m, cy: b && b.H - 2*b.pad > L1*1.4 ? y + (h - b.H)/2 + b.pad + L1/2 : y + h/2, by: b && b.bl != null ? y + (h - b.H)/2 + b.bl : null, f: 'num', anchor: T.rtl ? 'end' : 'start' }); };
+    const num = (t, x, w, y, h, m, b) => { if (t && T.rtl) t = t.replace(/^(.*)\.$/, '.$1').replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); /* Arabic-Indic digits ١٦ (Zaher 2026-12-14) */ /* Arabic: read from the right, 9 then the dot (as in the booklet) */ if (t) o.texts.push({ t, x: T.rtl ? x + w - m : x + m, cy: b && b.H - 2*b.pad > L1*1.4 ? y + (h - b.H)/2 + b.pad + L1/2 : y + h/2, by: b && b.bl != null ? y + (h - b.H)/2 + b.bl : null, f: 'num', anchor: T.rtl ? 'end' : 'start' }); };
     // the question's mark: its red number «n.», or the booklet's red Q (the editor's own Q, set where the number goes)
     // a picture in a cell (a graph, a box plot…): at the cell's far end, centred; the writing keeps the rest of the cell, the row grows to fit it
     const IMV = 4, IMG = 8, pic = (key, inner, hasText) => { const im = T.img[key]; if (!im || !im.src) return null; const k = Math.min(1, (hasText ? inner*.6 : inner) / im.w); return { src: im.src, w: im.w*k, h: im.h*k }; };
     const putPic = (p, x, w, y, h, m, st) => { if (p) o.images.push({ src: p.src, x: st != null ? (T.rtl ? x + w - st - p.w : x + st) : T.rtl ? x + m : x + w - m - p.w, y: y + (h - p.h)/2, w: p.w, h: p.h }); };
     const ph = p => p ? p.h + 2*IMV : 0, pw = p => p ? p.w + IMG : 0;
     const isQ = T.mark === 'q', withQ = c => isQ && !/^\s*Q\b/.test(c || '') ? 'Q ' + (c || '') : c, IND = isQ ? 0 : QIND;
+    // the writing starts 0.2 cm after the number, whatever its digits (Zaher 2026-12-14: ١٤. had no room): never closer than the booklet's own indent
+    const NGAP = .2 / 2.54 * 96, mc = (scene.mc = scene.mc || document.createElement('canvas').getContext('2d'));
+    const indOf = t => { if (isQ || !t) return IND; mc.font = '400 ' + NFS + 'px ' + NUMF; return Math.max(QIND, mc.measureText(T.rtl ? t.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : t).width + NGAP); };
     let y = 0;
     if (T.kind === 'tf'){
       const sw = TW - 2*TFL, L = T.ar ? LET.ar : LET.en;
-      for (let i = 0; i < T.tn; i++){ const inner = TW - 2*TFL - 2*TFM - IND, p = pic('t' + i, inner, !!String(T.tf[i]||'').trim());
-        const b = cell(withQ(T.tf[i]), al, inner - pw(p)), h = Math.max(hgt(b), ph(p)), fill = i % 2 ? '#FFFFFF' : '#F1F1F1';
+      for (let i = 0; i < T.tn; i++){ const n0 = numOf(T.num), IND = indOf(n0 == null ? '' : (n0 + i) + '.'), inner = TW - 2*TFL - 2*TFM - IND, p = pic('t' + i, inner, !!String(T.tf[i]||'').trim());
+        const b = cell(withQ(T.tf[i]), al, inner - pw(p)), h = Math.max(hgt(b, 't' + i), ph(p)), fill = i % 2 ? '#FFFFFF' : '#F1F1F1';
         const sx = T.rtl ? 2*TFL : 0, ax = T.rtl ? TFL : sw, bx = T.rtl ? 0 : sw + TFL; // the statement, أ next to it, ب at the far end
         cellBox(sx, y, sw, h, fill); cellBox(ax, y, TFL, h, fill); cellBox(bx, y, TFL, h, fill);
         const n = numOf(T.num); if (!isQ) num(n == null ? '' : (n + i) + '.', sx, sw, y, h, TFM, b);
         place(b, sx, sw, y, h, TFM + IND); putPic(p, sx, sw, y, h, TFM, String(T.tf[i]||'').trim() ? null : TFM + IND);
         o.texts.push({ t: L[0], x: ax + TFL/2, cy: y + h/2, f: 'let11', anchor: 'middle' }, { t: L[1], x: bx + TFL/2, cy: y + h/2, f: 'let11', anchor: 'middle' });
-        o.hits.push({ key: i, x: 0, y, w: TW, h, over: b.W - 2*b.pad > sw - 2*TFM - IND - pw(p) });
+        o.hits.push({ key: i, x: 0, y, w: TW, h, over: b.W - 2*b.pad > sw - 2*TFM - IND - pw(p) }); o.rows.push({ key: 't' + i, y, h });
         y += h; }
     } else {
       const nc = T.lay === 'row' ? T.n : T.lay === 'grid' ? 2 : 1, nr = Math.ceil(T.n / nc), cw = TW / nc;
-      const qp = pic('q', TW - 2*CM - IND, !!String(T.q||'').trim()), q = cell(withQ(T.q), al, TW - 2*CM - IND - pw(qp)), qh = Math.max(hgt(q), ph(qp));
+      const IND = indOf(String(T.num||'').trim() ? String(T.num).trim() + '.' : ''); const qp = pic('q', TW - 2*CM - IND, !!String(T.q||'').trim()), q = cell(withQ(T.q), al, TW - 2*CM - IND - pw(qp)), qh = Math.max(hgt(q, 'q'), ph(qp)); o.rows.push({ key: 'q', y: 0, h: qh });
       cellBox(0, 0, TW, qh, QFILL); const nn = String(T.num||'').trim(); num(nn && !isQ ? nn + '.' : '', 0, TW, 0, qh, CM, q); place(q, 0, TW, 0, qh, CM + IND); putPic(qp, 0, TW, 0, qh, CM, String(T.q||'').trim() ? null : CM + IND);
       o.hits.push({ key: 'q', x: 0, y: 0, w: TW, h: qh, over: q.W - 2*q.pad > TW - 2*CM - IND - pw(qp) }); y = qh;
       for (let r = 0; r < nr; r++){
         const row = [], pics = []; for (let c = 0; c < nc; c++){ const i = r*nc + c, p = i < T.n ? pic('c' + i, cw - 2*CM - CIND, !!String(T.ch[i]||'').trim()) : null; pics.push(p); row.push(i < T.n ? cell(T.ch[i], al, cw - 2*CM - CIND - pw(p)) : null); }
-        const h = Math.max(...row.map((b, c) => b ? Math.max(hgt(b), ph(pics[c])) : ROWH)), fill = r % 2 ? '#F1F1F1' : '#FFFFFF';
+        const h = Math.max(...row.map((b, c) => b ? Math.max(hgt(b, 'r' + r), ph(pics[c])) : ROWH)); o.rows.push({ key: 'r' + r, y, h }); const fill = r % 2 ? '#F1F1F1' : '#FFFFFF';
         row.forEach((b, c) => { const x = T.rtl ? TW - (c+1)*cw : c*cw; cellBox(x, y, cw, h, fill); if (!b) return; const i = r*nc + c;
           o.circles.push({ cx: T.rtl ? x + cw - CIRR - CIRD/2 : x + CIRR + CIRD/2, cy: y + h/2 });
           o.texts.push({ t: (T.ar ? LET.ar : LET.en)[i], x: T.rtl ? x + cw - CIRR - CIRD/2 : x + CIRR + CIRD/2, cy: y + h/2, f: 'let8', anchor: 'middle' });
@@ -3770,7 +3889,7 @@ const TBL = (() => {
   }
   const imgs = new Map(); // the cells' pictures, loaded once; the preview is drawn again when one arrives
   const imgEl = src => { let el = imgs.get(src); if (!el){ el = new Image(); el.onload = () => draw(); el.src = src; imgs.set(src, el); } return el; };
-  const FONTS = { num: ['700 ' + FS + 'px ' + NUMF, FS, RED], let8: ['400 ' + LFS + 'px "UULA Sans"', LFS, '#000000'], let11: ['400 ' + FS + 'px "UULA Sans"', FS, '#000000'] };
+  const FONTS = { num: ['400 ' + NFS + 'px ' + NUMF, NFS, RED], let8: ['400 ' + LFS + 'px "UULA Sans"', LFS, '#000000'], let11: ['400 ' + FS + 'px "UULA Sans"', FS, '#000000'] };
   const baseY = t => { if (t.by != null) return t.by; const [f, px] = FONTS[t.f], m = base(f, px); return t.cy + (m.a - m.d)/2; };
   // canvas (s = pixels per table px); sel: outline the cell being written (and too-wide writing)
   function paint(g, s, o, sel){
@@ -3792,7 +3911,7 @@ const TBL = (() => {
     out.push(`<path d="${[...o.edges.values()].map(([x1,y1,x2,y2]) => `M${n(m+x1)} ${n(m+y1)}L${n(m+x2)} ${n(m+y2)}`).join('')}" fill="none" stroke="${LINE}" stroke-width="${n(BW)}"/>`);
     for (const c of o.circles) out.push(`<circle cx="${n(m+c.cx)}" cy="${n(m+c.cy)}" r="${n(CIRD/2)}" fill="none" stroke="#000000" stroke-width="${n(BW)}"/>`);
     for (const t of o.texts){ const [, px, clr] = FONTS[t.f], num = t.f === 'num';
-      out.push(`<text x="${n(m+t.x)}" y="${n(m+baseY(t))}" font-family="${num ? 'Calibri, Carlito, UULA Sans' : 'UULA Sans'}"${num ? ' font-weight="700"' : ''} font-size="${n(px)}" fill="${clr}" direction="ltr" text-anchor="${t.anchor}">${esc(t.t)}</text>`); }
+      out.push(`<text x="${n(m+t.x)}" y="${n(m+baseY(t))}" font-family="${num ? 'Calibri, Carlito, UULA Sans' : 'UULA Sans'}" font-size="${n(px)}" fill="${clr}" direction="ltr" text-anchor="${t.anchor}">${esc(t.t)}</text>`); }
     for (const im of o.images) out.push(`<image x="${n(m+im.x)}" y="${n(m+im.y)}" width="${n(im.w)}" height="${n(im.h)}" preserveAspectRatio="none" href="${im.src}"/>`);
     for (const x of o.boxes) out.push(`<g transform="translate(${n(m+x.x)} ${n(m+x.y)})">${x.b.svg}</g>`);
     const W = o.W + BW, H = o.H + BW;
@@ -3833,7 +3952,8 @@ const TBL = (() => {
     const sel = $('tblN'), lo = T.kind === 'tf' ? 1 : 2, hi = T.kind === 'tf' ? MAXTF : 6;
     sel.replaceChildren(...Array.from({ length: hi - lo + 1 }, (_, i) => new Option(String(lo + i))));
     sel.value = String(T.kind === 'tf' ? T.tn : T.n); sel.dataset.tip = T.kind === 'tf' ? 'عدد العبارات' : 'عدد الخيارات';
-    $('tblW').value = String([1, .75, .5, .25].reduce((a, b) => Math.abs(b - (T.wf || 1)) < Math.abs(a - (T.wf || 1)) ? b : a)); /* only four widths (Zaher 2026-12-14): an old table shows the nearest */ $('tblLet').textContent = T.ar ? 'أب' : 'ab'; $('tblDir').setAttribute('aria-pressed', String(!T.rtl)); $('tblNum').value = T.num || ''; $('tblQ').setAttribute('aria-pressed', String(T.mark === 'q')); $('tblImg').setAttribute('aria-pressed', String(!!T.img[imgKey()])); $('tblNum').hidden = T.mark === 'q'; $('tblPM').hidden = T.kind !== 'tf'; }
+    { const o = [...$('tblH').options], v = (+T.rh || 0) * 2.54 / 96; $('tblH').selectedIndex = o.reduce((a, b, i) => Math.abs(+b.value - v) < Math.abs(+o[a].value - v) ? i : a, 0); }
+    $('tblW').value = TWS.reduce((a, b) => Math.abs(+b - (T.wf || 1)) < Math.abs(+a - (T.wf || 1)) ? b : a); /* 4 to 16.5 cm, about 2 cm a step (Zaher 2026-12-14) */ /* only four widths (Zaher 2026-12-14): an old table shows the nearest */ $('tblLet').textContent = T.ar ? 'أب' : 'ab'; $('tblDir').setAttribute('aria-pressed', String(!T.rtl)); $('tblNum').value = T.num || ''; $('tblQ').setAttribute('aria-pressed', String(T.mark === 'q')); $('tblImg').setAttribute('aria-pressed', String(!!T.img[imgKey()])); $('tblNum').hidden = T.mark === 'q'; $('tblPM').hidden = T.kind !== 'tf'; }
   const keys = () => T.kind === 'tf' ? Array.from({ length: T.tn }, (_, i) => i) : ['q', ...Array.from({ length: T.n }, (_, i) => i)];
   const get = c => T.kind === 'tf' ? T.tf[c] : c === 'q' ? T.q : T.ch[c];
   function pick(c){ if (!keys().includes(c)) c = keys()[0]; cur = c;
@@ -3865,6 +3985,7 @@ const TBL = (() => {
     T.img = im; T.tn--; keep(); bar(); pick(Math.min(i, T.tn - 1)); });
   $('tblN').addEventListener('change', () => { if (T.kind === 'tf') T.tn = +$('tblN').value; else T.n = +$('tblN').value; keep(); if (!keys().includes(cur)) pick(keys()[0]); else draw(); });
   $('tblW').addEventListener('change', () => { T.wf = +$('tblW').value; keep(); draw(); });
+  $('tblH').addEventListener('change', () => { const c = +$('tblH').value; T.rh = c ? c * 96 / 2.54 : 0; T.vp = 0; T.rv = {}; keep(); draw(); }); // all rows at once, equal (Zaher 2026-12-14)
   $('tblLet').addEventListener('click', () => { T.ar = !T.ar; keep(); bar(); draw(); });
   $('tblDir').addEventListener('click', () => { T.rtl = !T.rtl; keep(); bar(); draw(); });
   $('tblQ').addEventListener('click', () => { T.mark = T.mark === 'q' ? 'num' : 'q'; keep(); bar(); draw(); });
@@ -3899,6 +4020,8 @@ const TBL = (() => {
     try { const { blob } = await build(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); flash('نُسخ الجدول.'); } catch(er){ flash('تعذّر النسخ.', false); } }, true);
   new ResizeObserver(() => draw()).observe(cv);
   return { get on(){ return on; }, open, close, next, build, data: () => JSON.parse(JSON.stringify(T)), draw, readText,
+    rows: () => S ? { W: S.W, H: S.H, rows: S.rows.map(r => Object.assign({}, r)), cur: (() => { const h = S.hits.find(x => x.key === cur); const r = h && S.rows.find(r => h.y + h.h / 2 >= r.y && h.y + h.h / 2 < r.y + r.h); return r ? r.key : null; })() } : null, cv, // each row's place, for the ＋/− beside it
+    rowStep: (k, d) => { T.rv = T.rv || {}; const v = Math.max(-12, Math.min(60, (+T.rv[k] || 0) + d)); if (v) T.rv[k] = v; else delete T.rv[k]; keep(); draw(); },
     // for the slide's tag: the table without its pictures (they ride inside the PNG)
     tagData: () => { const d = JSON.parse(JSON.stringify(T)); for (const k in d.img) d.img[k] = { w: d.img[k].w, h: d.img[k].h }; return d; } };
 })();
@@ -4163,23 +4286,27 @@ const OMML = (() => {
     return res.map(r=>r.s).join(' ').replace(/\s+/g,' ').trim();
   }
   // plain text runs (already in Arabic order) next to the equation: raised runs become powers
+  // the spaces typed between two pieces stay (Zaher 2026-12-14): one or two spaces = one space as before (a double space is usually a slip), three or more stay as they are
+  // (each extra space widens the gap), and a tab becomes مسافة{١٫٢٥} (1.25 cm) for each tab
+  function gapCode(w){ const tabs = (w.match(/\t/g) || []).length, sp = w.length - tabs, s = sp > 2 ? ' '.repeat(sp) : ' ';
+    return tabs ? ' مسافة{' + String(+(tabs * 1.25).toFixed(2)).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫') + '}' + s : s; }
   function textLine(parts){ // parts: [{t, pos}]
-    const toks = [];
+    const toks = []; let ws = '';
     for (const {t,pos} of parts){
       for (let i = 0; i < t.length; ){
         const c = t[i];
-        if (/\s/.test(c)){ i++; continue; }
+        if (/\s/.test(c)){ ws += c === '\t' ? c : ' '; i++; continue; }
         let tok;
         if (isD(c)){ let k=i; while (k<t.length && (isD(t[k]) || (/[.,٫]/.test(t[k]) && isD(t[k+1])))) k++; tok=t.slice(i,k); i=k; }
         else if (c === 'ـ'){ tok = '−'; i++; }
         else if (isAr(c) && isAr(t[i+1])){ let k=i; while (k<t.length && isAr(t[k])) k++; const w=t.slice(i,k); tok = (w.length===2 && w[1]==='ـ' && !/[لبكفو]/.test(w[0])) || /^(سس|شش|صص|حح|عع)$/.test(w) ? w : 'نص{'+w+'}'; i=k; } // جـ: a symbol
         else { tok = c==='-'?'−':c; i++; }
-        toks.push({tok, pos, gap: i - tok.length > 0 && /\s/.test(t[i - (tok==='−'&&c==='ـ'?1:tok.length) - 1] || '') });
+        toks.push({tok, pos, ws, gap: i - tok.length > 0 && /\s/.test(t[i - (tok==='−'&&c==='ـ'?1:tok.length) - 1] || '') }); ws = '';
       }
     }
-    const res = []; const OPS = /^[=+−×÷±<>≤≥≠≈،,:;]$/;
+    const res = [], wsOf = []; const OPS = /^[=+−×÷±<>≤≥≠≈،,:;]$/;
     for (let k = 0; k < toks.length; k++){
-      const x = toks[k];
+      const x = toks[k]; wsOf[res.length] = x.ws; // the spaces typed before this piece
       if (!x.pos){ res.push(x.tok); continue; }
       let g = x.tok; while (toks[k+1] && toks[k+1].pos === x.pos){ g += toks[++k].tok; }
       const mk = x.pos==='sup'?'^':'_', nx = toks[k+1], prev = res[res.length-1];
@@ -4189,9 +4316,9 @@ const OMML = (() => {
       else res.push(g);
     }
     // neighbouring words become one text: نص{أوجد ناتج}
-    const out = []; for (const tk of res){ const m = /^نص\{(.*)\}$/.exec(tk), last = out[out.length-1], lm = last && /^نص\{(.*)\}$/.exec(last);
-      if (m && lm) out[out.length-1] = 'نص{'+lm[1]+' '+m[1]+'}'; else if (lm && /^[،؟:.!]$/.test(tk)) out[out.length-1] = 'نص{'+lm[1]+tk+'}'; else out.push(tk); }
-    return out.join(' ');
+    const out = []; res.forEach((tk, j) => { const w = wsOf[j] || '', m = /^نص\{(.*)\}$/.exec(tk), last = out[out.length-1], lm = last && /^نص\{(.*)\}$/.exec(last);
+      if (m && lm && !/\t/.test(w)) out[out.length-1] = 'نص{'+lm[1]+(w.length > 2 ? w : ' ')+m[1]+'}'; else if (lm && /^[،؟:.!]$/.test(tk)) out[out.length-1] = 'نص{'+lm[1]+tk+'}'; else { if (out.length) out.push(gapCode(w)); out.push(tk); } });
+    return out.join('');
   }
   const A = 'http://schemas.openxmlformats.org/drawingml/2006/main';
   // text typed in the Mazeri math font: Latin keys drawn as Arabic letters (Arabic keyboard: s → س, U → ع …)
@@ -4254,16 +4381,18 @@ const OMML = (() => {
     return false;
   }
   function paraLine(p){ // one paragraph: text runs and equations in their (Arabic) order
-    const segs = []; let txt = [];
-    const flush = () => { if (txt.length){ const s = textLine(txt); if (s) segs.push(s); txt = []; } };
+    const segs = []; let txt = [], gap = ''; // gap: the spaces typed before the next piece (between text and equations too)
+    const add = (s, lead) => { if (segs.length) segs.push(gapCode(gap + lead)); segs.push(s); gap = ''; };
+    const flush = () => { if (txt.length){ const full = txt.map(x => x.t).join('').replace(/[^\S\t]/g, ' '), s = textLine(txt);
+      if (s){ add(s, /^\s*/.exec(full)[0]); gap = /\s*$/.exec(full)[0]; } else gap += full; txt = []; } };
     for (const n of p.childNodes){
       if (n.nodeType !== 1) continue;
       if (n.localName === 'r' && n.namespaceURI === A){ const rp = kid(n,'rPr'); const bl = rp ? +(rp.getAttribute('baseline')||0) : 0; txt.push({t: mazText(rp, (kid(n,'t')||{}).textContent||''), pos: bl>0?'sup':bl<0?'sub':''}); }
-      else { const ms = n.localName==='oMath' ? [n] : [...n.getElementsByTagNameNS(M,'oMath')]; if (ms.length){ flush(); for (const m of ms) segs.push(conv(m)); } }
+      else { const ms = n.localName==='oMath' ? [n] : [...n.getElementsByTagNameNS(M,'oMath')]; if (ms.length){ flush(); for (const m of ms) add(conv(m), ''); } }
     }
     flush();
-    if (isQ(p) && segs.length) segs.unshift('Q'); // the booklet's red Q is a bullet of the paragraph
-    return fixBrackets(segs.join(' '));
+    if (isQ(p) && segs.length) segs.unshift('Q', ' '); // the booklet's red Q is a bullet of the paragraph
+    return fixBrackets(segs.join(''));
   }
   // every shape that holds an equation → its code (one line per paragraph with math)
   function fromSlideXml(xml){
@@ -4432,7 +4561,7 @@ async function matchTextSize(){
   } catch(e){} // pictures and other objects have no text
 }
 async function onSelChange(){
-  matchTextSize();
+  // the size stays 12 by default (Zaher 2026-12-15): selecting a text box no longer changes it (matchTextSize kept, not called)
   const r = await readSelection();
   if (r.id){ lastPic = { ...r, t: Date.now() }; emptyAt=0; paneAt=0; } // any kind of object: picture, MathType equation, text box…
   if (r.id && /table/i.test(r.type) && window.__tblAuto) window.__tblAuto(r.id); // the table panel reads a selected table at once
@@ -4491,7 +4620,6 @@ if (window.Office) Office.onReady(info => {
   if (window.FontFace) Promise.all(FONTS.map((f,i) => new FontFace('aeq-probe-'+i, 'local("'+f+'")').load().then(()=>true, ()=>false)))
     .then(r => { svgOn = r.every(Boolean); }).catch(()=>{});
   $('size').addEventListener('change', () => { if (matchedPt && st.pt !== matchedVal){ matchedPt = false; $('size').classList.remove('matched'); $('size').dataset.tip = 'حجم الخط (pt)'; } });
-  if (isPPT) matchTextSize();
   // ⌘ + Enter (Ctrl + Enter on Windows) = «إدراج»
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.altKey && !$('insertDoc').hidden){ e.preventDefault(); e.stopPropagation(); $('insertDoc').click(); } }, true);
 
@@ -4759,7 +4887,7 @@ if (window.Office) Office.onReady(info => {
         for (const r of rows.slice(first)){ const cs = order(r.cells); per.push(cs.length); // empty cells count too: the table's size stays
           for (const c of cs){ const s = stripMark(c.code); if (c.img) img['c' + ch.length] = c.img; ch.push(s.code); if (s.en) ar = false; else if (s.ar && ar == null) ar = true; if (c.bu && c.bu.alpha && ar == null) ar = !c.bu.en; } }
         if (ch.length || q){ const mx = Math.max(0, ...per); d = { kind: 'mcq', img, q, ch: ch.slice(0, 6), n: Math.max(2, Math.min(6, ch.length)), lay: mx >= 3 ? 'row' : mx === 2 ? 'grid' : 'col', rtl, ar: ar == null ? rtl : ar, num: num || undefined }; } }
-      if (d){ const f = t.g.width / 468; d.wf = [1, .75, .5, .25].reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a); } // its width
+      if (d){ const f = t.g.width / 468; d.wf = [4, 6, 8, 10, 12, 14, 16.5].map(c => c / 16.5).reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a); } // its width
       // the letter circles drawn over the table go with it
       const tb = t.g, inT = s => { const cx = s.left + s.width/2, cy = s.top + s.height/2; return cx > tb.left && cx < tb.left + tb.width && cy > tb.top && cy < tb.top + tb.height; };
       for (const s of info.all) if (!ids.includes(s.id) && s.width < 24 && s.height < 24 && /choice circle|oval|ellipse|بيضاوي/i.test(s.name || '') && inT(s)) out.ids.push(s.id);
@@ -4775,6 +4903,20 @@ if (window.Office) Office.onReady(info => {
             let bin = ''; for (let k = 0; k < by.length; k += 32768) bin += String.fromCharCode.apply(null, by.subarray(k, k + 32768));
             src = 'data:image/' + (/png$/i.test(tg) ? 'png' : /gif$/i.test(tg) ? 'gif' : 'jpeg') + ';base64,' + btoa(bin); break; } }
         if (src) items.push(Object.assign({ el: lp.el, sub: 0, img: { src, w: g.width*4/3, h: g.height*4/3 } }, g)); }
+      // «صح وخطأ» from loose boxes (Zaher 2026-12-15): two or more statements, each starting with the red Q (written, a bullet or a small
+      // picture before it), and no choice letters anywhere → one statement per Q, not a choice table
+      { const r0 = isAr(items.map(x => x.code || '').join(' ')), s0 = inRows(items, r0), isQc = x => x.code && /^\s*Q(\s|$)/.test(x.code);
+        const qAt = (x, i) => isQc(x) || (x.tiny && s0[i+1] && s0[i+1].row === x.row && s0[i+1].code && !isQc(s0[i+1]));
+        const letters = s0.some(x => x.mark && x.mark !== '?') || s0.some(x => x.code && (MARK.test(x.code) || CIRC.test(x.code) || (x.bu && x.bu.alpha)));
+        if (!letters && s0.filter(qAt).length >= 2){ const tf = [], img = {}; let cur = -1, curEl = null, sawQ = false;
+          s0.forEach((x, i) => { if (x.tiny){ if (qAt(x, i)){ tf.push(''); cur = tf.length - 1; curEl = null; sawQ = true; } return; }
+            if (x.img){ if (cur < 0){ tf.push(''); cur = 0; } if (!img['t' + cur]) img['t' + cur] = x.img; return; }
+            let c = x.code || ''; if (isQc(x)){ c = c.replace(/^\s*Q\s*/, ''); if (!(sawQ && curEl == null && cur >= 0 && !tf[cur])){ tf.push(''); cur = tf.length - 1; } sawQ = false; }
+            else if (cur < 0){ tf.push(''); cur = 0; }
+            else if (sawQ){ sawQ = false; }
+            tf[cur] = tf[cur] ? tf[cur] + (x.el === curEl ? '\n' : ' ') + c : c; curEl = x.el; });
+          const st = tf.map(t => t.trim()).slice(0, 20);
+          if (st.length >= 2){ out.data = { kind: 'tf', img, mark: 'q', tf: st, tn: st.length, rtl: r0, ar: true }; return out; } } }
       // a Q written or drawn before the question is the red Q, not a choice letter
       const rtl = isAr(items.map(x => x.code || (x.mark !== '?' ? x.mark : '') || '').join(' ')); let seq = inRows(items, rtl), qMark = false;
       seq = seq.filter((x, i) => { if (x.code && /^\s*Q\s*$/.test(x.code) && i < 2){ qMark = true; return false; }
@@ -4831,8 +4973,8 @@ if (window.Office) Office.onReady(info => {
     const tbl = window.__tbl && window.__tbl.on ? await window.__tbl.build() : null; // جدول اختيارات: the whole table as one picture
     const blob = tbl ? tbl.blob : await (curBlobPromise || Promise.resolve(st.lastPng));
     const b64 = await new Promise(res => { const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
-    let place = null;
-    if (isPPT && editTarget){ const t = editTarget; editTarget = null; showMode();
+    let place = null, wasEdit = false;
+    if (isPPT && editTarget){ const t = editTarget; editTarget = null; showMode(); wasEdit = true;
       const now = await readSelection();
       place = (!now.slide || !t.slide || now.slide === t.slide) ? await placeOf(t.id) : null;
       if (place && t.box && typeof place.left === 'number'){ Object.assign(place, t.box); place.extra = t.extra; } // the new one takes the place of all of them
@@ -4854,8 +4996,9 @@ if (window.Office) Office.onReady(info => {
     pushHistory(src.value);
     const meta = eqMeta(src.value);
     const png = () => officeInsert(b64, Office.CoercionType.Image, place, null, meta);
-    if (svgOn && Office.CoercionType.XmlSvg) return officeInsert(makeSVG(src.value), Office.CoercionType.XmlSvg, place, png, meta);
-    return png();
+    const ok = svgOn && Office.CoercionType.XmlSvg ? await officeInsert(makeSVG(src.value), Office.CoercionType.XmlSvg, place, png, meta) : await png();
+    if (wasEdit && st.pt !== 12) setSize(12, false); // after an edit the size goes back to the default 12 (Zaher 2026-12-15)
+    return ok;
   }
 });
 
@@ -5250,7 +5393,8 @@ window.__aeqGrid = (function(){
   // its buttons (insert, copy picture, dark background, background colour) move into the toolbar, the pane hides
   const outG = document.createElement('span'); outG.className = 'ibg visout'; outG.dataset.g = 'out';
   const acts = document.querySelector('#sheet ~ .actions'), errEl = document.getElementById('err'), stEl = document.getElementById('status');
-  const moved = acts ? [...acts.children].filter(x => x.id !== 'status') : [];
+  const BOT = ['insertDoc', 'ocrBtn', 'toShapes', 'editEq', 'copyImg']; // these four sit under the writing box, bottom left (Zaher 2026-12-14)
+  const moved = acts ? [...acts.children].filter(x => x.id !== 'status' && !BOT.includes(x.id)) : [];
   function placeOut(){ if (!acts) return;
     if (true){ const bar = document.querySelector('.iconbar'); if (bar && outG.parentNode !== bar) bar.append(outG); for (const x of moved) if (x.parentNode !== outG) outG.append(x); if (stEl && errEl && stEl.previousElementSibling !== errEl) errEl.after(stEl); }
     else { for (const x of moved) if (x.parentNode !== acts) acts.insertBefore(x, stEl && stEl.parentNode === acts ? stEl : null); if (stEl && stEl.parentNode !== acts) acts.append(stEl); outG.remove(); } }
@@ -5264,11 +5408,11 @@ window.__aeqGrid = (function(){
   btn.hidden = true; btn.style.display = 'none';
   { const tbl = document.querySelector('[role="menuitem"][data-act="tbl"]');
     if (tbl){ const mi = document.createElement('button'); mi.type = 'button'; mi.setAttribute('role', 'menuitem'); mi.dataset.act = 'vcode'; tbl.after(mi);
-      const lab = () => { mi.textContent = on ? '</> الكتابة بالكود' : '▦ الكتابة المرئية'; }; lab();
+      const lab = () => { mi.textContent = on ? 'الكتابة بالكود' : 'الكتابة المرئية'; }; lab();
       mi.addEventListener('click', () => { setMode(!on); lab(); const m = mi.closest('[role="menu"]'); if (m && !m.hidden) document.body.click(); });
       setInterval(lab, 1000); } }
   { const tbl = document.querySelector('[role="menuitem"][data-act="tbl"]'); // back to the old version 1.1 when needed (Zaher 2026-12-14)
-    if (tbl){ const mi = document.createElement('button'); mi.type = 'button'; mi.setAttribute('role', 'menuitem'); mi.dataset.act = 'vclassic'; mi.textContent = '↶ النسخة القديمة 1.1';
+    if (tbl){ const mi = document.createElement('button'); mi.type = 'button'; mi.setAttribute('role', 'menuitem'); mi.dataset.act = 'vclassic'; mi.textContent = 'النسخة القديمة 1.1';
       const at = document.querySelector('[data-act="vcode"]') || tbl; at.after(mi);
       mi.addEventListener('click', () => { try { localStorage.setItem('aeq-classic', '1'); } catch(e){}
         if (/\/uula-math\/(next\/)?(app\.html)?$/.test(location.pathname)) location.replace(location.pathname.replace(/(next\/)?(app\.html)?$/, '') + 'classic/app.html'); else location.reload(); }); } }
@@ -5315,7 +5459,7 @@ window.__aeqGrid = (function(){
     dirty = false;
     const empty = !src.value.trim(); ph.hidden = !empty || !on;
     if (!st.lastW) return; // the picture is drawn in code mode too: one layout (Zaher 2026-12-14)
-    const sz = st.pt * 96 / 72; zoom = Math.max(1.4, Math.min(3.2, 30 / sz));
+    const sz = st.pt * 96 / 72; zoom = Math.max(.5, Math.min(3.2, 16 / sz)); { const bw = box.clientWidth - 24; if (bw > 50 && st.lastW * zoom > bw) zoom = Math.max(zoom * .6, bw / st.lastW); } /* a long line is scaled to fit: the whole text shows (Zaher 2026-12-14) */ /* shown as size 12, whatever the size (Zaher 2026-12-14: «خلي الحجم ١٢ فقط»; was 30 / sz) */
     const W = st.lastW * zoom, Hh = st.lastH * zoom, dpr = window.devicePixelRatio || 1;
     const cw = Math.ceil(W * dpr), ch = Math.ceil(Hh * dpr);
     if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
@@ -5474,7 +5618,7 @@ window.__aeqGrid = (function(){
   bp.innerHTML = '<div class="vbh"><b></b><span class="vbtip">⏎ سطر جديد · ↑↓ بين الأسطر · Tab الكلمة الرمادية التالية</span><button type="button" class="vbx" title="تم ✓ (Esc)">✓</button></div><div class="vbopts" hidden></div><div class="vbrows"></div><div class="vbsets" hidden><button type="button" data-vs="+" title="＋ مجموعة (حتى ثلاث)">＋ مجموعة</button><button type="button" data-vs="-" title="− آخر مجموعة">− مجموعة</button><button type="button" data-vs="sol" title="＋ تظليل على الخط">＋ تظليل</button></div>';
   const rowsEl = bp.querySelector('.vbrows'), optEl = bp.querySelector('.vbopts'); let B = null; // the open block
   // on/off lines of the drawings are check boxes, not typed lines (Zaher 2026-12-14)
-  const OPTS = [[/^خط\.أعداد/, ['أرقام', 'علامات']], [/^(شبكة|تمثيل\.بياني)/, ['شبكة', 'أرقام']]];
+  const OPTS = [[/^مخطط\.سهمي/, ['عكس الأسهم']], [/^خط\.أعداد/, ['أرقام', 'علامات']], [/^(شبكة|تمثيل\.بياني)/, ['شبكة', 'أرقام']]];
   const optKey = w => w.replace(/\s+/g, '').replace(/[أإآ]/g, 'ا').replace(/^ال/, '');
   const optsOf = cmd => (OPTS.find(([r]) => r.test(cmd)) || [0, []])[1];
   const hintRe = () => window.__aeqIn ? new RegExp('(' + [...window.__aeqIn.HINTW].sort((a, b) => b.length - a.length).map(w => w.replace(/\./g, '\\.')).join('|') + ')', 'g') : /$^/g;
@@ -5498,8 +5642,8 @@ window.__aeqGrid = (function(){
     const rest = lines.filter(l => { const o = opts.find(w => optKey(w) === optKey(l)); if (o){ on0.add(o); return false; } return true; });
     for (const w of opts){ const lb = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'vbo'; c.value = w; c.checked = on0.has(w);
       lb.append(c, ' ' + w); optEl.append(lb); }
-    venn = /^فن/.test(blk.cmd); const nl = /^خط\.أعداد/.test(blk.cmd), vs = bp.querySelector('.vbsets'); vs.hidden = !venn && !nl;
-    vs.querySelectorAll('[data-vs="+"],[data-vs="-"]').forEach(x => x.hidden = !venn); vs.querySelector('[data-vs="sol"]').hidden = !nl; /* one number-line tool: ＋ حل adds a solution line */ rowsEl.innerHTML = ''; rest.forEach(l => addRow(l)); if (!rest.length) addRow('');
+    venn = /^فن/.test(blk.cmd); vsBox.hidden = true; const nl = /^خط\.أعداد/.test(blk.cmd), vs = bp.querySelector('.vbsets'); vs.hidden = !venn && !nl;
+    vs.querySelectorAll('[data-vs="+"],[data-vs="-"]').forEach(x => x.hidden = !venn); vs.querySelector('[data-vs="sol"]').hidden = !nl; /* one number-line tool: ＋ حل adds a solution line */ rowsEl.innerHTML = ''; const rest2 = venn ? vennOpen(rest) : rest; rest2.forEach(l => addRow(l)); if (!rest2.length) addRow(''); if (venn) vennUI();
     bp.hidden = false; dirty = true;
     if (focus){ const ins = rowsEl.querySelectorAll('input.vm'); const i = ins[Math.max(0, Math.min(row || 0, ins.length - 1))]; i.focus(); pickHint(i, 0, 1) || i.setSelectionRange(i.value.length, i.value.length); } }
   let venn = false; // فن: every set written as the students write it, ش = { … }
@@ -5515,24 +5659,60 @@ window.__aeqGrid = (function(){
   function closeBlock(toSrc){ if (!B) return; const blk = blockAtStart(src.value, B.s); B = null; bp.hidden = true; dirty = true; if (GR) GR.close();
     if (toSrc){ src.focus(); if (blk){ src.setSelectionRange(blk.b1 + 1, blk.b1 + 1); } } }
   function writeBack(){ if (!B) return; const blk = blockAtStart(src.value, B.s); if (!blk){ closeBlock(false); return; }
-    const body = '\n' + [...rowsEl.querySelectorAll('input.vm')].map(lineOf).concat([...optEl.querySelectorAll('input.vbo:checked')].map(c => c.value)).join('\n') + '\n';
+    const body = '\n' + [...rowsEl.querySelectorAll('input.vm')].map(lineOf).concat([...optEl.querySelectorAll('input.vbo:checked')].map(c => c.value)).concat(venn ? vennShadeLine() : []).join('\n') + '\n';
     src.setRangeText(body, blk.b0, blk.b1, 'preserve'); src.setSelectionRange(blk.b0 + 1, blk.b0 + 1);
     const f = document.activeElement, a = f && f.selectionStart, b = f && f.selectionEnd;
     src.dispatchEvent(new Event('input', {bubbles: true}));
     if (f && f !== document.activeElement && rowsEl.contains(f)){ f.focus(); f.setSelectionRange(a, b); } }
   function pickHint(i, from, dir){ const re = hintRe(); let m, all = []; while ((m = re.exec(i.value))) all.push([m.index, m.index + m[0].length]);
     const h = dir > 0 ? all.find(r => r[0] >= from) : all.reverse().find(r => r[1] <= from); if (!h) return false; i.setSelectionRange(h[0], h[1]); return true; }
+
+  // فن (Zaher 2026-12-14): any part of the drawing can be shaded (one ظلل line: the chosen parts, one colour)
+  const VSH = {keys: new Set(), color: 'أزرق', lay: ''}, VCOL = [['أزرق', '#1f71de'], ['أحمر', '#e0322b'], ['أخضر', '#1f9d55'], ['برتقالي', '#f08a24'], ['رمادي', '#8a94a3']];
+  const vsBox = document.createElement('div'); vsBox.className = 'vbshade'; vsBox.hidden = true; bp.querySelector('.vbsets').after(vsBox);
+  const vNames = () => [...rowsEl.querySelectorAll('.vbset .nm')].map(x => x.value.trim()).filter(x => x && x !== 'ش');
+  const vHasU = () => [...rowsEl.querySelectorAll('.vbset .nm')].some(x => x.value.trim() === 'ش');
+  const vKeys = n => { const k = []; for (let m = 1; m < (1 << n); m++){ let s = ''; for (let i = 0; i < n; i++) if (m & (1 << i)) s += i; k.push(s); } return (n === 2 ? ['0', '01', '1'] : k.sort((a, b) => a.length - b.length || a.localeCompare(b))).concat(['out']); }; // two sets: in the drawing's order, right to left
+  const vExpr = (k, N) => { if (k === 'out') return '(' + N.join(' ∪ ') + ")'"; const inn = N.filter((_, i) => k.includes(String(i))), out = N.filter((_, i) => !k.includes(String(i)));
+    return inn.join(' ∩ ') + (out.length ? ' − (' + out.join(' ∪ ') + ')' : ''); };
+  const vLabel = (k, N) => k === 'out' ? 'خارجها' : N.length === 1 ? N[0] : k.length === N.length && N.length > 1 ? N.join(' ∩ ') : k.length === 1 ? N[+k] + ' فقط' : k.split('').map(i => N[+i]).join(' ∩ ') + ' فقط';
+  const vSplit = t => { const out = []; let d = 0, cur = ''; for (const ch of t){ if (ch === '(') d++; if (ch === ')') d--; if (ch === '∪' && !d){ out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }; // ∪ at the top level only
+  function vennOpen(lines){ VSH.keys = new Set(); VSH.color = 'أزرق'; VSH.lay = ''; VSH.mix = 0;
+    lines = lines.filter(l => { const t = l.replace(/\s+/g, ''); if (/^منفصل(ة|تان|ان)?$/.test(t)){ VSH.lay = 'apart'; return false; } const mx = /^توزيع[:=]([0-9٠-٩]+)$/.exec(t); if (mx){ VSH.mix = +mx[1].replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) || 0; return false; } const m = /^(.+?)[⊂⊆](.+)$/.exec(t); if (m){ VSH.lay = m[1] + '⊂' + m[2]; return false; } return true; }); const N0 = lines.map(l => SETLINE.exec(l)).filter(m => m && !NOTSET.test(m[1]) && m[1] !== 'ش').map(m => m[1]);
+    return lines.filter(l => { const m = /^\s*ظلل\s*:\s*(.*?)\s*(?:&\s*(\S+))?\s*$/.exec(l); if (!m) return true;
+      const parts = vSplit(m[1]).map(x => x.trim()).map(x => x.replace(/^\((.*)\)$/, '$1')), ks = vKeys(N0.length).filter(k => N0.length);
+      const got = parts.map(x => ks.find(k => vExpr(k, N0) === x)); if (!parts.length || got.some(k => !k) || VSH.keys.size) return true; // a hand-written line stays a line
+      got.forEach(k => VSH.keys.add(k)); if (m[2]) VSH.color = m[2]; return false; }); }
+  const vLay = N => { if (N.length !== 2 || !VSH.lay) return ''; if (VSH.lay === 'apart') return 'apart'; const m = VSH.lay.split('⊂'); return m[0] === N[0] && m[1] === N[1] ? 'sub0' : m[0] === N[1] && m[1] === N[0] ? 'sub1' : ''; };
+  const vGone = (k, L) => L === 'apart' ? k === '01' : L === 'sub0' ? k === '0' : L === 'sub1' ? k === '1' : false; // parts the shape does not have
+  function vennShadeLine(){ const N = vNames(), L = vLay(N), lay = (L === 'apart' ? ['منفصلة'] : L ? [VSH.lay.replace('⊂', ' ⊂ ')] : []).concat(VSH.mix ? ['توزيع : ' + String(VSH.mix).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])] : []); if (N.length < 1) return lay; const ks0 = vKeys(N.length).filter(k => VSH.keys.has(k) && (k !== 'out' || vHasU()) && !vGone(k, L)); if (!ks0.length) return lay;
+    return lay.concat(['ظلل : ' + ks0.map(k => '(' + vExpr(k, N) + ')').join(' ∪ ') + ' & ' + VSH.color]); }
+  function vennShadeLineOld(){ const N = vNames(); if (N.length < 2) return []; const ks = vKeys(N.length).filter(k => VSH.keys.has(k) && (k !== 'out' || vHasU())); if (!ks.length) return [];
+    return ['ظلل : ' + ks.map(k => '(' + vExpr(k, N) + ')').join(' ∪ ') + ' & ' + VSH.color]; }
+  function vennUI(){ if (!venn){ vsBox.hidden = true; return; } const N = vNames(); vsBox.hidden = N.length < 1; if (N.length < 1) return;
+    const U = vHasU(), L = vLay(N), keys = vKeys(N.length).filter(k => (k !== 'out' || U) && !vGone(k, L));
+    const shapes = N.length === 2 ? [['', 'متقاطعتان'], ['apart', 'منفصلتان'], [N[0] + '⊂' + N[1], N[0] + ' داخل ' + N[1]], [N[1] + '⊂' + N[0], N[1] + ' داخل ' + N[0]]] : [];
+    for (const k of [...VSH.keys]) if (!keys.includes(k)) VSH.keys.delete(k);
+    const mixB = '<button type="button" class="vbsr vbmix" data-mix title="أماكن أخرى للعناصر داخل المجموعات">🔀 أماكن الأرقام</button>';
+    vsBox.innerHTML = (shapes.length ? '<div class="vbshp"><span class="vbsl">الشكل:</span>' + shapes.map(([v, t]) => '<button type="button" class="vbsr' + ((VSH.lay === v || (!v && !L)) ? ' on' : '') + '" data-lay="' + v + '">' + t + '</button>').join('') + mixB + '</div>' : '<div class="vbshp">' + mixB + '</div>') + '<span class="vbsl">تظليل:</span>' + keys.map(k => '<button type="button" class="vbsr' + (VSH.keys.has(k) ? ' on' : '') + '" data-k="' + k + '">' + (k === '01' && L === 'sub0' ? N[0] : k === '01' && L === 'sub1' ? N[1] : vLabel(k, N)) + '</button>').join('')
+      + '<span class="vbsc">' + VCOL.map(([n, c]) => '<button type="button" class="vbcol' + (VSH.color === n ? ' on' : '') + '" data-c="' + n + '" title="' + n + '" style="background:' + c + '"></button>').join('') + '</span>';
+  }
+  vsBox.addEventListener('mousedown', e => e.preventDefault());
+  vsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !B) return;
+    if (b.dataset.mix !== undefined) VSH.mix = (VSH.mix || 0) + 1; else if (b.dataset.lay !== undefined) VSH.lay = b.dataset.lay; else if (b.dataset.k){ if (VSH.keys.has(b.dataset.k)) VSH.keys.delete(b.dataset.k); else VSH.keys.add(b.dataset.k); } else if (b.dataset.c) VSH.color = b.dataset.c;
+    writeBack(); vennUI(); });
   let lastIn = null;
   // one Venn tool (Zaher 2026-12-14): two or three sets with ＋ / − (the universal set ش stays first)
   bp.querySelector('.vbsets').addEventListener('mousedown', e => e.preventDefault());
   bp.querySelector('.vbsets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !B) return; const sets = [...rowsEl.querySelectorAll('.vbset')];
     const names = sets.map(w => w.querySelector('.nm').value.trim());
     if (b.dataset.vs === 'sol'){ const ins = rowsEl.querySelectorAll('input.vm'); const i = addRow('تظليل عدد ≤ س < عدد', ins[ins.length - 1]); writeBack(); i.focus(); pickHint(i, 0, 1); return; }
-    if (b.dataset.vs === '+'){ if (sets.length >= 4) return; const nm = ['س', 'ص', 'ع', 'ل', 'م'].find(x => !names.includes(x)) || '';
-      const i = addRow(nm + ' : العناصر', sets[sets.length - 1] && sets[sets.length - 1].querySelector('input.vm'), true); writeBack(); i.focus(); pickHint(i, 0, 1); }
-    else { if (sets.length <= 2) return; sets[sets.length - 1].remove(); writeBack(); const l = rowsEl.querySelector('.vbset:last-of-type input.vm'); if (l) l.focus(); } });
+    if (b.dataset.vs === '+'){ if (sets.filter(w => w.querySelector('.nm').value.trim() !== 'ش').length >= 3) return; const nm = ['س', 'ص', 'ع', 'ل', 'م'].find(x => !names.includes(x)) || '';
+      const i = addRow(nm + ' : العناصر', sets[sets.length - 1] && sets[sets.length - 1].querySelector('input.vm'), true); writeBack(); vennUI(); i.focus(); pickHint(i, 0, 1); }
+    else if (b.dataset.vs === '-'){ const cs = sets.filter(w => w.querySelector('.nm').value.trim() !== 'ش'); if (cs.length <= 1) return; cs[cs.length - 1].remove(); writeBack(); vennUI(); const l = rowsEl.querySelector('.vbset:last-of-type input.vm'); if (l) l.focus(); } });
+  optEl.addEventListener('mousedown', e => e.preventDefault()); // Mac (WebKit): a click on a check box takes no focus, so the editor closed before the change (Zaher 2026-12-14)
   optEl.addEventListener('change', () => { writeBack(); if (lastIn && lastIn.isConnected) lastIn.focus(); });
-  rowsEl.addEventListener('input', e => { lastIn = e.target; const a = lastIn.selectionStart, b = lastIn.selectionEnd; writeBack(); if (document.activeElement !== lastIn){ lastIn.focus(); lastIn.setSelectionRange(a, b); } });
+  rowsEl.addEventListener('input', e => { if (venn && e.target.matches('.nm')) setTimeout(vennUI, 0); lastIn = e.target; const a = lastIn.selectionStart, b = lastIn.selectionEnd; writeBack(); if (document.activeElement !== lastIn){ lastIn.focus(); lastIn.setSelectionRange(a, b); } });
   rowsEl.addEventListener('focusin', e => { if (e.target.matches('input')){ const i = e.target; lastIn = i; setTimeout(() => { if (i.selectionStart === i.selectionEnd && i.selectionStart === i.value.length) pickHint(i, 0, 1); }, 0); } });
   rowsEl.addEventListener('keydown', e => { const i0 = e.target; if (!i0.matches('input') || e.isComposing) return;
     if (i0.matches('.nm')){ if (e.key === 'Enter' || e.key === 'Tab' && !e.shiftKey){ e.preventDefault(); const v = i0.parentNode.querySelector('.vm'); v.focus(); pickHint(v, 0, 1); } return; } // the set's name: Enter goes to its elements
@@ -5544,7 +5724,8 @@ window.__aeqGrid = (function(){
       for (let j = k + d; j >= 0 && j < ins.length; j += d){ if (pickHint(ins[j], d > 0 ? 0 : ins[j].value.length, d)){ ins[j].focus(); return; } } }
     else if (e.key === 'Escape'){ e.preventDefault(); closeBlock(true); } });
   bp.querySelector('.vbx').addEventListener('click', () => closeBlock(true));
-  bp.addEventListener('focusout', () => setTimeout(() => { if (B && !bp.contains(document.activeElement) && document.activeElement !== src) closeBlock(false); }, 0));
+  let bpDown = 0; bp.addEventListener('pointerdown', () => { bpDown = Date.now(); }, true); // a click inside the editor never closes it (Mac: check boxes take no focus)
+  bp.addEventListener('focusout', () => setTimeout(() => { if (B && Date.now() - bpDown > 400 && !bp.contains(document.activeElement) && document.activeElement !== src) closeBlock(false); }, 0));
   function blockTick(){
     if (bp.parentNode !== src.parentNode || !(src.compareDocumentPosition(bp) & Node.DOCUMENT_POSITION_FOLLOWING)) src.after(bp); // moving it every frame would take the focus away
     if (GR && (GR.el.parentNode !== src.parentNode || !(src.compareDocumentPosition(GR.el) & Node.DOCUMENT_POSITION_FOLLOWING))) bp.after(GR.el);
@@ -5586,6 +5767,13 @@ window.__aeqGrid = (function(){
   const H_KEY = 'aeqv-h', setH = h => { if (h){ box.style.height = h + 'px'; box.style.maxHeight = 'none'; } else { box.style.height = ''; box.style.maxHeight = ''; }
     dirty = true; window.dispatchEvent(new Event('resize')); };
   setH(+localStorage.getItem(H_KEY) || 0);
+  // code mode (Zaher 2026-12-14: «اريد امكانية تكبير شاشة الكود»): the same grip sizes the code box (--codeh, aeqv-ch)
+  const kzW = () => { const w = document.querySelector('.wrap'); return (w && parseFloat(w.style.zoom)) || 1; };
+  const CH_KEY = 'aeqv-ch', setCH = h => document.body.style.setProperty('--codeh', (h || 44) + 'px'); setCH(+localStorage.getItem(CH_KEY) || 0);
+  grip.addEventListener('pointerdown', e => { if (document.body.classList.contains('vis-on')) return; e.preventDefault(); e.stopImmediatePropagation(); const y0 = e.clientY, h0 = src.getBoundingClientRect().height / kzW(); grip.classList.add('on');
+    const mv = ev => setCH(Math.round(Math.max(44, Math.min(window.innerHeight * .8, h0 + (ev.clientY - y0) / kzW()))));
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', () => { document.removeEventListener('pointermove', mv); grip.classList.remove('on'); localStorage.setItem(CH_KEY, Math.round(src.getBoundingClientRect().height / kzW())); src.focus(); }, {once: true}); });
+  grip.addEventListener('dblclick', e => { if (document.body.classList.contains('vis-on')) return; e.stopImmediatePropagation(); localStorage.removeItem(CH_KEY); setCH(0); });
   grip.addEventListener('pointerdown', e => { e.preventDefault(); const y0 = e.clientY, h0 = box.getBoundingClientRect().height; grip.classList.add('on');
     const mv = ev => { const h = Math.round(Math.max(90, Math.min(window.innerHeight * .85, h0 + ev.clientY - y0))); box.style.height = h + 'px'; box.style.maxHeight = 'none'; dirty = true; };
     const up = () => { document.removeEventListener('pointermove', mv); grip.classList.remove('on'); localStorage.setItem(H_KEY, Math.round(box.getBoundingClientRect().height)); setH(+localStorage.getItem(H_KEY)); src.focus(); };
@@ -5661,13 +5849,25 @@ window.__aeqGrid = (function(){
     const keyOf = (sec, b) => sec === 'tools' ? b.dataset.ins : (b.dataset.ch || b.textContent);
     const items = s => [...s.querySelectorAll('.p2items button')].filter(b => b.classList.contains('ico') || b.classList.contains('sym'));
     const TIP = {tools: '✎ إخفاء أدوات لا تستعملها: اضغط ✎ ثم اضغط الأداة (تُخفى ولا تُحذف)', syms: '✎ إخفاء رموز لا تستعملها: اضغط ✎ ثم اضغط الرمز (تُخفى ولا تُحذف)'};
+    const PEN = '<path d="M11.5 3.5l3 3L7 14H4v-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+    const ICO = {tools: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + PEN + '<rect x="12" y="12" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.8 1.2"/></svg>',
+      syms: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + PEN + '<text x="15" y="18.5" font-size="9" text-anchor="middle" fill="currentColor" font-family="sans-serif">±</text></svg>',
+      done: '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+    // in the ☰ menu as «تعديل الأدوات» / «تعديل الرموز» (Zaher 2026-12-14: no buttons outside); while editing a ✓ تم sits in the panel
+    function topBtn(sec){ let e = document.querySelector('#appMenu .vis-hed[data-hsec="' + sec + '"]'); if (e) return e;
+      const m = document.getElementById('appMenu'); if (!m) return null;
+      e = document.createElement('button'); e.type = 'button'; e.setAttribute('role', 'menuitem'); e.className = 'vis-hed'; e.dataset.hsec = sec; e.dataset.act = 'ved' + sec;
+      const prev = m.querySelector('.vis-hed[data-hsec="tools"]') || m.querySelector('[data-act="vclassic"]') || m.querySelector('[data-act="vcode"]') || m.querySelector('[data-act="tbl"]');
+      if (prev) prev.after(e); else m.prepend(e); return e; }
+    const LAB = {tools: 'تعديل الأدوات', syms: 'تعديل الرموز'};
     const apply = () => { document.querySelectorAll('.p2sec[data-sec]').forEach(s => { const sec = s.dataset.sec; if (!H[sec]) return;
-        const strip = s.querySelector('.p2strip'); let e = strip && strip.querySelector('.vis-hed');
-        if (strip && !e){ e = document.createElement('button'); e.type = 'button'; e.className = 'vis-hed'; e.dataset.hsec = sec; strip.querySelector('.p2head').after(e); }
-        if (e){ const t = ED[sec] ? '✓ تم' : '✎'; if (e.textContent !== t) e.textContent = t; e.title = e.dataset.tip = ED[sec] ? '✓ إنهاء التحرير' : TIP[sec]; e.classList.toggle('on', ED[sec]); }
+        const e = topBtn(sec); // the two ✎ buttons sit up top beside ☰ (Zaher 2026-12-14), not in the panels
+        if (e){ const l = ED[sec] ? '✓ إنهاء ' + LAB[sec] : LAB[sec]; if (e.textContent !== l) e.textContent = l; e.title = TIP[sec]; }
+        let d = s.querySelector(':scope > .vis-done'); if (ED[sec] && !d){ d = document.createElement('button'); d.type = 'button'; d.className = 'vis-hed vis-done'; d.dataset.hsec = sec; d.innerHTML = ICO.done + '<span>تم</span>'; d.title = '✓ إنهاء ' + LAB[sec]; s.prepend(d); }
+        if (!ED[sec] && d) d.remove();
         s.classList.toggle('vis-editing', ED[sec]);
         items(s).forEach(b => { const h = H[sec].has(keyOf(sec, b)); b.classList.toggle('vis-h', h && !ED[sec]); b.classList.toggle('vis-hx', h && ED[sec]); }); }); };
-    document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.vis-hed'); if (t){ e.preventDefault(); e.stopImmediatePropagation(); ED[t.dataset.hsec] = !ED[t.dataset.hsec]; apply(); return; }
+    document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.vis-hed'); if (t){ e.preventDefault(); e.stopImmediatePropagation(); ED[t.dataset.hsec] = !ED[t.dataset.hsec]; apply(); const m = t.closest('[role="menu"]'); if (m && !m.hidden) setTimeout(() => document.body.click(), 0); return; }
       const b = e.target.closest && e.target.closest('.p2sec[data-sec] .p2items button'); if (!b) return; const s = b.closest('.p2sec'), sec = s.dataset.sec; if (!ED[sec]) return;
       e.preventDefault(); e.stopImmediatePropagation(); const k = keyOf(sec, b); if (!k) return; if (H[sec].has(k)) H[sec].delete(k); else H[sec].add(k); save(); apply(); }, true);
     new MutationObserver(() => apply()).observe(document.body, {childList: true, subtree: true}); setInterval(apply, 1000); apply(); })();
@@ -5726,12 +5926,14 @@ window.__aeqGrid = (function(){
   (function qOrNum(){ const Q = document.getElementById('tblQ'), I = document.getElementById('tblNum'); if (!Q || !I){ setTimeout(qOrNum, 1000); return; }
     const isQ = () => Q.getAttribute('aria-pressed') === 'true';
     I.title = I.dataset.tip = 'رقم السؤال، أو اكتب Q للـQ الحمراء'; I.classList.add('vis-qn');
-    const EN = v => v.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0); // the number is always 1 2 3 (Zaher 2026-12-14)
+    const EN = v => v.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0);
+    const AR = v => v.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); // shown in Arabic-Indic digits ١٦ (Zaher 2026-12-14, replaces «always 1 2 3»); kept 1 2 3 inside
+    I.addEventListener('input', () => setTimeout(() => { if (AR(I.value) !== I.value){ const a = I.selectionStart; I.value = AR(I.value); try { I.setSelectionRange(a, a); } catch(e){} } }, 0));
     I.addEventListener('input', e => { if (EN(I.value) !== I.value) I.value = EN(I.value); const v = I.value.trim();
       if (/^[qQ]$/.test(v)){ e.stopImmediatePropagation(); if (!isQ()) Q.click(); I.hidden = false; I.value = 'Q'; return; }
       if (isQ()){ Q.click(); I.hidden = false; I.value = v.replace(/[qQ]/g, ''); } }, true);
     setInterval(() => { if (I.hidden) I.hidden = false; if (document.activeElement !== I && isQ() && I.value !== 'Q') I.value = 'Q';
-      if (!isQ() && EN(I.value) !== I.value) I.dispatchEvent(new Event('input', {bubbles: true})); }, 250); })();
+      if (!isQ() && document.activeElement !== I && AR(I.value) !== I.value) I.value = AR(I.value); }, 250); })();
   // the font weight and font type lists show a symbol when closed; the arrow opens the full names (Zaher 2026-12-14)
   // the size and spacing lists get the same face, so the whole row has one size, one arrow, one text size (Zaher 2026-12-14: «وحّد الأحجام»)
   (function fontFaces(){ const W = document.getElementById('weight'), F = document.getElementById('lf'), Z = document.getElementById('size'), L = document.getElementById('lsp'); if (!W || !F || !Z || !L){ setTimeout(fontFaces, 1000); return; }
@@ -5755,8 +5957,27 @@ window.__aeqGrid = (function(){
   // centred when the pane is wider and scaled down (zoom) when it is narrower, so rows never reflow
   const FIXW = 530; function fixWidth(){ const w = document.querySelector('.wrap'); if (!w) return;
     const vw = document.documentElement.clientWidth; w.style.width = FIXW + 'px'; w.style.maxWidth = 'none'; w.style.margin = '0 auto'; w.style.zoom = vw < FIXW ? (vw / FIXW).toFixed(4) : ''; }
+  { const bar = document.createElement('div'); bar.className = 'visact'; bar.dir = 'rtl';
+    const place = () => { const after = document.getElementById('visRC') || document.getElementById('visGrip'); if (!after) return;
+      if (after.nextElementSibling !== bar) after.after(bar);
+      BOT.forEach((id, k) => { const e = document.getElementById(id); if (e && e.parentNode !== bar) bar.appendChild(e); });
+      BOT.forEach(id => { const e = document.getElementById(id); if (e) bar.appendChild(e); }); };
+    place(); setInterval(() => { const ok = BOT.every((id, k) => { const e = document.getElementById(id); return !e || e.parentNode === bar; }); const r = document.getElementById('visRC') || document.getElementById('visGrip'); if (!ok || (r && r.nextElementSibling !== bar)) place(); }, 500); }
+  // an icon beside every ☰ item, drawn like UULA Toolkit's menu icons (24px grid, stroke 2) (Zaher 2026-12-14)
+  { const I = {tbl: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M12 9v11"/>',
+      vcode: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>', vclassic: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+      ai: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+      upd: '<path d="M20 11a8 8 0 0 0-14.9-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L20 15"/><path d="M20 20v-5h-5"/>',
+      vedtools: '<path d="M14.5 4.5l3 3L9 16H6v-3z"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-dasharray="2 1.6"/>', vedsyms: '<path d="M14.5 4.5l3 3L9 16H6v-3z"/><path d="M18 13v6M15 16h6M15 21h6"/>',
+      about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'};
+    const st = document.createElement('style'); st.textContent = '.vmi{display:flex!important;align-items:center;gap:8px}.vmi::before{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--vmi) center/contain no-repeat;mask:var(--vmi) center/contain no-repeat}'; document.head.appendChild(st);
+    const put = () => { document.querySelectorAll('#appMenu [role="menuitem"]').forEach(el => { if (el.classList.contains('tki') || el.classList.contains('vmi')) return;
+      const k = el.dataset.act || (el.id === 'chkUpd' || /تحديث/.test(el.textContent) ? 'upd' : /حول/.test(el.textContent) ? 'about' : ''); if (!I[k]) return;
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>';
+      el.classList.add('vmi'); el.style.setProperty('--vmi', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'); }); };
+    put(); setInterval(put, 1000); }
   window.addEventListener('resize', fixWidth); setInterval(fixWidth, 1000); fixWidth();
-  setInterval(() => document.querySelectorAll('.symhead.tbar>.iconbar>.ibg').forEach(g => g.style.setProperty('--n', [...g.children].filter(x => x.offsetParent).length || 1)), 800); // each toolbar group grows by its number of buttons
+  setInterval(() => document.querySelectorAll('.symhead.tbar>.iconbar>.ibg, .symhead.tbar>.airow').forEach(g => g.style.setProperty('--n', [...g.children].filter(x => x.offsetParent).length || 1)), 800); // each toolbar group grows by its number of buttons
 
   // one graph tool (Zaher 2026-12-14): the other graph buttons open the same editor, so they are hidden here
   const MERGED = ['تمثيل.بياني.ربع.أول{|}', 'شبكة{|}', 'شبكة.ربع.أول{|}', 'شبكة.علاقة{|}', 'جدول.داخلي{| & & ; & & }', 'جدول.عنوان{| & & ; & & ; & & }', 'جدول.قيم{س & | & & ; ص & & & }', 'فن.ثلاثي{|}', 'خط.أعداد.حل{|}', 'شطب.تحت{|}{}', 'محدد{| & ; & }', 'ترتيب{| & & ; & & ; & & }', 'قواعد{| & ; & }', 'تسطير{|}', 'مستقيم{|}', 'متجه{|}', 'قوس{|}', 'مثلث{|}', 'زاوية{|}', 'سهم.يمين{|}', 'حاصرة.تحت{|}{}', 'حاصرة.يمين{|}{}', 'حاصرة.يسار{|}{}', 'تباديل{|}{}', 'توافيق.أقواس{|}{}'];
@@ -5781,4 +6002,47 @@ window.__aeqGrid = (function(){
   requestAnimationFrame(tick);
   window.__aeqVis = { get on(){ return on; }, setMode, stops: () => S && S.stops, caretAt };
 })();
+
+// ---------- row height beside each row of the choice table (Zaher 2026-12-14: «أتحكم بكل صف بشكل مستقل») ----------
+(() => {
+  const cv = document.getElementById('tblCv'), box = document.getElementById('tblBox'); if (!cv || !box) return;
+  const w = document.createElement('div'); w.className = 'vrowsw'; cv.parentNode.insertBefore(w, cv); w.appendChild(cv);
+  const lay = document.createElement('div'); lay.className = 'vrows'; w.appendChild(lay);
+  const foot = document.createElement('div'); foot.className = 'vtblfoot'; w.after(foot);
+  const pm = document.getElementById('tblPM'); if (pm) foot.appendChild(pm);
+  const hl = document.createElement('span'); hl.className = 'vtblh'; w.appendChild(hl); // floats over the table while its size changes, then fades (Zaher 2026-12-14)
+  let hlT = 0, hlOn = false; const flash = () => { hlOn = true; last = ''; clearTimeout(hlT); hlT = setTimeout(() => { hlOn = false; hl.classList.remove('on'); }, 1500); };
+  box.addEventListener('change', e => { if (e.target.id === 'tblW' || e.target.id === 'tblH' || e.target.id === 'tblN') flash(); });
+  box.addEventListener('click', e => { if (e.target.closest('.vrowb, #tblEq, #tblAdd, #tblDel, .tblpm .ib, .vis-lay1')) flash(); }, true);
+  let last = '';
+  const mk = (g, d, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'vrowb'; b.textContent = t;
+    b.title = d > 0 ? '↕ ＋ ارتفاع هذا الصف' : '↕ − ارتفاع هذا الصف';
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', e => { e.stopPropagation(); window.__tbl.rowStep(g.dataset.k, d); last = ''; sync(); }); return b; };
+  function sync(){
+    if (box.hidden || !window.__tbl || !window.__tbl.rows) return;
+    const R = window.__tbl.rows(); if (!R || !cv.clientHeight) return;
+    const k = cv.clientHeight / (R.H + .67), o = cv.offsetTop, sig = cv.clientHeight + '|' + o + '|' + R.cur + '|' + JSON.stringify(R.rows);
+    if (sig === last) return; last = sig;
+    { const wv = document.getElementById('tblW'); hl.textContent = '↔ ' + ((R.W + .67) / 96 * 2.54).toFixed(2) + '   ↕ ' + ((R.H + .67) / 96 * 2.54).toFixed(2); if (hlOn) hl.classList.add('on'); }
+    while (lay.children.length > R.rows.length) lay.lastChild.remove();
+    R.rows.forEach((r, i) => { let g = lay.children[i];
+      if (!g){ g = document.createElement('div'); g.className = 'vrowg'; g.append(mk(g, 3, '＋'), mk(g, -3, '−')); lay.appendChild(g); }
+      g.dataset.k = r.key; g.hidden = r.key !== R.cur; g.style.top = (o + (r.y + .33) * k) + 'px'; g.style.height = r.h * k + 'px'; });
+  }
+  setInterval(sync, 150);
+  // ☰= every row as tall as the tallest one (Zaher 2026-12-14)
+  const tb = document.getElementById('tblH'); if (tb){ const eq = document.createElement('button'); eq.type = 'button'; eq.className = 'ib'; eq.id = 'tblEq';
+    eq.dataset.tip = '☰ كل الصفوف بنفس الارتفاع (مثل أطولها)'; eq.setAttribute('aria-label', 'توحيد ارتفاع الصفوف');
+    eq.innerHTML = '<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 7.7h14M3 12.3h14"/></svg>';
+    tb.after(eq);
+    eq.addEventListener('click', () => { for (let n = 0; n < 4; n++){ const R = window.__tbl.rows(); if (!R) return; const mx = Math.max(...R.rows.map(r => r.h));
+        const todo = R.rows.filter(r => mx - r.h > .3); if (!todo.length) break; todo.forEach(r => window.__tbl.rowStep(r.key, (mx - r.h) / 2)); } last = ''; sync(); }); }
+})();
+// an error that stays (Zaher 2026-12-14: «يقولي خطأ، وما في شي واضح بالشاشة»): after 2.5 s the code itself shows under the picture,
+// with the bad character, and the old picture is dimmed; it goes away as soon as the code is right again
+(function(){ const src = document.getElementById('src'); if (!src) return; let t0 = 0;
+  setInterval(() => { const bad = src.classList.contains('bad') && !!src.value.trim(); if (!bad){ t0 = 0; document.body.classList.remove('vis-bad'); return; }
+    if (!t0) t0 = Date.now(); if (Date.now() - t0 > 2500) document.body.classList.add('vis-bad'); }, 400);
+  document.getElementById('err').addEventListener('click', e => { if (e.target.closest('button')) document.body.classList.add('vis-bad'); }, true); })();
 </script></body></html>
