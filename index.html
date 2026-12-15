@@ -7,7 +7,7 @@
 :root{--bg:#f3f5f8;--panel:#fff;--ink:#18212e;--muted:#5d6878;--line:#d9dfe7;--accent:#1f71de;--accent-soft:#e7effc;
   --f:"UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:12px;line-height:1.6}
 [hidden]{display:none!important}
 .wrap{padding:10px 14px 16px;display:grid;gap:10px}
 header{display:flex;align-items:center;justify-content:flex-end;gap:8px;direction:rtl;padding-inline:13px}
@@ -30,15 +30,15 @@ h1 .sub{color:#9aa3b0;font-size:15px;line-height:30px;font-weight:500}
 .tool:hover{border-color:var(--accent);background:var(--accent-soft)}
 .tool svg.ic{width:32px;height:32px;flex:none}
 .tool .tx{display:grid;min-width:0;flex:1}
-.tool b{font-weight:600;font-size:.95rem;direction:ltr;text-align:right}
-.tool small{color:var(--muted);font-size:.76rem;line-height:1.4}
+.tool b{font-weight:600;font-size:12px;direction:ltr;text-align:right}
+.tool small{color:var(--muted);font-size:12px;line-height:1.4}
 .tool .go{width:14px;height:14px;flex:none;color:#9aa3b0}
-.status{font-size:.82rem;color:var(--muted);min-height:1.2em;text-align:center}
+.status{font-size:12px;color:var(--muted);min-height:1.2em;text-align:center}
 .modal{position:fixed;inset:0;z-index:60;background:rgb(0 0 0 / .35);display:grid;place-items:center;padding:16px}
 .mbox{background:var(--panel);border-radius:12px;max-width:420px;width:100%;max-height:80vh;overflow:auto;padding:14px 16px;box-shadow:0 16px 40px rgb(0 0 0 / .3)}
-.mbox h3{margin:0 0 8px;font-size:1rem}.mbox p{margin:6px 0}
-.mbox .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.mini{font:inherit;font-size:.75rem;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:6px;padding:1px 8px;cursor:pointer}
+.mbox h3{margin:0 0 8px;font-size:12px}.mbox p{margin:6px 0}
+.mbox .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.mini{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:6px;padding:1px 8px;cursor:pointer}
 .mrow{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line)}
 .mrow.off svg.ic2,.mrow.off b{opacity:.45}
 .mlist{position:relative;touch-action:none}
@@ -47,28 +47,28 @@ h1 .sub{color:#9aa3b0;font-size:15px;line-height:30px;font-weight:500}
 .mrow.drag{position:relative;z-index:2;cursor:grabbing;box-shadow:0 6px 18px rgb(0 0 0 / .16);border-radius:8px;border-bottom-color:transparent}
 .mrow:last-child{border-bottom:0}
 .mrow svg.ic2{width:24px;height:24px;flex:none}
-.mrow b{flex:1;font-weight:600;font-size:.9rem;direction:ltr;text-align:right}
+.mrow b{flex:1;font-weight:600;font-size:12px;direction:ltr;text-align:right}
 .sw{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:34px;height:20px;border-radius:10px;background:#c9d1dc;position:relative;cursor:pointer;transition:background .15s}
 .sw::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .15s}
 .sw:checked{background:var(--accent)}.sw:checked::after{right:16px}
-.empty{text-align:center;color:var(--muted);font-size:.84rem;padding:14px 6px;border:1px dashed var(--line);border-radius:12px}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:14px 6px;border:1px dashed var(--line);border-radius:12px}
 .empty button{font:inherit;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
-.mnote{font-size:.76rem;color:var(--muted);margin:0 0 6px}
-.mhead{font-size:.82rem;font-weight:600;margin:14px 0 4px;display:flex;align-items:center;gap:6px}
+.mnote{font-size:12px;color:var(--muted);margin:0 0 6px}
+.mhead{font-size:12px;font-weight:600;margin:14px 0 4px;display:flex;align-items:center;gap:6px}
 .mhead svg,.tkb svg{width:15px;height:15px;flex:none}
-.tkb{flex:none;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:.74rem;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:4px 7px;cursor:pointer}
+.tkb{flex:none;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:4px 7px;cursor:pointer}
 .tkb.rm:hover{color:#d33;border-color:#e6a5a5;background:#fdf1f1}
 .tkb.add{color:var(--accent);border-color:#b9d1f4}.tkb.add:hover{background:#eef4fd}
 .arow{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--line)}
 .arow:last-child{border-bottom:0}
 .arow svg.ic2{width:24px;height:24px;flex:none;opacity:.8}
 .arow .tx2{flex:1;min-width:0;display:flex;flex-direction:column}
-.arow .tx2 b{font-weight:600;font-size:.9rem;direction:ltr;text-align:right}
-.arow .tx2 small{font-size:.72rem;color:var(--muted)}
-.anone{font-size:.76rem;color:var(--muted);padding:4px 2px}
-.addTool{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;font:inherit;font-size:.8rem;color:var(--accent);background:none;border:1px dashed #b9d1f4;border-radius:12px;padding:9px;cursor:pointer}
+.arow .tx2 b{font-weight:600;font-size:12px;direction:ltr;text-align:right}
+.arow .tx2 small{font-size:12px;color:var(--muted)}
+.anone{font-size:12px;color:var(--muted);padding:4px 2px}
+.addTool{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;font:inherit;font-size:12px;color:var(--accent);background:none;border:1px dashed #b9d1f4;border-radius:12px;padding:9px;cursor:pointer}
 .addTool:hover{background:#eef4fd}.addTool svg{width:15px;height:15px}
-.credit{text-align:center;font-size:.72rem;color:var(--muted);padding:6px 0 0}
+.credit{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0}
 </style></head><body>
 <div class="wrap">
   <header>
@@ -619,7 +619,7 @@ window.TK_TOOL = 'home';
     css.textContent =
       '#tkTip{position:fixed;z-index:100000;pointer-events:none;background:#18212e;color:#fff;font:12px/1.55 "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif;' +
       'padding:6px 10px;border-radius:7px;max-width:250px;box-shadow:0 6px 18px rgb(0 0 0 / .22);display:grid;gap:2px}' +
-      '#tkTip[hidden]{display:none}#tkTip b{font-weight:600;font-size:12.5px}#tkTip span{color:#d4dae3}#tkTip .k{color:#9fb0c6;font-family:ui-monospace,Menlo,monospace;font-size:11px}' +
+      '#tkTip[hidden]{display:none}#tkTip b{font-weight:600;font-size:12px}#tkTip span{color:#d4dae3}#tkTip .k{color:#9fb0c6;font-family:ui-monospace,Menlo,monospace;font-size:12px}' +
       // the tools\' own tooltips step aside, so there is one look everywhere
       '.tip:not(#tkTip),#tip{display:none!important}';
     document.head.appendChild(css);
@@ -700,7 +700,7 @@ window.TK_TOOL = 'home';
     var css = document.createElement('style');
     css.textContent =
       '#tkUpd{position:relative;z-index:1001;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff4e5;border-bottom:1px solid #f3d19c;color:#7a4a00;' +
-      'direction:' + (en ? 'ltr' : 'rtl') + ';font:12.5px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
+      'direction:' + (en ? 'ltr' : 'rtl') + ';font:12px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
       '#tkUpd i{width:8px;height:8px;border-radius:50%;background:#e5484d;flex:none}' +
       '#tkUpd span{flex:1}' +
       '#tkUpd button{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:0;border-radius:7px;background:#1f71de;color:#fff;' +

@@ -21,7 +21,7 @@
   --accent:#6d9cf0; --accent-fg:#0b1222; --danger:#ef7a6e; --ok:#5cc596;
   --ch1:#202733; --ch2:#191f28; color-scheme:dark }
 html,body{background:var(--bg);color:var(--fg)}
-body{font-family:var(--font);font-size:14px;line-height:1.5}
+body{font-family:var(--font);font-size:12px;line-height:1.5}
 #app{max-width:520px;margin:0 auto;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));padding-block:8px 16px;display:flex;flex-direction:column;gap:6px}
 .pv-wrap{display:flex;flex-direction:column}
 .pv-box{position:relative}
@@ -90,7 +90,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.5}
 .spin.h button{width:24px;height:22px}
 #params{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 #params:empty{display:none}
-.prm{display:flex;align-items:center;gap:6px;direction:ltr;font-size:13px}
+.prm{display:flex;align-items:center;gap:6px;direction:ltr;font-size:12px}
 .prm i{font-family:"Times New Roman",serif;font-size:16px;min-width:14px;text-align:center}
 .prm input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
 .prm input[type=number]{width:46px;height:24px;font-size:12px;padding:0 3px;text-align:center}
@@ -166,12 +166,12 @@ body{font-family:var(--font);font-size:14px;line-height:1.5}
 .wbox{display:inline-flex;align-items:center;gap:1px;flex:none}
 .wbox input{width:34px!important;height:22px;text-align:center;padding:1px 2px;font-size:12px;-moz-appearance:textfield;appearance:textfield}
 .wbox input::-webkit-inner-spin-button{-webkit-appearance:none}
-.wbox .wl{font-size:13px;color:var(--muted);padding:0 2px}
+.wbox .wl{font-size:12px;color:var(--muted);padding:0 2px}
 .wbox .mx.wl{font-size:15px;color:var(--fg)}
 .wbox .spin{display:inline-flex;flex-direction:column;gap:1px}
 .wbox .spin button{width:14px;height:11px;padding:0;font-size:7px;line-height:1;border-radius:3px;color:var(--muted);display:flex;align-items:center;justify-content:center}
 .npop.col{flex-direction:column;align-items:stretch;border-radius:8px;padding:4px;direction:rtl}
-.npop .sb{height:24px;font-size:11px;text-align:right;border:none;background:none;padding:0 8px;border-radius:4px}
+.npop .sb{height:24px;font-size:12px;text-align:right;border:none;background:none;padding:0 8px;border-radius:4px}
 .npop .sb:hover{background:var(--bg)}
 .pv-tools .tb.cbtn{width:26px;height:26px;border-radius:50%;box-shadow:none;background:var(--panel)}
 .pv-tools .tb.cbtn.none{background:var(--panel)!important;background-image:none!important}
@@ -197,11 +197,11 @@ body{font-family:var(--font);font-size:14px;line-height:1.5}
 #pal .pg button.on{outline:2px solid var(--accent);outline-offset:1px}
 #cfm,#helpBox{position:fixed;inset:0;z-index:100;background:rgba(10,15,25,.35);display:flex;align-items:center;justify-content:center;padding:16px}
 .cfm-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-width:220px;display:flex;flex-direction:column;gap:12px}
-.cfm-box p{margin:0;font-size:12pt;font-weight:400;text-align:center}
+.cfm-box p{margin:0;font-size:12px;font-weight:400;text-align:center}
 .cfm-row{display:flex;gap:8px;justify-content:center}
-.cfm-row button{height:28px;padding:0 16px;font-size:12pt;font-weight:400!important}
+.cfm-row button{height:28px;padding:0 16px;font-size:12px;font-weight:400!important}
 #cfmYes{background:var(--danger);border-color:var(--danger);color:#fff}
-#pal .clab{font-size:11px;color:var(--muted)}
+#pal .clab{font-size:12px;color:var(--muted)}
 #pal .mine{display:flex;gap:6px}
 #pal .mine button{width:24px;height:22px;padding:0;border:1px solid rgba(0,0,0,.18);border-radius:4px;cursor:pointer}
 #pal .mine button.on{outline:2px solid var(--accent);outline-offset:1px}
@@ -214,7 +214,7 @@ body{font-family:var(--font);font-size:14px;line-height:1.5}
 #pal .pg button:hover,#pal .mine button:hover{outline:2px solid var(--accent);outline-offset:1px;position:relative;z-index:1}
 #pal .more{border:0;background:none;color:var(--accent);font-size:12px;padding:2px 0;cursor:pointer;text-align:start;height:auto}
 #palCustom{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0}
-#palNone{height:18px;font-size:10px;padding:0 6px;color:var(--muted);background:var(--panel);align-self:stretch}
+#palNone{height:18px;font-size:12px;padding:0 6px;color:var(--muted);background:var(--panel);align-self:stretch}
 #palNone.on{outline:2px solid var(--accent);outline-offset:1px}
 .cbtn.none{background-color:#fff!important;background-image:conic-gradient(#ccd2db 25%,transparent 0 50%,#ccd2db 0 75%,transparent 0)!important;background-size:8px 8px!important}
 #pal label{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
@@ -225,25 +225,25 @@ label.t>span{display:flex;gap:3px;align-items:center}
 label.t select{width:auto}
 label.t input[type=number],label.t input.ltr{width:50px;padding:2px 2px}
 .gh{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--fg);border-bottom:1px solid var(--line);padding-bottom:2px;margin-top:4px}
-.gh button{height:20px;font-size:11px;font-weight:400}
+.gh button{height:20px;font-size:12px;font-weight:400}
 .line{display:flex;align-items:center;gap:4px 4px;flex-wrap:wrap;min-width:0}
 .line>*{flex:none}
 .line .stp{display:flex;align-items:center;gap:4px}
-.line select,.line input[type=text],.line input[type=number]{width:auto;height:22px;font-size:11px;padding:1px 3px}
+.line select,.line input[type=text],.line input[type=number]{width:auto;height:22px;font-size:12px;padding:1px 3px}
 .line input[type=number]{width:32px;padding:1px 2px;text-align:center;-moz-appearance:textfield;appearance:textfield}
 .line input[type=number]::-webkit-inner-spin-button,.line input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .line select{padding:1px 0;min-width:36px;flex:none}
 .line input[type=text]{width:30px;text-align:center}
 .line .cbtn{width:18px;height:18px}
-.line .lb{font-size:11px;color:var(--muted);white-space:nowrap}
+.line .lb{font-size:12px;color:var(--muted);white-space:nowrap}
 .line .ico{font-size:11px;color:var(--muted);font-family:'Times New Roman',serif;margin-inline-start:2px}
 .mx{font-family:'Cambria Math','Times New Roman','STIX Two Math',serif;font-style:italic;font-size:1.2em;line-height:1}
 .line .ico.mx{font-size:14px;color:var(--fg)}
 .line .gap{width:8px;flex:none}
 .line .ht{font-size:12px;font-weight:600;color:var(--fg);flex:none;white-space:nowrap;margin-inline-end:2px}
-summary .tt{display:flex;align-items:center;justify-content:center;width:26px;color:var(--fg);margin-inline-start:8px;height:20px;font-size:11px;font-weight:400;padding:0 8px}
+summary .tt{display:flex;align-items:center;justify-content:center;width:26px;color:var(--fg);margin-inline-start:8px;height:20px;font-size:12px;font-weight:400;padding:0 8px}
 .trow.chk{gap:3px 8px;flex-wrap:nowrap}
-.trow.chk label.c{font-size:11px;gap:3px}
+.trow.chk label.c{font-size:12px;gap:3px}
 .gwrap{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-start}
 .gcol{flex:1 1 270px;min-width:0;display:flex;flex-direction:column;gap:4px}
 .gwrap .pad{flex:none;margin-inline:auto}
@@ -260,7 +260,7 @@ summary .tt{display:flex;align-items:center;justify-content:center;width:26px;co
 .pad .top,.pad .bottom{flex-direction:column}
 .pad .side button:hover{color:var(--accent)}
 details{background:var(--panel);border:1px solid var(--line);border-radius:6px}
-summary{cursor:pointer;padding:5px 10px;font-weight:600;font-size:13px;list-style:none;display:flex;justify-content:flex-start;align-items:center}
+summary{cursor:pointer;padding:5px 10px;font-weight:600;font-size:12px;list-style:none;display:flex;justify-content:flex-start;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"▾";color:var(--muted);font-size:11px;margin-inline-start:auto}
 details:not([open]) summary::after{content:"◂"}
@@ -271,11 +271,11 @@ details:not([open]) summary::after{content:"◂"}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 5px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}
 .span2{grid-column:span 2}
-label.f{display:flex;flex-direction:column;gap:0;font-size:11px;color:var(--muted);min-width:0}
+label.f{display:flex;flex-direction:column;gap:0;font-size:12px;color:var(--muted);min-width:0}
 label.c{display:flex;gap:4px;align-items:center;font-size:12px;white-space:nowrap}
 input,select,button{font:inherit;color:var(--fg)}
 input[type=text],input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 4px;min-width:0;width:100%;box-sizing:border-box;font-size:12px;height:24px}
-input.expr{font-family:var(--mono);font-size:13px;flex:1;direction:ltr;text-align:left;width:auto}
+input.expr{font-family:var(--mono);font-size:12px;flex:1;direction:ltr;text-align:left;width:auto}
 input.ltr{direction:ltr;text-align:left}
 .inbox{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
 #items{display:flex;flex-direction:column;gap:5px}
@@ -331,12 +331,12 @@ button.cy{width:22px;height:24px;padding:0;font-size:12px;line-height:1;color:va
 .item .iline button.more.on svg{transform:rotate(180deg)}
 .imenu{border-top:1px dashed var(--line);margin-top:3px;padding-top:4px;display:flex;flex-wrap:nowrap;align-items:center;gap:4px}
 .imenu .grp{display:inline-flex;align-items:center;gap:2px;flex-wrap:nowrap;white-space:nowrap;flex:none}
-.imenu .ml{font-size:11px;color:var(--muted)}
+.imenu .ml{font-size:12px;color:var(--muted)}
 .imenu input[type=number]{width:30px;height:22px;text-align:center;padding:1px;-moz-appearance:textfield;appearance:textfield;flex:none}
 .imenu input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .imenu .nb{width:22px;height:22px;padding:0;border-radius:50%;flex:none}
 .imenu select{width:auto;max-width:150px;height:24px}
-.imenu label.c{font-size:11px}
+.imenu label.c{font-size:12px}
 .imenu input.nm{width:56px;height:22px;font-family:var(--mono),'Cambria Math',serif;direction:ltr;text-align:center;padding:1px 3px}
 .imenu .cbtn{width:22px;height:22px;border-radius:4px}
 .imenu .cy{width:26px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
@@ -398,13 +398,13 @@ button.cy{width:22px;height:24px;padding:0;font-size:12px;line-height:1;color:va
 .imenu .spin.h button{width:24px;height:22px;font-size:10px;color:var(--fg)}
 .imenu.r2{flex-wrap:wrap;row-gap:5px}
 .imenu input.dm{width:100%;min-width:0;height:22px;font-family:var(--mono),'Cambria Math',serif;direction:ltr;text-align:center;padding:1px 4px}
-.imenu input.dm::placeholder{color:var(--muted);opacity:.7;font-size:11px}
-.mrow .ml{font-size:11px;color:var(--muted);margin-inline-start:4px}
+.imenu input.dm::placeholder{color:var(--muted);opacity:.7;font-size:12px}
+.mrow .ml{font-size:12px;color:var(--muted);margin-inline-start:4px}
 .mrow input[type=number]{width:36px;height:22px;text-align:center;padding:1px;-moz-appearance:textfield;appearance:textfield;flex:none}
 .mrow input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
 .mrow .nb{width:22px;height:22px;padding:0;border-radius:50%;flex:none}
 .mrow select{width:auto;max-width:100%;height:24px}
-.mrow label.c{font-size:11px}
+.mrow label.c{font-size:12px}
 .item.off .iline button.eye{color:var(--muted)}
 .item .dom{display:flex;align-items:center;gap:2px}
 .item .dom input.dv{width:26px;text-align:center;padding:2px 1px}
@@ -413,11 +413,11 @@ button.cy{width:22px;height:24px;padding:0;font-size:12px;line-height:1;color:va
 .item .dx{font-family:'Cambria Math','Times New Roman',serif;font-style:italic;font-size:15px;color:var(--fg);padding:0 2px;line-height:1}
 .item input[type=text],.item input[type=number],.item select{background:var(--panel)}
 button.ic{width:24px;padding:0;flex:none;color:var(--muted)}
-#newItem::placeholder{font-size:10px;color:var(--muted);opacity:.8}
+#newItem::placeholder{font-size:12px;color:var(--muted);opacity:.8}
 span.eqs{flex:none;font-family:var(--mono);font-size:14px;color:var(--muted);padding:0 1px}
 input.namein{width:42px;flex:none;font-family:var(--mono);font-size:12px;direction:ltr;text-align:center}
 input.namein::placeholder{color:var(--muted);opacity:.8}
-#tip{position:fixed;z-index:9999;pointer-events:none;background:#1f2329;color:#fff;font-size:12pt;font-weight:400;line-height:1.3;padding:4px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);direction:rtl}
+#tip{position:fixed;z-index:9999;pointer-events:none;background:#1f2329;color:#fff;font-size:12px;font-weight:400;line-height:1.3;padding:4px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);direction:rtl}
 #tip[hidden]{display:none}
 #ac{position:fixed;z-index:9998;background:var(--panel);border:1px solid var(--line);border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:3px;min-width:190px;max-height:230px;overflow:auto;direction:ltr}
 #ac[hidden]{display:none}
@@ -434,11 +434,11 @@ input.namein::placeholder{color:var(--muted);opacity:.8}
 #dd .o.on{background:var(--accent);color:#fff}
 #dd .o svg{flex:none}
 #dd .o .n{min-width:22px;text-align:right;font:600 11px/1 Arial,Helvetica,sans-serif}
-#ac .o{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:13px;color:var(--fg)}
+#ac .o{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--fg)}
 #ac .o .s{min-width:30px;text-align:center;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:15px;color:var(--accent)}
 #ac .o .n{font-family:var(--mono),Consolas,monospace}
 #ac .o .n b{color:var(--accent)}
-#ac .o .d{margin-inline-start:auto;color:var(--muted);font-size:11.5px;direction:rtl;padding-inline-start:10px}
+#ac .o .d{margin-inline-start:auto;color:var(--muted);font-size:12px;direction:rtl;padding-inline-start:10px}
 #ac .o.on{background:var(--accent);color:#fff}
 #ac .o.on .s,#ac .o.on .n b,#ac .o.on .d{color:#fff}
 .pv-tools .tb.clr{color:#c0392b}
@@ -448,22 +448,22 @@ input.namein::placeholder{color:var(--muted);opacity:.8}
 .topbar .tb.on{border-color:var(--accent);color:var(--accent)}
 .topbar .tb.act{background:var(--accent);color:#fff;border-color:var(--accent)}
 .topbar .tname{margin-inline-start:auto;font-size:12px;color:var(--muted);direction:ltr}
-#ctx{position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px;min-width:160px}#ctx .ci{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border:0;background:none;border-radius:5px;cursor:pointer;font-size:12pt;color:var(--fg);white-space:nowrap;text-align:start}#ctx .ci:hover:not([disabled]){background:var(--bg)}#ctx .ci[disabled]{opacity:.4;cursor:default}#ctx .ci svg{flex:none;color:var(--muted)}#ctx .ci.bad,#ctx .ci.bad svg{color:var(--danger)}#ctx .sep{height:1px;background:var(--line);margin:3px 4px}
-#trAsk{position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12pt;min-width:150px}#trAsk .tra-r{display:flex;gap:6px;align-items:center;justify-content:center}#trAsk input{width:70px;height:26px;text-align:center;font:14px var(--mono)}#trAsk .tq{width:30px;height:28px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}#trAsk .tq.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}#trAsk .ok,#trAsk .no{flex:1;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;font-size:12pt}#trAsk .ok{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#ctx{position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px;min-width:160px}#ctx .ci{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border:0;background:none;border-radius:5px;cursor:pointer;font-size:12px;color:var(--fg);white-space:nowrap;text-align:start}#ctx .ci:hover:not([disabled]){background:var(--bg)}#ctx .ci[disabled]{opacity:.4;cursor:default}#ctx .ci svg{flex:none;color:var(--muted)}#ctx .ci.bad,#ctx .ci.bad svg{color:var(--danger)}#ctx .sep{height:1px;background:var(--line);margin:3px 4px}
+#trAsk{position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;min-width:150px}#trAsk .tra-r{display:flex;gap:6px;align-items:center;justify-content:center}#trAsk input{width:70px;height:26px;text-align:center;font:14px var(--mono)}#trAsk .tq{width:30px;height:28px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}#trAsk .tq.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}#trAsk .ok,#trAsk .no{flex:1;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;font-size:12px}#trAsk .ok{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 #mnu{position:fixed;z-index:9998;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:4px;min-width:170px;direction:rtl}
 #mnu[hidden]{display:none}
 #mtip{position:fixed;z-index:9999;max-width:200px;background:#1f2329;color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
 #mtip[hidden]{display:none}
 #mnu .mhint{position:sticky;bottom:0;margin-top:4px;background:#1f2329;color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:6px;white-space:normal;max-width:240px}
-#mnu .mhint small{display:block;opacity:.65;margin-top:2px;font-size:11px}
+#mnu .mhint small{display:block;opacity:.65;margin-top:2px;font-size:12px}
 #mnu .mhint[hidden]{display:none}
-#mtip small{display:block;opacity:.65;margin-top:3px;font-size:11px}
+#mtip small{display:block;opacity:.65;margin-top:3px;font-size:12px}
 #axPop{position:fixed;z-index:9997;display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);direction:ltr}
 #axPop[hidden]{display:none}
 #axPop button{width:28px;height:28px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
 #axPop button.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 #axPop button:hover{border-color:var(--accent)}
-#mnu .mi{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:12pt;color:var(--fg);white-space:nowrap;border:0;background:none;width:100%;text-align:right}
+#mnu .mi{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--fg);white-space:nowrap;border:0;background:none;width:100%;text-align:right}
 #mnu .mi:hover{background:var(--bg)}
 #mnu .mi svg{flex:none;color:var(--muted)}
 #mnu .mg{position:relative}
@@ -478,18 +478,18 @@ input.namein::placeholder{color:var(--muted);opacity:.8}
 .topbar .mb.hasupd{position:relative}
 .topbar .mb.hasupd::after{content:'';position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--danger,#d0312d);box-shadow:0 0 0 2px var(--panel)}
 #mnu .sep{height:1px;background:var(--line);margin:3px 2px}
-#mnu .mrow{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:12pt}
+#mnu .mrow{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:12px}
 #mnu .mrow span{flex:1;text-align:left}
 #mnu .mrow .mv{min-width:30px;text-align:center;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--fg,#1a1a1a);direction:ltr}
 #mnu .mrow>svg{flex:none;color:var(--muted);margin-inline-end:2px}
 #mnu .mrow button{direction:ltr;unicode-bidi:isolate;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);font:700 11px/1 Arial,Helvetica,sans-serif;color:var(--fg)}
 #mnu .mrow b{min-width:26px;text-align:center;font:600 12px/1 Arial,Helvetica,sans-serif;direction:ltr}
-#mnu .ver{font-size:11px;color:var(--muted);padding:4px 8px;direction:ltr;text-align:left}
+#mnu .ver{font-size:12px;color:var(--muted);padding:4px 8px;direction:ltr;text-align:left}
 .help-box{max-width:min(380px,calc(100vw - 24px));width:100%;max-height:80vh;overflow:auto;align-items:stretch}
 .hb-top{display:flex;align-items:center;justify-content:space-between}
 .hb-top .tb{width:26px;height:26px;border-radius:6px;padding:0;border:1px solid var(--line);background:var(--panel)}
-#helpBody{display:flex;flex-direction:column;gap:2px;font-size:12pt}
-#helpBody .hs{font-size:11px;color:var(--muted);margin-top:6px}
+#helpBody{display:flex;flex-direction:column;gap:2px;font-size:12px}
+#helpBody .hs{font-size:12px;color:var(--muted);margin-top:6px}
 #helpBody .hx{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px;border-radius:5px;cursor:pointer;border:1px solid transparent}
 #helpBody .hx:hover{border-color:var(--line);background:var(--bg)}
 #helpBody .hx code{font:13px/1.3 var(--mono);direction:ltr;color:var(--accent)}
@@ -511,29 +511,29 @@ input.namein::placeholder{color:var(--muted);opacity:.8}
 
 .inbox button.add{height:24px!important;width:36px;padding:0;border-radius:5px;display:flex;align-items:center;justify-content:center}
 button.add{height:24px;font-size:12px;flex:none}
-textarea#input{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:14px;line-height:1.6;direction:ltr;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 7px;resize:vertical;min-height:80px}
+textarea#input{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:12px;line-height:1.6;direction:ltr;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 7px;resize:vertical;min-height:80px}
 input[type=color]{width:26px;height:24px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;flex:none}
 input[type=checkbox]{margin:0}
 input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.fix{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12pt;color:var(--muted);margin-top:3px}.fix .fixgo{border:1px solid var(--accent,#1f5fbf);color:var(--accent,#1f5fbf);background:none;border-radius:6px;padding:1px 8px;font:italic 13px/1.6 "Cambria Math","Times New Roman",serif;cursor:pointer;direction:ltr;unicode-bidi:isolate}.fix .fixgo:hover{background:var(--accent,#1f5fbf);color:#fff}.fix .fixno{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}
-.err{color:var(--danger);font-size:12pt;font-weight:400}
+.fix{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:3px}.fix .fixgo{border:1px solid var(--accent,#1f5fbf);color:var(--accent,#1f5fbf);background:none;border-radius:6px;padding:1px 8px;font:italic 13px/1.6 "Cambria Math","Times New Roman",serif;cursor:pointer;direction:ltr;unicode-bidi:isolate}.fix .fixgo:hover{background:var(--accent,#1f5fbf);color:#fff}.fix .fixno{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}
+.err{color:var(--danger);font-size:12px;font-weight:400}
 .err:empty{display:none}
 button{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:2px 8px;cursor:pointer;font-size:12px;height:24px}
 button:hover{border-color:var(--accent)}
 button.x{padding:0 7px;color:var(--danger);flex:none}
-button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600;height:30px;font-size:13px}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600;height:30px;font-size:12px}
 .bar button{height:30px}
 button:disabled{opacity:.5;cursor:default}
-.hint{font-size:11px;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
 .hint code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
 .bar{position:fixed;inset:auto 0 0 0;background:var(--panel);border-top:1px solid var(--line);
   padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
 .bar-in{max-width:520px;margin:0 auto;display:flex;gap:6px;align-items:center}
 .bar-in .pri{flex:1}
-#msg{font-size:12pt;font-weight:400;color:var(--muted);text-align:center}
+#msg{font-size:12px;font-weight:400;color:var(--muted);text-align:center}
 #msg:empty{display:none}
 #msg.bad{color:var(--danger)} #msg.good{color:var(--ok)}
-footer{font-size:10px;color:var(--muted);text-align:center;direction:ltr}
+footer{font-size:12px;color:var(--muted);text-align:center;direction:ltr}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Zaher 2026-12-15: tool buttons never move to another row; in a narrow pane they shrink instead */
 .gbar,.gbar .gbarg{flex-wrap:nowrap}
@@ -582,7 +582,7 @@ footer{font-size:10px;color:var(--muted);text-align:center;direction:ltr}
 
 <script>
 const VERSION = '1.1';
-const BUILD = '2026.12.15.1';
+const BUILD = '2026.12.15.2';
 var LANG='ar'; try{ LANG=localStorage.getItem('uula-graph-lang')||'ar'; }catch(e){}
 const EN_DICT={"مسح كل محتوى الرسم":"Clear the whole graph","هل تريد مسح كل محتوى الرسم؟":"Clear everything in the graph?","اسم النقطة":"Point name","منحنيات":"Curves","نقاط":"Points","خطوط":"Lines","أشكال":"Shapes","إنشاءات وقياسات":"Constructions","نصوص":"Texts","تحديد جزء للإدراج":"Select a part to insert","إدراج الجزء المحدد":"Insert selected part","تحديث الرسم بالجزء المحدد":"Update graph with selected part","إلغاء التحديد":"Clear selection","اسحب مستطيلاً على الجزء الذي تريد إدراجه":"Drag a rectangle over the part you want to insert","اسحب المقابض لتعديل الجزء، أو ارسم مستطيلاً جديداً":"Drag the handles to adjust, or draw a new rectangle","سيُدرج الجزء المحدد فقط. اضغط زر التحديد للخروج":"Only the selected part will be inserted. Press the select button to finish","تحليل الدالة":"Function analysis","مماس":"Tangent","المساحة تحت المنحنى":"Area under curve","منزلق":"Slider","أثر النقطة":"Trace point","محل هندسي":"Locus","إخفاء كائن":"Hide object","إظهار أو إخفاء التسمية":"Show / hide label","حذف كائن":"Delete object","قطعة بطول محدد":"Segment with given length","زاوية بقياس محدد":"Angle with given size","نصف دائرة":"Semicircle","فرجار":"Compass","قوس يمر بثلاث نقاط":"Arc through 3 points","قطع ناقص بالبؤرتين":"Ellipse (foci)","قطع زائد بالبؤرتين":"Hyperbola (foci)","قطع مكافئ بالبؤرة والدليل":"Parabola (focus & directrix)","المسافة أو الطول":"Distance or length","المساحة":"Area","المحيط":"Perimeter","الميل":"Slope","أفضل خط مطابق":"Best fit line","مدرج تكراري":"Histogram","مخطط الصندوق":"Box plot","بيانات وأفضل خط":"Data with best fit","الدوال":"Functions","دوائر وقطوع":"Circles & conics","إظهار وحذف":"Show & delete","نوع الملاءمة":"Fit type","خطي":"Linear","تربيعي":"Quadratic","أسي":"Exponential","من a إلى b":"From a to b","الطول":"Length","قياس الزاوية":"Angle size","القيم العظمى والصغرى":"Maxima & minima","نقاط الانعطاف":"Inflection points","إخفاء اسم النقطة":"Hide point name","حذف المنزلق":"Delete slider","انقر منحنى الدالة لإظهار أصفارها وقيمها القصوى ونقاط الانعطاف وخطوط التقارب":"Click a function graph to show its zeros, extrema, inflection points and asymptotes","انقر المنحنى عند نقطة التماس، أو انقر نقطة ثم دائرة":"Click the curve at the point of tangency, or click a point then a circle","انقر منحنى الدالة، ثم اكتب حدّي المساحة":"Click a function graph, then type the bounds","انقر في أي مكان لإنشاء منزلق":"Click anywhere to create a slider","انقر نقطة لتشغيل أثرها أو إيقافه، ثم حرّكها":"Click a point to turn its trace on or off, then move it","انقر النقطة التابعة، ثم النقطة المحرِّكة":"Click the dependent point, then the driving point","انقر الكائن لإخفائه":"Click an object to hide it","انقر نقطة أو دالة لإظهار تسميتها أو إخفائها":"Click a point or function to show or hide its label","انقر الكائن لحذفه":"Click an object to delete it","انقر نقطة البداية، ثم اكتب الطول":"Click the start point, then type the length","انقر نقطة على الضلع، ثم رأس الزاوية، ثم اكتب القياس":"Click a point on one side, then the vertex, then type the size","انقر طرفي القطر":"Click both ends of the diameter","انقر قطعة (أو نقطتين) لنصف القطر، ثم انقر المركز":"Click a segment (or two points) for the radius, then the center","انقر بداية القوس، ثم نقطة عليه، ثم نهايته":"Click the start, a point on the arc, then the end","انقر البؤرتين، ثم نقطة على القطع":"Click both foci, then a point on the hyperbola","انقر البؤرة، ثم الدليل (مستقيم أو محور)":"Click the focus, then the directrix (a line or axis)","انقر نقطتين أو قطعة":"Click two points or a segment","انقر مضلعاً أو دائرة":"Click a polygon or circle","انقر مستقيماً أو قطعة":"Click a line or segment","انقر النقاط، ثم اضغط Enter أو انقر آخر نقطة مرة أخرى":"Click the points, then press Enter or click the last point again","اكتب حدّي المساحة ثم اضغط تم":"Type the bounds, then press Done","اكتب طول القطعة ثم اضغط تم":"Type the length, then press Done","اكتب قياس الزاوية ثم اضغط تم":"Type the angle size, then press Done","اختر نوع المنحنى":"Choose the curve type","انقر الدائرة أو المنحنى":"Click the circle or curve","انقر النقطة":"Click the point","انقر مركز الدائرة":"Click the center","انقر النقطة الثانية لنصف القطر":"Click the second point of the radius","انقر الدليل (مستقيم أو محور)":"Click the directrix (a line or axis)","انقر النقطة المحرِّكة":"Click the driving point","انقر على منحنى دالة":"Click a function graph","نص": "Text", "Esc للإلغاء · تبقى الأداة مفعّلة": "Esc to cancel", "Shift + الأسهم": "Shift + Arrows", "أبيض": "White", "أحمر": "Red", "أحمر داكن": "Dark red", "أخرى": "Other", "أخضر": "Green", "أخضر فاتح": "Light green", "أزرق": "Blue", "أزرق داكن": "Dark blue", "أزرق فاتح": "Light blue", "أسهم الطرفين": "End arrows", "أسود": "Black", "أصغر عدد صحيح أكبر": "Ceiling", "أصغر قيمة": "Minimum", "أصفر": "Yellow", "أكبر عدد صحيح": "Floor", "أكبر قيمة": "Maximum", "أكمل الإحداثيين": "Complete both coordinates", "أكمل حدود المحاور": "Complete the axis limits", "إحداثيات النقطة": "Point coordinates", "إخفاء": "Hide", "إخفاء الأدوات": "Hide tools", "إخفاء الاسم": "Hide label", "إخفاء المحور": "Hide axis", "إدخال": "Enter", "إدراج": "Insert", "إدراج الرسم": "Insert graph", "إشارة = زائدة": "Extra = sign", "إضافة الدالة": "Add function", "إضافة السطر": "Add line", "إظهار": "Show", "إظهار الأدوات": "Show tools", "إظهار الأرقام": "Show numbers", "إظهار الاسم": "Show label", "إظهار الشبكة": "Show grid", "إظهار الطول": "Show length", "إظهار المعادلة": "Show equation", "إعادة": "Redo", "إغلاق": "Close", "إغلاق المضلع": "Close polygon", "إلغاء الأداة أو إغلاق النافذة": "Cancel tool or close window", "إلغاء التعديل": "Cancel editing", "اختر الشكل الذي تريد نقل التنسيق إليه": "Pick the shape to apply the format to", "اختصارات لوحة المفاتيح": "Keyboard shortcuts", "استخدم x فقط": "Use x only", "اسحب لتكبير المعاينة أو تصغيرها": "Drag to resize the preview", "اسم الدالة": "Function name", "اسم الدالة على الرسم": "Label on graph", "اسم المحور": "Axis name", "اسما المحورين": "Axis names", "اكتب (x(t), y(t))": "Write (x(t), y(t))", "اكتب الدالة": "Type a function", "الأدوات": "Tools", "الأرقام": "Numbers", "الإدراج يعمل من داخل باوربوينت أو وورد": "Insert works inside PowerPoint or Word", "الاسم": "Label", "الاسم فقط": "Name only", "الاسم والقيمة": "Name and value", "البداية أكبر من النهاية": "Start is greater than end", "التدريج": "Step", "التدريج بـ π": "Step in π", "التدريج يجب أن يكون موجبًا": "Step must be positive", "التظليل": "Shading", "التعبئة": "Fill", "التعبير ناقص": "Incomplete expression", "التقاطعات": "Intersections", "الجداول": "Tables", "الجذر التربيعي": "Square root", "الجذر التكعيبي": "Cube root", "الجذر النوني": "n-th root", "الحجم": "Size", "الحدود الافتراضية": "Default view", "الخط": "Font", "الدالة": "Function", "الدالة الأسية": "Exponential", "الدالة العكسية": "Inverse function", "الدوال": "Functions", "الزاوية تحتاج 3 نقاط": "An angle needs 3 points", "السماكة": "Width", "سماكة الخط": "Line width", "الشبكة": "Grid", "الطرف الأيسر: سهم": "Left end: arrow", "الطرف الأيسر: لا شيء": "Left end: none", "الطرف الأيسر: نقطة مغلقة": "Left end: closed dot", "الطرف الأيسر: نقطة مفرغة": "Left end: open dot", "الطرف الأيمن: سهم": "Right end: arrow", "الطرف الأيمن: لا شيء": "Right end: none", "الطرف الأيمن: نقطة مغلقة": "Right end: closed dot", "الطرف الأيمن: نقطة مفرغة": "Right end: open dot", "الطرفان": "Ends", "العربية": "العربية", "العمودي على المماس": "Normal line", "القيمة": "Value", "القيمة المطلقة": "Absolute value", "الكتابة على الرسم": "Label on graph", "اللوغاريتم الطبيعي": "Natural log", "اللوغاريتم العشري": "Common log", "لوغاريتم بأساس: log_2(x)": "Log with base: log_2(x)", "اللون": "Color", "المتباينة على الرسم": "Inequality on graph", "المجال غير صحيح": "Invalid domain", "المجال غير مفهوم": "Domain not understood", "المحوران ظاهران": "Both axes", "المساحة من a إلى b": "Area from a to b", "المشتقة": "Derivative", "المضلع يحتاج 3 نقاط": "A polygon needs 3 points", "المعادلة على الرسم": "Equation on graph", "الملف غير صالح": "Invalid file", "المماس عند x": "Tangent at x", "النقطتان متطابقتان": "The two points coincide", "النمط": "Style", "النمط الافتراضي": "Default style", "النوع": "Type", "الوضع الداكن": "Dark mode", "الوضع الفاتح": "Light mode", "انقر البداية ثم النهاية": "Click the start, then the end", "انقر البداية ثم نقطة أخرى": "Click the start, then another point", "انقر الرؤوس، ثم انقر الرأس الأول للإغلاق": "Click the vertices, then the first one to close", "انقر المركز ثم نقطة على الدائرة": "Click the center, then a point on the circle", "انقر طرفي القطعة": "Click both endpoints", "انقر مكان النص": "Click where the text goes", "انقر مكان النقطة": "Click where the point goes", "انقر نقطة ثم الرأس ثم نقطة أخرى": "Click a point, the vertex, then another point", "انقر نقطتين": "Click two points", "انقر نقطتين على الخط ثم نقطة المرور": "Click two points on the line, then the through point", "انقر هنا لإغلاق المضلع": "Click here to close the polygon", "بأسهم": "With arrows", "بالأقواس": "With braces", "باي": "Pi", "بداية المجال": "Domain start", "بدون أسهم": "No arrows", "برتقالي": "Orange", "بلا اسم": "No label", "بلا تظليل": "No shading", "بلا تعبئة": "No fill", "بلا جدول": "No table", "بلا علامات": "No marks", "بلا محاور": "No axes", "بلا مستطيلات": "No rectangles", "بنفسجي": "Purple", "تحتاج نقطتين": "Needs two points", "تحتاج نقطتين للخط ثم نقطة": "Needs two line points, then a point", "تحديث الرسم": "Update graph", "تحريك النقطة أو النص": "Move point or text", "تحريك بوحدة تدريج": "Move by one step", "تحريك تلقائي": "Animate", "تحويل دالة": "Transformed function", "تدريج x": "x step", "تدريج y": "y step", "تراجع": "Undo", "تصغير": "Zoom out", "تصغير الاسم": "Smaller label", "تصغير الاسم والأرقام": "Smaller name and numbers", "تصغير الخط": "Smaller font", "تطبيق نمط المذكرة": "Apply booklet style", "تظليل بينها وبين": "Shade between", "تظليل تحت المنحنى": "Shade below", "تظليل حتى محور x": "Shade to x-axis", "تظليل فوق المنحنى": "Shade above", "تعبئة خفيفة": "Light fill", "تعبئة داكنة": "Dark fill", "تعبئة متوسطة": "Medium fill", "تعديل": "Edit", "تعديل الرسم المحدد": "Edit selected graph", "تعذّر إنشاء الجدول": "Could not build the table", "تعذّر الإدراج": "Insert failed", "تعذّر الحفظ": "Save failed", "تعذّر الحفظ هنا": "Saving isn't available here", "تعذّر النسخ هنا": "Copying isn't available here", "تعذّرت القراءة": "Could not read", "تعريف دائري للدالة": "Circular definition of", "تعليمات": "Help", "تكبير": "Zoom in", "تكبير الاسم": "Larger label", "تكبير الاسم والأرقام": "Larger name and numbers", "تكبير الخط": "Larger font", "تكبير المعاينة": "Enlarge preview", "تكرار الشكل": "Duplicate shape", "تم الإدراج": "Inserted", "تم التحديث": "Updated", "تم الحفظ": "Saved", "تم تكرار الشكل": "Shape duplicated", "تم فتح الرسم": "Graph opened", "تم نسخ الصورة": "Image copied", "تم نقل التنسيق": "Format applied", "ثلاث علامات": "Three marks", "جارٍ الإدراج…": "Inserting…", "جدول الإشارة": "Sign table", "جدول المشتقة الأولى (التزايد والتناقص)": "First-derivative table", "جدول المشتقة الثانية (التقعر)": "Second-derivative table (concavity)", "جدول قيم": "Values table", "جديد": "New", "جزء من دالة": "Part of a function", "جيب": "Sine", "جيب تمام": "Cosine", "حجم الخط": "Font size", "حجم الطول": "Length size", "حجم المعادلة": "Equation size", "حجم النقطة": "Point size", "حدود x غير مفهومة": "x bounds not understood", "حدود المساحة غير صحيحة": "Invalid area bounds", "حدّد الرسم أولاً": "Select the graph first", "حدّد الرسم القديم أولاً": "Select the old graph first", "حذف": "Delete", "حذف الشكل المحدد": "Delete selected shape", "حذف الكل؟": "Delete all?", "حذف كل الأشكال": "Delete all shapes", "حفظ": "Save", "حفظ كصورة PNG": "Save as PNG", "حفظ كصورة SVG": "Save as SVG", "حفظ نمط المذكرة": "Save booklet style", "حُفظ نمط المذكرة": "Booklet style saved", "خارج حدود الرسم": "Outside the graph", "خط عريض": "Bold", "خط مائل": "Italic", "خط متصل": "Solid line", "خط متقطع": "Dashed line", "خط منقط": "Dotted line", "خطأ في التعبير": "Expression error", "خطأ قرب": "Error near", "خطوط الإسقاط": "Projection lines", "خطوط التقارب": "Asymptotes", "خلفية شفافة": "Transparent background", "دائرة": "Circle", "دائرة الوحدة": "Unit circle", "دالة": "Function", "دالة أو نقطة جديدة": "New function or point", "دالة الإشارة": "Sign function", "دالة باسم": "Named function", "دالة متعددة القاعدة": "Piecewise function", "دليل الكتابة": "Input guide", "رقعة داكنة": "Dark canvas", "رقعة فاتحة": "Light canvas", "رقم غير صحيح": "Invalid number", "رمز غير معروف:": "Unknown symbol:", "زاوية": "Angle", "زيادة": "Increase", "سماكة المحاور": "Axis width", "سماكة المنحنيات": "Curve width", "سهم موجب": "Positive arrow", "سهمان": "Two arrows", "شبكة متصلة": "Solid grid", "شبكة متقطعة": "Dashed grid", "شبكة منقطة": "Dotted grid", "شعاع": "Ray", "طرف مغلق": "Closed end", "طرف مفتوح": "Open end", "طُبّق نمط المذكرة": "Booklet style applied", "ظل": "Tangent", "ظل تمام": "Cotangent", "عدد المستطيلات": "Rectangles", "عدد مدخلات الدالة غير صحيح": "Wrong number of arguments", "علامات التساوي": "Equal marks", "علامة واحدة": "One mark", "علامتان": "Two marks", "عمودي": "Perpendicular", "غير معرّفة": "undefined", "فاتح أو داكن": "Light or dark", "فتح": "Open", "فترة": "Interval", "فترة على خط الأعداد": "Interval", "قاطع": "Secant", "قاطع تمام": "Cosecant", "قبول اقتراح الدالة": "Accept suggestion", "قرب المنحنى": "Near the curve", "قطبي": "Polar", "قطع ناقص": "Ellipse", "قطعة": "Segment", "قطعة مستقيمة": "Segment", "قطوع ومتباينات": "Conics & inequalities", "قيم x غير مفهومة": "x values not understood", "قيم x للجدول": "x values for table", "قيم الجدول غير مفهومة": "Table values not understood", "قيمة التكامل": "Integral value", "قيمة الزاوية": "Angle value", "قيمة المماس غير صحيحة": "Invalid tangent value", "قيمة غير صحيحة": "Invalid value", "لا يوجد ما يُتراجع عنه": "Nothing to undo", "لا يوجد ما يُعاد": "Nothing to redo", "لا يوجد نمط محفوظ": "No saved style", "لون الإطار": "Border color", "لون التقارب": "Asymptote color", "لون الخط": "Font color", "لون الخلفية": "Background color", "لون الشبكة": "Grid color", "لون المحاور": "Axis color", "لون المساحة": "Area color", "لون المعكوس": "Inverse color", "لون المماس": "Tangent color", "لون مخصص": "Custom color", "متباينة": "Inequality", "متتالية": "Sequence", "متجه": "Vector", "متصل": "Solid", "متعددة القاعدة": "Piecewise", "متقطع": "Dashed", "محاور متصلة": "Solid axes", "محاور متقطعة": "Dashed axes", "محاور منقطة": "Dotted axes", "محور x": "x-axis", "محور x فقط": "x-axis only", "محور y": "y-axis", "محور y فقط": "y-axis only", "مدى t غير مفهوم": "t range not understood", "مربع نص": "Text box", "مستطيل الكتابة": "Text box", "مستطيلات ريمان": "Riemann rectangles", "مستطيلات منتصف": "Midpoint rectangles", "مستطيلات يسار": "Left rectangles", "مستطيلات يمين": "Right rectangles", "مستقيم": "Line", "مستقيم رأسي": "Vertical line", "مستقيم عمودي": "Perpendicular", "مستقيم موازٍ": "Parallel", "مستقيمات ونقاط": "Lines & points", "مضلع": "Polygon", "معامل بمنزلق": "Slider parameter", "معاملات بمنزلق": "Slider parameters", "معكوس الجيب": "Arcsine", "معكوس الظل": "Arctangent", "معكوس جيب التمام": "Arccosine", "ملف": "File", "منتصف": "Midpoint", "منتصف قطعة": "Midpoint", "منقط": "Dotted", "موازي": "Parallel", "نسخ التنسيق": "Copy format", "نسخ كصورة": "Copy as image", "نص الدالة": "Function text", "نص على الرسم": "Text on graph", "نقاط التقاطع بإحداثياتها": "Intersections with coordinates", "نقص": "Decrease", "نقطة": "Point", "نقطة غير معروفة:": "Unknown point:", "نقطة مغلقة": "Closed dot", "نقطة مفتوحة": "Open dot", "نمط الخط": "Line style", "نمط المذكرة": "Booklet style", "نهاية المجال": "Domain end", "نوع البداية": "Start type", "نوع النقاط": "Point type", "نوع النقطة": "Point type", "نوع النهاية": "End type", "هذا ليس رسمًا من الأداة": "This isn't a graph from this tool", "وحدات متساوية": "Equal units", "وسيطي": "Parametric", "وصل النقاط": "Connect points", "ينقص": "Missing", "ينقص |": "Missing |", "ينقص قوس )": "Missing )", "ينقص ما بعد الدالة": "Missing function argument", "نعم": "Yes", "لا": "No", "الإظهار": "Visibility", "الخلفية": "Background", "خلفية المستطيل": "Box background", "إطار المستطيل": "Box border", "لون النص": "Text color", "لون الاسم": "Label color", "حجم النص": "Text size", "تكبير النص": "Larger text", "تصغير النص": "Smaller text", "جدول": "Table", "الموضع التلقائي": "Auto position", "محور": "Axis", "تم": "Done", "إخفاء الشكل": "Hide shape", "إظهار الشكل": "Show shape", "نقطة على منحنى": "Point on curve", "تغيير الاسم": "Rename", "إظهار اسم المحور": "Show axis name", "الأسهم": "Arrows", "الإسقاط": "Projection", "هل تقصد:": "Did you mean:", "تطبيق التصحيح": "Apply fix", "تجاهل": "Ignore", "انعكاس": "Reflection", "إزاحة": "Translation", "دوران": "Rotation", "تمدد": "Dilation", "الشكل مقفل": "Shape is locked", "تم قفل الشكل": "Shape locked", "تم فتح القفل": "Shape unlocked", "قفل الشكل": "Lock shape", "فتح القفل": "Unlock", "إحضار للأمام": "Bring to front", "إرسال للخلف": "Send to back", "انقر مركز الانعكاس (نقطة) أو محوره (مستقيم أو محور)": "Click the center (a point) or the mirror (a line or axis)", "انقر بداية متجه الإزاحة": "Click the start of the translation vector", "انقر نهاية متجه الإزاحة": "Click the end of the translation vector", "انقر مركز الدوران": "Click the center of rotation", "انقر مركز التمدد": "Click the center of dilation", "انعكاس: انقر الشكل المراد عكسه": "Reflection: click the shape to reflect", "إزاحة: انقر الشكل المراد إزاحته": "Translation: click the shape to translate", "دوران: انقر الشكل المراد تدويره": "Rotation: click the shape to rotate", "تمدد: انقر الشكل المراد تكبيره أو تصغيره": "Dilation: click the shape to enlarge or shrink", "انقر على شكل: نقطة أو قطعة أو مضلع أو دالة": "Click a shape: a point, segment, polygon or function", "زاوية الدوران": "Rotation angle", "معامل التمدد": "Dilation factor", "عكس عقارب الساعة": "Counterclockwise", "مع عقارب الساعة": "Clockwise", "إلغاء": "Cancel", "محور الانعكاس": "Mirror line", "انقر المستقيم": "Click the line", "اختر دائرة": "Choose a circle", "نصف القطر يجب أن يكون موجباً": "The radius must be positive", "تمديد أفقي": "Stretch horizontally", "تمديد رأسي": "Stretch vertically", "ضغط أفقي": "Compress horizontally", "ضغط رأسي": "Compress vertically", "تحديد وتحريك": "Select and move", "كل الخصائص": "All properties", "لديك آخر إصدار": "You have the latest version", "تعذّر الاتصال": "Couldn't connect", "يوجد تحديث": "An update is available", "تحديث جديد": "New update", "ألوان المذكرة": "Booklet colors", "بلا لون": "No color", "ألوان أخرى": "More colors", "لون آخر…": "More…", "أرجواني": "Magenta", "التحقق من التحديثات": "Check for updates", "تحديث جديد متوفر": "Update available", "تعذّر التحقق من التحديثات": "Couldn't check for updates", "لديك أحدث إصدار": "You have the latest version", "تحديث جديد متوفر. التحديث الآن؟": "An update is available. Update now?", "نقاط": "Points", "خطوط": "Lines", "مضلعات": "Polygons", "دوائر وأقواس": "Circles & arcs", "زوايا وقياس": "Angles & measure", "قوالب جاهزة": "Templates", "أدوات أخرى": "Other tools", "عمودي: انقر المستقيم الأول": "Perpendicular: click the first line", "موازٍ: انقر المستقيم الأول": "Parallel: click the first line", "انقر على مستقيم أو قطعة أو ضلع مضلع أو محور": "Click a line, segment, polygon side or axis", "انقر النقطة التي يمر بها العمودي": "Click the point the perpendicular passes through", "انقر النقطة التي يمر بها الموازي": "Click the point the parallel passes through", "نقطة التقاطع": "Intersection", "منصف عمودي": "Perpendicular bisector", "منصف زاوية": "Angle bisector", "دائرة تمر بثلاث نقاط": "Circle through 3 points", "قوس دائري": "Arc", "قطاع دائري": "Sector", "قياس": "Measure", "تقاطع: انقر الشكل الأول": "Intersection: click the first shape", "انقر الشكل الثاني": "Click the second shape", "انقر طرفي القطعة": "Click the two endpoints", "انقر القطعة، أو طرفيها": "Click the segment, or its two endpoints", "انقر نقطة، ثم رأس الزاوية، ثم نقطة أخرى": "Click a point, then the vertex, then another point", "انقر ثلاث نقاط على الدائرة": "Click three points on the circle", "انقر المركز، ثم بداية القوس، ثم نهايته": "Click the center, then the start of the arc, then its end", "انقر المركز، ثم بداية القطاع، ثم نهايته": "Click the center, then the start of the sector, then its end", "قياس: انقر قطعة أو مستقيماً أو مضلعاً أو دائرة": "Measure: click a segment, line, polygon or circle", "انقر قطعة أو مستقيماً أو مضلعاً أو دائرة": "Click a segment, line, polygon or circle", "انقر على مستقيم أو قطعة أو مضلع أو دالة أو دائرة": "Click a line, segment, polygon, function or circle", "النقاط الثلاث على استقامة واحدة": "The three points are collinear", "لا يمكن إيجاد التقاطع مع هذا الشكل": "Can't intersect with this shape", "اختر شكلين": "Choose two shapes", "لا توجد نقاط تقاطع ظاهرة": "No visible intersection points", "لا يمكن قياس هذا الشكل": "Can't measure this shape", "أمر غير معروف": "Unknown command", "دائرة بمركز ونصف قطر": "Circle: center and radius", "انقر مركز الدائرة": "Click the center of the circle", "نصف القطر": "Radius", "دائرة بمركز ونقطة": "Circle: center and point", "نقاط التقاطع": "Intersection points", "منصف الزاوية B": "Bisector of angle B", "قوس": "Arc", "قطاع": "Sector", "اكتب نصف القطر ثم اضغط تم": "Type the radius, then press Done", "مضلع منتظم": "Regular polygon", "انقر نقطتين لضلع المضلع المنتظم": "Click two points for a side of the regular polygon", "عدد الأضلاع": "Number of sides", "اكتب عدد الأضلاع ثم اضغط تم": "Type the number of sides, then press Done", "اكتب نقطتين ثم عدد الأضلاع": "Write two points, then the number of sides", "عدد الأضلاع من 3 إلى 30": "Number of sides must be 3 to 30", "اكتب زاوية الدوران ثم اضغط تم": "Type the rotation angle, then press Done", "اكتب معامل التمدد ثم اضغط تم": "Type the dilation factor, then press Done", "للخصائص: انقر بالزر الأيمن": "Right-click for properties", "نقرة": "Click", "تحديد الشكل وتحريكه": "Select and move a shape", "الزر الأيمن": "Right-click", "خصائص الشكل": "Shape properties", "التحويلات الهندسية": "Transformations", "انعكاس حول محور y": "Reflect in the y-axis", "انعكاس حول y=x": "Reflect in y=x", "إزاحة بمتجه": "Translate by a vector", "دوران 90° حول نقطة": "Rotate 90° about a point", "تمدد بمعامل 2": "Dilate by factor 2", "انعكاس دالة": "Reflect a function", "اكتب الشكل ثم عنصر التحويل": "Write the shape, then the transformation", "محور الانعكاس غير مفهوم": "Reflection axis not understood", "محور الانعكاس يجب أن يكون مستقيمًا": "The reflection axis must be a line", "اكتب متجه الإزاحة مثل (2, 3)": "Write the translation vector like (2, 3)", "اكتب زاوية الدوران": "Write the rotation angle", "مركز الدوران غير مفهوم": "Rotation center not understood", "اكتب معامل التمدد": "Write the dilation factor", "مركز التمدد غير مفهوم": "Dilation center not understood", "تحويل غير معروف": "Unknown transformation", "الشكل غير معروف:": "Unknown shape:"};
 function L10(t){ if(LANG!=='en'||!t) return t; t=String(t); if(EN_DICT[t]) return EN_DICT[t]; for(const p of ['نقطة غير معروفة:','الشكل غير معروف:','رمز غير معروف:','خطأ قرب','تعريف دائري للدالة']) if(t.startsWith(p)) return EN_DICT[p]+t.slice(p.length); let m=t.match(/^الدالة (\S+) غير معرّفة$/); if(m) return 'Function '+m[1]+' is undefined'; return t; }

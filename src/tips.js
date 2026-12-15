@@ -270,7 +270,7 @@
     css.textContent =
       '#tkTip{position:fixed;z-index:100000;pointer-events:none;background:#18212e;color:#fff;font:12px/1.55 "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif;' +
       'padding:6px 10px;border-radius:7px;max-width:250px;box-shadow:0 6px 18px rgb(0 0 0 / .22);display:grid;gap:2px}' +
-      '#tkTip[hidden]{display:none}#tkTip b{font-weight:600;font-size:12.5px}#tkTip span{color:#d4dae3}#tkTip .k{color:#9fb0c6;font-family:ui-monospace,Menlo,monospace;font-size:11px}' +
+      '#tkTip[hidden]{display:none}#tkTip b{font-weight:600;font-size:12px}#tkTip span{color:#d4dae3}#tkTip .k{color:#9fb0c6;font-family:ui-monospace,Menlo,monospace;font-size:12px}' +
       // the tools\' own tooltips step aside, so there is one look everywhere
       '.tip:not(#tkTip),#tip{display:none!important}';
     document.head.appendChild(css);

@@ -48,7 +48,7 @@
   }
   function show(html) { document.open(); document.write(transform(html)); document.close(); }
   function fail() {
-    document.body.innerHTML = '<p style="font:14px -apple-system,Segoe UI,sans-serif;color:#5d6878;text-align:center;padding:40px 16px" dir="rtl">تعذّر فتح الأداة. تأكد من الاتصال بالإنترنت ثم أعد فتحها.<br><a href="../../index.html">كل الأدوات</a></p>';
+    document.body.innerHTML = '<p style="font:12px -apple-system,Segoe UI,sans-serif;color:#5d6878;text-align:center;padding:40px 16px" dir="rtl">تعذّر فتح الأداة. تأكد من الاتصال بالإنترنت ثم أعد فتحها.<br><a href="../../index.html">كل الأدوات</a></p>';
   }
   var ok = function (r) { if (!r.ok) throw new Error(r.status); return r.text(); };
   var good = function (t) { return t && t.length > 2000 && /<\/(body|html)>|<script/i.test(t); };

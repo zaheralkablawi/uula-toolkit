@@ -23,7 +23,7 @@
     var css = document.createElement('style');
     css.textContent =
       '#tkUpd{position:relative;z-index:1001;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff4e5;border-bottom:1px solid #f3d19c;color:#7a4a00;' +
-      'direction:' + (en ? 'ltr' : 'rtl') + ';font:12.5px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
+      'direction:' + (en ? 'ltr' : 'rtl') + ';font:12px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
       '#tkUpd i{width:8px;height:8px;border-radius:50%;background:#e5484d;flex:none}' +
       '#tkUpd span{flex:1}' +
       '#tkUpd button{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border:0;border-radius:7px;background:#1f71de;color:#fff;' +

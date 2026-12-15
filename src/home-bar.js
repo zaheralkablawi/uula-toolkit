@@ -16,11 +16,11 @@ function tkMenuLeft() {
     var css = document.createElement('style');
     css.textContent =
       '#tkBar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;' +
-      'background:#fff;border-bottom:1px solid #d9dfe7;direction:rtl;font:13px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
+      'background:#fff;border-bottom:1px solid #d9dfe7;direction:rtl;font:12px "UULA Sans",-apple-system,"Segoe UI",Tahoma,sans-serif}' +
       '#tkBar button{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border:1px solid #d9dfe7;border-radius:7px;' +
       'background:#fff;color:#1f71de;font:inherit;font-size:12px;font-weight:600;cursor:pointer}' +
       '#tkBar button:hover{border-color:#1f71de;background:#e7effc}' +
-      '#tkBar span{margin-inline-start:auto;color:#9aa3b0;font-size:11px;direction:ltr}';
+      '#tkBar span{margin-inline-start:auto;color:#9aa3b0;font-size:12px;direction:ltr}';
     document.head.appendChild(css);
     var b = document.createElement('div');
     b.id = 'tkBar';

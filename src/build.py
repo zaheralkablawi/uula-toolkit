@@ -43,13 +43,13 @@ RESTYLE_OLD = '<path fill="#1f71de" d="M16 7.2l2.1 5.6 5.7 2.2-5.7 2.2L16 22.8l-
 RESTYLE_LOGO = '<rect x="10.5" y="9" width="11" height="14" rx="1.6" fill="#1f71de"/><path d="M13 12.5h6M13 15.5h6M13 18.5h3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>'
 # per-tool look fixes (headers line up, one blue, same sizes) — on top of src/theme.css
 TOOL_CSS = {
-    'dark': '.dbtn{height:30px!important;font-size:13.5px!important;border-radius:8px!important}.sbody b{font-size:13.5px}',
+    'dark': '.dbtn{height:30px!important;font-size:12px!important;border-radius:8px!important}.sbody b{font-size:12px}',
     'cover': '#tPos button,#iPos button{font-weight:600!important}'
-             '#tType button{height:auto!important;min-height:26px!important;padding:3px 2px!important;font-size:11.5px!important}',
-    'math': 'body{font-size:14px}h1{margin-right:0!important;position:relative;left:2px}',
+             '#tType button{height:auto!important;min-height:26px!important;padding:3px 2px!important;font-size:12px!important}',
+    'math': 'body{font-size:12px}h1{margin-right:0!important;position:relative;left:2px}',
     'graph': ':root{--bg:#f3f5f8;--line:#d9dfe7;--fg:#18212e;--muted:#5d6878;--accent:#1f71de}'
-             'body>footer,#app>footer,footer{font-size:11.5px!important;color:#5d6878!important;text-align:center}.brand{position:relative;right:4px}',
-    'restyle': '.ib.lang{color:#5d6878;font-weight:600;font-size:.8rem}header h1{margin-right:4px}',
+             'body>footer,#app>footer,footer{font-size:12px!important;color:#5d6878!important;text-align:center}.brand{position:relative;right:4px}',
+    'restyle': '.ib.lang{color:#5d6878;font-weight:600;font-size:12px}header h1{margin-right:4px}',
 }
 read = lambda p: p.read_text(encoding='utf8')
 TIPS = read(SRC / 'tips.js')
@@ -97,7 +97,7 @@ for k, f in [('math', SRC / 'math' / 'app.html'), ('graph', SRC / 'graph' / 'app
 LOADER = '''<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache"><title>UULA Toolkit</title>
-<style>body{{margin:0;height:100vh;display:grid;place-items:center;background:#f3f5f8;color:#9aa3b0;font:13px -apple-system,"Segoe UI",sans-serif}}</style>
+<style>body{{margin:0;height:100vh;display:grid;place-items:center;background:#f3f5f8;color:#9aa3b0;font:12px -apple-system,"Segoe UI",sans-serif}}</style>
 </head><body>…
 <script>
 // UULA Toolkit — opens {tool} from its own repository (newest version), see tk-runtime.js
