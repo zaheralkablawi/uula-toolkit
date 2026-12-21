@@ -71,7 +71,7 @@
       ['#spV', E('سطر بين المترابط، و3 قبل سؤال جديد وبعد الدرس وحول العنوان · ● بين المحدد فقط', '1 row between related objects, 3 before a new question, after the lesson and around a subtitle · ● selection only')],
       ['#spH', E('كل حافة على أقرب خط إرشادي (الهامش أو الإزاحة)، والـQR على الهامش · ● بين المحدد فقط', 'Each edge on its nearest guide line (margin or indent), QR on the margin · ● selection only')],
       ['#spD', E('نفس المسافة تحت كل جزء حتى آخر خط · ● بين المحدد فقط', 'Same space under every part, to the last line · ● selection only')],
-      ['#spM', E('الرياضيات: 5 أسطر بين كل مسألة وحلها والتي بعدها، وكل ضغطة +سطر · ● تحت المحدد فقط', 'Math: 5 rows between each problem with its solution and the next, each press +1 row · ● under the selection only', 'مساحة الحل', 'Solution room')],
+      ['#spM', E('● حل المسألة ← ينزل ما تحته: 5 أسطر، وكل ضغطة +سطر', '● a problem\'s solution → what is under it moves down: 5 rows, each press +1 row', 'مساحة الحل', 'Solution room')],
       ['#hAlign [data-v="auto"]', E('الأنسب لكل مربع', 'Best for each box')],
       ['#hAlign [data-v="right"]', E('إلى اليمين', 'To the right')],
       ['#hAlign [data-v="left"]', E('إلى اليسار', 'To the left')],
