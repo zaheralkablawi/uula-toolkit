@@ -86,6 +86,7 @@
       ['#redoBtn', E('↷ إعادة التمييز', '↷ Redo the mark', 'تقدّم', 'Redo')],
       ['#solLines [data-v="0"]', E('مكان الحل يبقى فارغًا', 'The solution\'s place stays empty')],
       ['#solLines [data-v="1"]', E('سطر رمادي مكان كل سطر حل', 'A grey line for each solution line')],
+      ['#solLines [data-v="2"]', E('سطور كاملة من الهامش إلى الهامش مكان الحل · ص156', 'Full lines from margin to margin · p.156')],
       ['label:has(#numChk)', E('رقم الصفحة تلقائيًا بعد كل تحويل', 'Page number added after every conversion')],
       ['#numStart', E('رقم أول شريحة مرقّمة', 'First numbered slide', 'بداية الترقيم', 'Numbering start')],
       ['#numHere', E('ابدأ من الشريحة الحالية', 'Start at the current slide', 'الحالية', 'Current')],
