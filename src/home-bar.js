@@ -10,8 +10,13 @@ function tkMenuLeft() {
 (function () {
   function add() {
     if (document.getElementById('tkBar')) return;
-    var en = false;
-    try { en = localStorage.getItem('tk-lang') === 'en'; } catch (e) {}
+    // the tool's own language too (Design keeps its own switch and sets <html lang>; Design test 2026-12-22:
+    // «كل الأدوات» stayed Arabic in the English Design)
+    var isEn = function () {
+      var t = false; try { t = localStorage.getItem('tk-lang') === 'en'; } catch (e) {}
+      return t || /^en/i.test(document.documentElement.getAttribute('lang') || '');
+    };
+    var en = isEn();
     var label = en ? 'All tools' : 'كل الأدوات';
     var css = document.createElement('style');
     css.textContent =
@@ -31,6 +36,12 @@ function tkMenuLeft() {
       location.href = '../../index.html?v=' + Date.now();
     });
     document.body.insertBefore(b, document.body.firstChild);
+    try {
+      new MutationObserver(function () {
+        var l = isEn() ? 'All tools' : 'كل الأدوات', bt = b.querySelector('button');
+        if (bt.lastChild && bt.lastChild.nodeType === 3 && bt.lastChild.textContent !== l) { bt.lastChild.textContent = l; bt.title = l; }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
     menuIcons(); pinGraphMenu(); menuBtnLeft();
   }
   function menuIcons() {
