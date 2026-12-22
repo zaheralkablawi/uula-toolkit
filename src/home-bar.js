@@ -72,7 +72,7 @@ function tkMenuLeft() {
       m.style.setProperty('right', 'auto', 'important'); m.style.setProperty('top', top + 'px', 'important');
     };
     new MutationObserver(fit).observe(m, { attributes: true, attributeFilter: ['hidden', 'dir'] });
-    tkIcon(q('#chkUpd'), 'upd'); tkIcon(q('#langItem'), 'lang'); tkIcon(q('#aboutBtn'), 'about');
+    tkIcon(q('#chkUpd'), 'upd'); tkIcon(q('#langItem'), 'lang'); tkIcon(q('#aboutBtn'), 'about'); tkIcon(q('#goMenu'), 'restyle');
     ['new', 'help', 'keys', 'news', 'about', 'edit', 'pic'].forEach(function (a) { tkIcon(q('[data-act="' + a + '"]'), a); });
   }
   // the ☰ button sits at the far left of the tool's top bar, in Arabic and English
