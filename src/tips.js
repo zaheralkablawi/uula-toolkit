@@ -73,6 +73,7 @@
       ['#spH', E('كل حافة على أقرب خط إرشادي، والـQR على الهامش، والجدول حتى الصورة بجانبه، والإطارات كالدليل · ● المحدد فقط', 'Each edge on its nearest guide line, QR on the margin, a table up to the picture beside it, boxes as the guide · ● selection only')],
       ['#spD', E('نفس المسافة تحت كل جزء حتى آخر خط · ● بين المحدد فقط', 'Same space under every part, to the last line · ● selection only')],
       ['#spG', E('● ← سطر · سطران · 3 · +سطر · تلقائي، و↕ يحفظها', '● → 1 · 2 · 3 rows · +1 · auto; ↕ keeps it', 'المسافة فوق المحدد', 'Gap above the selection')],
+      ['#spAI', E('الذكاء الاصطناعي يعرف السؤال والعنوان والحل، ثم ↕ بقواعد الدليل · يُخفى من ☰', 'AI tells question, heading, solution, then ↕ with the guide · hide it in ☰', 'مسافات بالذكاء الاصطناعي', 'AI spacing')],
       ['#spM', E('● أي عنصر ← ينزل كل ما تحته في العمودين معًا: 5 أسطر، وكل ضغطة +سطر', '● anything → all under it, both columns, moves down: 5 rows, each press +1 row', 'مساحة الحل', 'Solution room')],
       ['#hAlign [data-v="auto"]', E('الأنسب لكل مربع', 'Best for each box')],
       ['#hAlign [data-v="right"]', E('إلى اليمين', 'To the right')],
