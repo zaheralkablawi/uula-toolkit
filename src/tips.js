@@ -76,6 +76,7 @@
       ['#spAI', E('الذكاء الاصطناعي يعرف السؤال والعنوان والحل، ثم ↕ بقواعد الدليل · يُخفى من ☰', 'AI tells question, heading, solution, then ↕ with the guide · hide it in ☰', 'مسافات بالذكاء الاصطناعي', 'AI spacing')],
       ['#spUp', E('● المحدد وما تحته ← أقرب خط فوقه (أو سطر)، و↕ يحفظها', '● selection and all under it → nearest line up (or one row); ↕ keeps it', 'خطوة للأعلى', 'One step up')],
       ['#spDn', E('● المحدد وما تحته ← أقرب خط تحته (أو سطر)، و↕ يحفظها', '● selection and all under it → nearest line down (or one row); ↕ keeps it', 'خطوة للأسفل', 'One step down')],
+      ['#spR', E('○ الصفحة كلها ← يلغي المحفوظ من ▲ ▼ ومساحة الحل، ويرتبها من جديد بالدليل', '○ whole page → clears ▲ ▼ gaps and solution room, lays it out again by the guide', 'إعادة ضبط المسافات', 'Reset spacing')],
       ['#spM', E('● أي عنصر ← ينزل كل ما تحته في العمودين معًا: 5 أسطر، وكل ضغطة +سطر', '● anything → all under it, both columns, moves down: 5 rows, each press +1 row', 'مساحة الحل', 'Solution room')],
       ['#hAlign [data-v="auto"]', E('الأنسب لكل مربع', 'Best for each box')],
       ['#hAlign [data-v="right"]', E('إلى اليمين', 'To the right')],
